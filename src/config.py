@@ -251,10 +251,10 @@ def get_args():
         parser.error('batch limits and loss/prediction weights must be nonnegative')
     if not 0 <= args.research_ema_decay < 1:
         parser.error('research_ema_decay must be finite and in [0,1)')
-    if args.research_ema_decay and (args.cluster_mode != 'soft_prototypes' or args.prototype_gate != 'none'
+    if args.research_ema_decay and (args.dataset != 'mosi' or args.cluster_mode != 'soft_prototypes' or args.prototype_gate != 'none'
             or args.prototype_assignment != 'soft' or args.geometry_mode != 'soft_pairs'
             or not args.skip_test or args.checkpoint_state != 'inference' or args.resume or args.save_last_checkpoint):
-        parser.error('EMA supports validation-only ungated Soft7 soft_pairs, inference best, no resume/last')
+        parser.error('EMA supports MOSI validation-only ungated Soft7 soft_pairs, inference best, no resume/last')
     if args.cluster_mode == 'soft_prototypes':
         if not args.use_mmc or args.triplet_rule != 'cluster' or args.mmc_reduction != 'mean_n':
             parser.error('soft_prototypes requires use_mmc=True, triplet_rule=cluster, mmc_reduction=mean_n')

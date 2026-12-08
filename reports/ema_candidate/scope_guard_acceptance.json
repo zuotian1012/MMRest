@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "checked_at": "2026-12-08T10:30:35.311062+00:00",
+  "initial_published_commit": "79df55e26694fe2aa5cbc289c49c6190cb0f246f",
+  "change": "Reject non-MOSI EMA configurations at argument parsing; MOSI numerical training path unchanged.",
+  "validation_command": "python scripts/test_ema_candidate.py",
+  "cpu_checks_passed": true,
+  "unsupported_cases_rejected": 12,
+  "new_rejected_cases": [
+    "dataset=mosei with EMA",
+    "dataset=ur_funny with EMA"
+  ],
+  "gpu_training_repeated": false,
+  "dataset_files_read_by_this_check": false,
+  "full_trajectory_replay_evidence": "publication_acceptance.json describes initial published source, not a new replay for this scope-only patch.",
+  "files_sha256": {
+    "src/config.py": "64a8ce14feaad50f5a79cec93a4750f6d8ceb33202015cb807579faa39097ced",
+    "scripts/test_ema_candidate.py": "6af5ea4ae7f00cc7574d25d76011a5eb9cafc89a20bea9d83895e0d911ba965c"
+  }
+}

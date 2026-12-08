@@ -48,13 +48,13 @@ def main():
     for change in ({'research_ema_decay':'nan'},{'research_ema_decay':1},{'resume':'inference-best.pt'},
                    {'checkpoint_state':'full'},{'save_last_checkpoint':True},{'skip_test':False},
                    {'prototype_gate':'sigmoid'},{'geometry_mode':'hard'},{'prototype_assignment':'hard'},
-                   {'prototype_route_norm':'l2'}):
+                   {'prototype_route_norm':'l2'},{'dataset':'mosei'},{'dataset':'ur_funny'}):
         try:parse(dict(configs['ema'],**change))
         except SystemExit:pass
         else:raise AssertionError('Unsupported combination accepted: '+str(change))
     assert parse(configs['soft7']).research_ema_decay==0
     result={'status':'passed','ema_update_formula':True,'model_and_metric_averaged':True,'integer_bool_copied':True,
             'temporary_swap_and_exception_restore_exact':True,'average_state_roundtrip_exact':True,'rng_unchanged':True,
-            'both_published_configs_parse':True,'unsupported_combinations_rejected':10,'ema_default_off':True}
+            'both_published_configs_parse':True,'unsupported_combinations_rejected':12,'ema_default_off':True}
     print(json.dumps(result,indent=2))
 if __name__=='__main__':main()
