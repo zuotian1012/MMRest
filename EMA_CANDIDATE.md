@@ -20,7 +20,7 @@ EMA配对ΔMAE为−.002937±.005149，6/8种子改善，6666及20262退步；Ac
 
 ## 配置与可执行命令
 
-环境沿用[requirements-lock.txt](requirements-lock.txt)：已验证Windows、Python3.8.20、PyTorch2.4.0/CUDA、RTX3060Ti8GB。没有新依赖。数据与预训练模型不随仓库发布：按[DATA.md](DATA.md)准备train/dev，BERT放在 `pretrained/bert-base-uncased/`。输入指纹见[清单](reports/ema_candidate/input_fingerprints.json)，不要为了复现而读取test。
+环境沿用[requirements-lock.txt](requirements-lock.txt)：已验证Windows、Python3.8.20、PyTorch2.4.1+cu124、CUDA12.4、RTX3060Ti8GB。没有新依赖。此处版本号按两次完整重放的[实际环境记录](reports/ema_candidate/verified_environment.json)更正，环境及数值结果没有变化。数据与预训练模型不随仓库发布：按[DATA.md](DATA.md)准备train/dev，BERT放在 `pretrained/bert-base-uncased/`。输入指纹见[清单](reports/ema_candidate/input_fingerprints.json)，不要为了复现而读取test。
 
 在项目根目录、已激活对应Python环境中：
 

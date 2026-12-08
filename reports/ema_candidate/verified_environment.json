@@ -1,0 +1,13 @@
+{
+  "python": "3.8.20 (default, Oct  2 2024, 15:21:04) [MSC v.1929 64 bit (AMD64)]",
+  "torch": "2.4.1+cu124",
+  "cuda": "12.4",
+  "gpu": "NVIDIA GeForce RTX 3060 Ti",
+  "cudnn_deterministic": true,
+  "requirements_lock_sha256": "2de863609cc19cd7c454716a425b49bc00b597eccef451588fabfa94b04d30d8",
+  "observed_in_local_runs": [
+    "runs/publication-20261208/verify-soft7",
+    "runs/publication-20261208/verify-ema"
+  ],
+  "scope": "Corrects documentation typo only; requirements lock, environment, source behavior and experimental results unchanged."
+}
