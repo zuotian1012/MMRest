@@ -1,0 +1,1254 @@
+{
+  "scope": "44 research trainings +1 exact replay completed;1zero-epoch failed attempt. No test data. Full artifacts kept locally.",
+  "attempts": [
+    {
+      "id": "C02X-slowbert-20261",
+      "hypothesis": "Frozen historical low-BERT-LR candidate evaluated only to compare fine-grained/MAE/resource tradeoffs on the same4predeclared supplemental seeds as EMA. Reuse Soft7 references; preserve original6666/7777 failed primary-MAE confirmation. No tuning, replacement or stopping based on scores.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "lr_bert": 2.5e-05
+      },
+      "seed": 20261,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 27,
+      "best_epoch": 17,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6787254810333252,
+        "acc5": 0.5545851528384279,
+        "acc7": 0.4585152838427948,
+        "corr": 0.8119186182989789
+      },
+      "training_seconds": 201.70918321609497,
+      "wall_seconds": 208.54404973983765,
+      "peak_cuda_allocated_mib": 3316.478515625,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "C02X-slowbert-20262",
+      "hypothesis": "Frozen historical low-BERT-LR candidate evaluated only to compare fine-grained/MAE/resource tradeoffs on the same4predeclared supplemental seeds as EMA. Reuse Soft7 references; preserve original6666/7777 failed primary-MAE confirmation. No tuning, replacement or stopping based on scores.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "lr_bert": 2.5e-05
+      },
+      "seed": 20262,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 52,
+      "best_epoch": 42,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6731714606285095,
+        "acc5": 0.5676855895196506,
+        "acc7": 0.48034934497816595,
+        "corr": 0.8176078190492138
+      },
+      "training_seconds": 384.747211933136,
+      "wall_seconds": 391.48690962791443,
+      "peak_cuda_allocated_mib": 3315.693359375,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "C02X-slowbert-20263",
+      "hypothesis": "Frozen historical low-BERT-LR candidate evaluated only to compare fine-grained/MAE/resource tradeoffs on the same4predeclared supplemental seeds as EMA. Reuse Soft7 references; preserve original6666/7777 failed primary-MAE confirmation. No tuning, replacement or stopping based on scores.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "lr_bert": 2.5e-05
+      },
+      "seed": 20263,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 51,
+      "best_epoch": 41,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6756298542022705,
+        "acc5": 0.5720524017467249,
+        "acc7": 0.48034934497816595,
+        "corr": 0.8125168487182961
+      },
+      "training_seconds": 375.854455947876,
+      "wall_seconds": 382.648380279541,
+      "peak_cuda_allocated_mib": 3315.81884765625,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "C02X-slowbert-20264",
+      "hypothesis": "Frozen historical low-BERT-LR candidate evaluated only to compare fine-grained/MAE/resource tradeoffs on the same4predeclared supplemental seeds as EMA. Reuse Soft7 references; preserve original6666/7777 failed primary-MAE confirmation. No tuning, replacement or stopping based on scores.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "lr_bert": 2.5e-05
+      },
+      "seed": 20264,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 65,
+      "best_epoch": 55,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6803466081619263,
+        "acc5": 0.5327510917030568,
+        "acc7": 0.44541484716157204,
+        "corr": 0.812203304667109
+      },
+      "training_seconds": 479.62999176979065,
+      "wall_seconds": 486.3213429450989,
+      "peak_cuda_allocated_mib": 3315.8681640625,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "C03-EMA-8888",
+      "hypothesis": "Frozen EMA decay.98 confirmation on two paired new seeds8888/9999.200epoch cap patience10, pretrained fresh start, no tuning on confirmation seeds.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "research_ema_decay": 0.98
+      },
+      "seed": 8888,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 41,
+      "best_epoch": 31,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.677422285079956,
+        "acc5": 0.5414847161572053,
+        "acc7": 0.4497816593886463,
+        "corr": 0.8161793565934496
+      },
+      "training_seconds": 315.1233730316162,
+      "wall_seconds": 321.6841654777527,
+      "peak_cuda_allocated_mib": 3736.392578125,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "C03-EMA-9999",
+      "hypothesis": "Frozen EMA decay.98 confirmation on two paired new seeds8888/9999.200epoch cap patience10, pretrained fresh start, no tuning on confirmation seeds.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "research_ema_decay": 0.98
+      },
+      "seed": 9999,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 24,
+      "best_epoch": 14,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6929619908332825,
+        "acc5": 0.4978165938864629,
+        "acc7": 0.4148471615720524,
+        "corr": 0.8129048747881569
+      },
+      "training_seconds": 184.13324403762817,
+      "wall_seconds": 190.88707494735718,
+      "peak_cuda_allocated_mib": 3735.6513671875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "C03-Soft7-8888",
+      "hypothesis": "Frozen EMA decay.98 confirmation on two paired new seeds8888/9999.200epoch cap patience10, pretrained fresh start, no tuning on confirmation seeds.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10
+      },
+      "seed": 8888,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 40,
+      "best_epoch": 30,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6824831366539001,
+        "acc5": 0.537117903930131,
+        "acc7": 0.4497816593886463,
+        "corr": 0.8198845652636213
+      },
+      "training_seconds": 297.50386238098145,
+      "wall_seconds": 304.09323382377625,
+      "peak_cuda_allocated_mib": 3315.47705078125,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "C03-Soft7-9999",
+      "hypothesis": "Frozen EMA decay.98 confirmation on two paired new seeds8888/9999.200epoch cap patience10, pretrained fresh start, no tuning on confirmation seeds.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10
+      },
+      "seed": 9999,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 17,
+      "best_epoch": 7,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6985599994659424,
+        "acc5": 0.5065502183406113,
+        "acc7": 0.4017467248908297,
+        "corr": 0.8091190697003005
+      },
+      "training_seconds": 128.5325517654419,
+      "wall_seconds": 135.22971153259277,
+      "peak_cuda_allocated_mib": 3314.60498046875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "C03S-EMA-20261",
+      "hypothesis": "Prospectively registered supplemental EMA robustness check, seeds20261-20264 fixed before viewing any primary paired candidate results. Execute regardless of primary outcomes; unchanged configuration, same200cap/patience10, no tuning.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "research_ema_decay": 0.98
+      },
+      "seed": 20261,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 26,
+      "best_epoch": 16,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6734020709991455,
+        "acc5": 0.5633187772925764,
+        "acc7": 0.4759825327510917,
+        "corr": 0.8120428900212329
+      },
+      "training_seconds": 200.5019588470459,
+      "wall_seconds": 207.83824133872986,
+      "peak_cuda_allocated_mib": 3738.28466796875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "C03S-EMA-20262",
+      "hypothesis": "Prospectively registered supplemental EMA robustness check, seeds20261-20264 fixed before viewing any primary paired candidate results. Execute regardless of primary outcomes; unchanged configuration, same200cap/patience10, no tuning.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "research_ema_decay": 0.98
+      },
+      "seed": 20262,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 34,
+      "best_epoch": 24,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6935169100761414,
+        "acc5": 0.5545851528384279,
+        "acc7": 0.45414847161572053,
+        "corr": 0.8106958308475326
+      },
+      "training_seconds": 261.61712670326233,
+      "wall_seconds": 268.3474371433258,
+      "peak_cuda_allocated_mib": 3735.77001953125,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "C03S-EMA-20263",
+      "hypothesis": "Prospectively registered supplemental EMA robustness check, seeds20261-20264 fixed before viewing any primary paired candidate results. Execute regardless of primary outcomes; unchanged configuration, same200cap/patience10, no tuning.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "research_ema_decay": 0.98
+      },
+      "seed": 20263,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 33,
+      "best_epoch": 23,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6630383729934692,
+        "acc5": 0.5589519650655022,
+        "acc7": 0.462882096069869,
+        "corr": 0.8200453559482312
+      },
+      "training_seconds": 251.65697073936462,
+      "wall_seconds": 258.2893204689026,
+      "peak_cuda_allocated_mib": 3736.34375,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "C03S-EMA-20264",
+      "hypothesis": "Prospectively registered supplemental EMA robustness check, seeds20261-20264 fixed before viewing any primary paired candidate results. Execute regardless of primary outcomes; unchanged configuration, same200cap/patience10, no tuning.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "research_ema_decay": 0.98
+      },
+      "seed": 20264,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 32,
+      "best_epoch": 22,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6624573469161987,
+        "acc5": 0.5851528384279476,
+        "acc7": 0.48034934497816595,
+        "corr": 0.8160840766131583
+      },
+      "training_seconds": 245.2075297832489,
+      "wall_seconds": 251.89341759681702,
+      "peak_cuda_allocated_mib": 3736.59765625,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "C03S-Soft7-20261",
+      "hypothesis": "Prospectively registered supplemental EMA robustness check, seeds20261-20264 fixed before viewing any primary paired candidate results. Execute regardless of primary outcomes; unchanged configuration, same200cap/patience10, no tuning.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10
+      },
+      "seed": 20261,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 25,
+      "best_epoch": 15,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6825606822967529,
+        "acc5": 0.5240174672489083,
+        "acc7": 0.43231441048034935,
+        "corr": 0.8139166086237773
+      },
+      "training_seconds": 188.07997465133667,
+      "wall_seconds": 194.877774477005,
+      "peak_cuda_allocated_mib": 3316.478515625,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "C03S-Soft7-20262",
+      "hypothesis": "Prospectively registered supplemental EMA robustness check, seeds20261-20264 fixed before viewing any primary paired candidate results. Execute regardless of primary outcomes; unchanged configuration, same200cap/patience10, no tuning.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10
+      },
+      "seed": 20262,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 22,
+      "best_epoch": 12,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6929646730422974,
+        "acc5": 0.5545851528384279,
+        "acc7": 0.462882096069869,
+        "corr": 0.8084014460392488
+      },
+      "training_seconds": 163.91636753082275,
+      "wall_seconds": 170.67551589012146,
+      "peak_cuda_allocated_mib": 3314.58642578125,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "C03S-Soft7-20263",
+      "hypothesis": "Prospectively registered supplemental EMA robustness check, seeds20261-20264 fixed before viewing any primary paired candidate results. Execute regardless of primary outcomes; unchanged configuration, same200cap/patience10, no tuning.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10
+      },
+      "seed": 20263,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 38,
+      "best_epoch": 28,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6647850871086121,
+        "acc5": 0.5764192139737991,
+        "acc7": 0.4847161572052402,
+        "corr": 0.8240065562160865
+      },
+      "training_seconds": 282.3243989944458,
+      "wall_seconds": 289.55585765838623,
+      "peak_cuda_allocated_mib": 3315.81884765625,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "C03S-Soft7-20264",
+      "hypothesis": "Prospectively registered supplemental EMA robustness check, seeds20261-20264 fixed before viewing any primary paired candidate results. Execute regardless of primary outcomes; unchanged configuration, same200cap/patience10, no tuning.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10
+      },
+      "seed": 20264,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 27,
+      "best_epoch": 17,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6651607155799866,
+        "acc5": 0.5764192139737991,
+        "acc7": 0.4978165938864629,
+        "corr": 0.8201947949940902
+      },
+      "training_seconds": 200.18718147277832,
+      "wall_seconds": 207.96746730804443,
+      "peak_cuda_allocated_mib": 3315.41796875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "E01-smooth",
+      "hypothesis": "平滑绝对误差减少近零误差的梯度突变；若同预算MAE不降或细粒度明显退化则放弃此强度。",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "research_loss": "smooth",
+        "research_loss_scale": 0.5
+      },
+      "seed": 1111,
+      "reference": "Soft7-12epoch",
+      "status": "completed",
+      "planned_epochs": 12,
+      "actual_epochs": 12,
+      "best_epoch": 8,
+      "end_reason": "epoch_budget",
+      "metrics": {
+        "mae": 0.7118366360664368,
+        "acc5": 0.5327510917030568,
+        "acc7": 0.44541484716157204,
+        "corr": 0.8109657287908385
+      },
+      "training_seconds": 92.97411251068115,
+      "wall_seconds": 101.39249062538147,
+      "peak_cuda_allocated_mib": 3315.89013671875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "E02-mixed",
+      "hypothesis": "Pure L1 may underweight large intensity errors; adding 0.1 MSE increases their gradient. Reject if matched validation MAE or fine-grained accuracy deteriorates.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "research_loss": "mixed",
+        "research_loss_scale": 0.1
+      },
+      "seed": 1111,
+      "reference": "Soft7-12epoch",
+      "status": "completed",
+      "planned_epochs": 12,
+      "actual_epochs": 12,
+      "best_epoch": 5,
+      "end_reason": "epoch_budget",
+      "metrics": {
+        "mae": 0.7215221524238586,
+        "acc5": 0.5414847161572053,
+        "acc7": 0.4497816593886463,
+        "corr": 0.7975451434176337
+      },
+      "training_seconds": 93.64237070083618,
+      "wall_seconds": 100.6215410232544,
+      "peak_cuda_allocated_mib": 3315.89013671875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "E03-slowbert",
+      "hypothesis": "Historical degradation points to representation drift. Halving BERT learning rate may preserve pretrained features; reject short-budget benefit if MAE does not improve, but do not infer full convergence from 12 epochs.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "lr_bert": 2.5e-05
+      },
+      "seed": 1111,
+      "reference": "Soft7-12epoch",
+      "status": "completed",
+      "planned_epochs": 12,
+      "actual_epochs": 12,
+      "best_epoch": 11,
+      "end_reason": "epoch_budget",
+      "metrics": {
+        "mae": 0.7050095200538635,
+        "acc5": 0.5633187772925764,
+        "acc7": 0.4585152838427948,
+        "corr": 0.8029457905227453
+      },
+      "training_seconds": 94.78898334503174,
+      "wall_seconds": 101.74194407463074,
+      "peak_cuda_allocated_mib": 3315.89013671875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "E04-weakaux",
+      "hypothesis": "Auxiliary clustering may pull representations away from sentiment intensity. Reduce eta tenfold without changing geometry or batches; reject if matched MAE fails to improve.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "eta": 0.001
+      },
+      "seed": 1111,
+      "reference": "Soft7-12epoch",
+      "status": "completed",
+      "planned_epochs": 12,
+      "actual_epochs": 12,
+      "best_epoch": 9,
+      "end_reason": "epoch_budget",
+      "metrics": {
+        "mae": 0.6868411302566528,
+        "acc5": 0.5414847161572053,
+        "acc7": 0.44541484716157204,
+        "corr": 0.8103237614765495
+      },
+      "training_seconds": 93.43242526054382,
+      "wall_seconds": 100.87909007072449,
+      "peak_cuda_allocated_mib": 3315.89013671875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "E05-rank",
+      "hypothesis": "L1 supervises each intensity independently; add a small margin-order penalty for label gaps >=.5. If MAE does not improve or fine-grained accuracy worsens, reject this weight without repeated retries.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "research_loss": "rank",
+        "research_loss_scale": 0.1
+      },
+      "seed": 1111,
+      "reference": "Soft7-12epoch",
+      "status": "completed",
+      "planned_epochs": 12,
+      "actual_epochs": 12,
+      "best_epoch": 12,
+      "end_reason": "epoch_budget",
+      "metrics": {
+        "mae": 0.694607675075531,
+        "acc5": 0.5633187772925764,
+        "acc7": 0.4672489082969432,
+        "corr": 0.8053263195877899
+      },
+      "training_seconds": 94.67754316329956,
+      "wall_seconds": 101.53711271286011,
+      "peak_cuda_allocated_mib": 3315.89013671875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "F01-Soft7-6666",
+      "hypothesis": "Frozen confirmation of halved BERT initial learning rate; no tuning on these seeds.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10
+      },
+      "seed": 6666,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 30,
+      "best_epoch": 20,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6779676675796509,
+        "acc5": 0.5109170305676856,
+        "acc7": 0.4410480349344978,
+        "corr": 0.8103140393775481
+      },
+      "training_seconds": 225.5445544719696,
+      "wall_seconds": 231.56892895698547,
+      "peak_cuda_allocated_mib": 3315.77880859375,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "F02-slowbert-6666",
+      "hypothesis": "Frozen confirmation of halved BERT initial learning rate; no tuning on these seeds.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "lr_bert": 2.5e-05
+      },
+      "seed": 6666,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 33,
+      "best_epoch": 23,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6822264790534973,
+        "acc5": 0.5545851528384279,
+        "acc7": 0.462882096069869,
+        "corr": 0.8105890399102639
+      },
+      "training_seconds": 247.4426805973053,
+      "wall_seconds": 254.3282928466797,
+      "peak_cuda_allocated_mib": 3315.77880859375,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "F03-Soft7-7777",
+      "hypothesis": "Frozen confirmation of halved BERT initial learning rate; no tuning on these seeds.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10
+      },
+      "seed": 7777,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 37,
+      "best_epoch": 27,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6765056848526001,
+        "acc5": 0.5327510917030568,
+        "acc7": 0.4279475982532751,
+        "corr": 0.827510716263692
+      },
+      "training_seconds": 272.8254187107086,
+      "wall_seconds": 279.7374618053436,
+      "peak_cuda_allocated_mib": 3315.3427734375,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "F04-slowbert-7777",
+      "hypothesis": "Frozen confirmation of halved BERT initial learning rate; no tuning on these seeds.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "lr_bert": 2.5e-05
+      },
+      "seed": 7777,
+      "reference": "paired-Soft7-200cap-patience10",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 37,
+      "best_epoch": 27,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6772899627685547,
+        "acc5": 0.5589519650655022,
+        "acc7": 0.47161572052401746,
+        "corr": 0.8168174150397175
+      },
+      "training_seconds": 273.438663482666,
+      "wall_seconds": 280.35400390625,
+      "peak_cuda_allocated_mib": 3315.3427734375,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "L01-Soft7-1111",
+      "hypothesis": "Matched longer-budget reference for the slow-BERT convergence hypothesis; fresh pretrained start, same validation MAE selection, up to 200 epochs with patience10.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10
+      },
+      "seed": 1111,
+      "reference": "Soft7-full-budget",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 22,
+      "best_epoch": 12,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6836133599281311,
+        "acc5": 0.5458515283842795,
+        "acc7": 0.4585152838427948,
+        "corr": 0.8201650248665019
+      },
+      "training_seconds": 165.77037024497986,
+      "wall_seconds": 172.57967853546143,
+      "peak_cuda_allocated_mib": 3315.89013671875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "L02-slowbert-1111",
+      "hypothesis": "Test whether halved BERT learning rate was disadvantaged by the short pilot: matched 200-epoch cap/patience10, fresh pretrained initialization. Reject if longer-budget MAE still fails to beat reference.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "lr_bert": 2.5e-05
+      },
+      "seed": 1111,
+      "reference": "L01-Soft7-1111",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 61,
+      "best_epoch": 51,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6679638028144836,
+        "acc5": 0.5545851528384279,
+        "acc7": 0.4672489082969432,
+        "corr": 0.8199528181181245
+      },
+      "training_seconds": 452.50253438949585,
+      "wall_seconds": 459.41994404792786,
+      "peak_cuda_allocated_mib": 3316.765625,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "L03-earlyschedule-1111",
+      "hypothesis": "Default scheduler waits20 while early stopping waits10, often preventing any decay. Set scheduler patience3 with otherwise identical long-budget reference; require actual LR changes and MAE improvement.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "when": 3
+      },
+      "seed": 1111,
+      "reference": "L01-Soft7-1111",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 28,
+      "best_epoch": 18,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6810854077339172,
+        "acc5": 0.5676855895196506,
+        "acc7": 0.462882096069869,
+        "corr": 0.8207943139080948
+      },
+      "training_seconds": 208.35300278663635,
+      "wall_seconds": 215.65568590164185,
+      "peak_cuda_allocated_mib": 3316.765625,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "R01-simple-fusion",
+      "hypothesis": "Auxiliary clustering and geometry may be unnecessary for intensity prediction. Disable both while keeping initialization, warmup selection boundary and 12-epoch budget fixed; reject if MAE and fine-grained metrics fail to improve.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "use_mmc": false,
+        "use_geometry": false
+      },
+      "seed": 1111,
+      "reference": "Soft7-12epoch",
+      "status": "failed",
+      "planned_epochs": 12,
+      "actual_epochs": null,
+      "best_epoch": null,
+      "end_reason": null,
+      "metrics": null,
+      "training_seconds": null,
+      "wall_seconds": 7.8191986083984375,
+      "peak_cuda_allocated_mib": null,
+      "reload_status": null,
+      "failure_reason": "see console log"
+    },
+    {
+      "id": "R01b-simple-fusion",
+      "hypothesis": "Remove auxiliary clustering and geometry together while preserving warmup and initialization protocol. Config/parser repair only enables this path; no new parameters or evaluation changes. Compare to matched 12-epoch Soft7 reference.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "use_mmc": false,
+        "use_geometry": false,
+        "geometry_mode": "hard"
+      },
+      "seed": 1111,
+      "reference": "Soft7-12epoch",
+      "status": "completed",
+      "planned_epochs": 12,
+      "actual_epochs": 12,
+      "best_epoch": 11,
+      "end_reason": "epoch_budget",
+      "metrics": {
+        "mae": 0.7051444053649902,
+        "acc5": 0.5676855895196506,
+        "acc7": 0.49344978165938863,
+        "corr": 0.8121519566784914
+      },
+      "training_seconds": 87.82635569572449,
+      "wall_seconds": 94.29771733283997,
+      "peak_cuda_allocated_mib": 3265.76513671875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "R02-no-geometry",
+      "hypothesis": "Separate the R01b simplification: retain auxiliary prototype learning but disable geometric correction only. If matched MAE worsens, removal is not supported; inactive hard mode only satisfies configuration validation.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "use_geometry": false,
+        "geometry_mode": "hard"
+      },
+      "seed": 1111,
+      "reference": "Soft7-12epoch",
+      "status": "completed",
+      "planned_epochs": 12,
+      "actual_epochs": 12,
+      "best_epoch": 12,
+      "end_reason": "epoch_budget",
+      "metrics": {
+        "mae": 0.6957650780677795,
+        "acc5": 0.519650655021834,
+        "acc7": 0.42358078602620086,
+        "corr": 0.8134459557000259
+      },
+      "training_seconds": 92.11821055412292,
+      "wall_seconds": 98.68095016479492,
+      "peak_cuda_allocated_mib": 3314.603515625,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "R03-fusion-rnc",
+      "hypothesis": "Prototype clustering may primarily separate modalities. A single-view Rank-N-Contrast style loss on fused 128D features directly supervises continuous label ordering, unlike prior scalar rank loss. Fixed T2 and weight.05; reject if matched MAE fails to improve.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "research_rnc_weight": 0.05
+      },
+      "seed": 1111,
+      "reference": "Soft7-12epoch",
+      "status": "completed",
+      "planned_epochs": 12,
+      "actual_epochs": 12,
+      "best_epoch": 11,
+      "end_reason": "epoch_budget",
+      "metrics": {
+        "mae": 0.6952434778213501,
+        "acc5": 0.5545851528384279,
+        "acc7": 0.4585152838427948,
+        "corr": 0.8169034344068821
+      },
+      "training_seconds": 92.90313458442688,
+      "wall_seconds": 99.8993272781372,
+      "peak_cuda_allocated_mib": 3315.89013671875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "R04-center-modalities",
+      "hypothesis": "Fixed modality mean offsets may dominate prototype routing. Estimate three means from training only after warmup, center auxiliary/geometry features consistently, keep main fusion raw. Reject prediction benefit if MAE does not improve even if modality separability drops.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "prototype_center_modalities": true
+      },
+      "seed": 1111,
+      "reference": "Soft7-12epoch",
+      "status": "completed",
+      "planned_epochs": 12,
+      "actual_epochs": 12,
+      "best_epoch": 12,
+      "end_reason": "epoch_budget",
+      "metrics": {
+        "mae": 0.6864542961120605,
+        "acc5": 0.5327510917030568,
+        "acc7": 0.4410480349344978,
+        "corr": 0.8194614382183544
+      },
+      "training_seconds": 92.11732959747314,
+      "wall_seconds": 99.23589277267456,
+      "peak_cuda_allocated_mib": 3315.9228515625,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "R05-faster-main",
+      "hypothesis": "Randomly initialized non-BERT layers may adapt too slowly at lr1e-4. Hold BERT fixed at5e-5 and raise main plus prototype LR to5e-4; this tests aggregate non-BERT optimization, not fusion head alone. Reject if same-budget MAE does not meet promotion threshold.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "lr_main": 0.0005
+      },
+      "seed": 1111,
+      "reference": "Soft7-12epoch",
+      "status": "completed",
+      "planned_epochs": 12,
+      "actual_epochs": 12,
+      "best_epoch": 12,
+      "end_reason": "epoch_budget",
+      "metrics": {
+        "mae": 0.7012556791305542,
+        "acc5": 0.537117903930131,
+        "acc7": 0.4366812227074236,
+        "corr": 0.8095653587583487
+      },
+      "training_seconds": 92.1213846206665,
+      "wall_seconds": 98.68884539604187,
+      "peak_cuda_allocated_mib": 3315.89013671875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "R06-distribution-head",
+      "hypothesis": "A seven-bin probability head with expectation regression and 0.1 interpolated-label CE may represent adjacent sentiment levels more coherently than scalar regression. Preserve shared initialization and use same12epoch budget; reject if MAE fails threshold without convergence evidence.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "research_distribution_head": true
+      },
+      "seed": 1111,
+      "reference": "Soft7-12epoch",
+      "status": "completed",
+      "planned_epochs": 12,
+      "actual_epochs": 12,
+      "best_epoch": 12,
+      "end_reason": "epoch_budget",
+      "metrics": {
+        "mae": 0.7284473180770874,
+        "acc5": 0.5633187772925764,
+        "acc7": 0.4672489082969432,
+        "corr": 0.7905533115985249
+      },
+      "training_seconds": 91.92589950561523,
+      "wall_seconds": 98.9796290397644,
+      "peak_cuda_allocated_mib": 3315.9033203125,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "R07-ema",
+      "hypothesis": "Smooth noisy neighboring optimization updates using EMA decay.98 starting after warmup/prototype init; average model and geometry state together, evaluate only EMA per epoch and save inference weights. Same12epoch reference, no decay sweep; training resume unsupported.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "research_ema_decay": 0.98
+      },
+      "seed": 1111,
+      "reference": "Soft7-12epoch",
+      "status": "completed",
+      "planned_epochs": 12,
+      "actual_epochs": 12,
+      "best_epoch": 12,
+      "end_reason": "epoch_budget",
+      "metrics": {
+        "mae": 0.6807878613471985,
+        "acc5": 0.5633187772925764,
+        "acc7": 0.462882096069869,
+        "corr": 0.8154867479455508
+      },
+      "training_seconds": 95.52331328392029,
+      "wall_seconds": 102.68660831451416,
+      "peak_cuda_allocated_mib": 3737.53857421875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "R08-freeze-bottom6",
+      "hypothesis": "With1284training samples, updating all BERT layers may overfit. Freeze embeddings and bottom6Transformer layers, preserve pretrained start/shared initialization and all other settings; test MAE and reduced trainable parameters/memory under same12epoch budget, no layer-count sweep.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "research_freeze_bert_layers": 6
+      },
+      "seed": 1111,
+      "reference": "Soft7-12epoch",
+      "status": "completed",
+      "planned_epochs": 12,
+      "actual_epochs": 12,
+      "best_epoch": 12,
+      "end_reason": "epoch_budget",
+      "metrics": {
+        "mae": 0.7244385480880737,
+        "acc5": 0.5327510917030568,
+        "acc7": 0.44541484716157204,
+        "corr": 0.7855408209302706
+      },
+      "training_seconds": 73.12418627738953,
+      "wall_seconds": 80.14300727844238,
+      "peak_cuda_allocated_mib": 1854.79638671875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "R09-ema-long",
+      "hypothesis": "EMA short-run score is near but below promotion threshold and last3epochs improve monotonically; fixed EMA lag motivates one fresh200epoch-cap patience10 diagnostic against same-budget L01, without changing decay or starting from trained weights.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "research_ema_decay": 0.98,
+        "num_epochs": 200,
+        "patience": 10
+      },
+      "seed": 1111,
+      "reference": "L01-Soft7-1111",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 23,
+      "best_epoch": 13,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6761569380760193,
+        "acc5": 0.5589519650655022,
+        "acc7": 0.462882096069869,
+        "corr": 0.8181622339366756
+      },
+      "training_seconds": 178.3556718826294,
+      "wall_seconds": 184.9188687801361,
+      "peak_cuda_allocated_mib": 3737.53857421875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "R10-label-init",
+      "hypothesis": "Feature Kmeans may initialize modality rather than sentiment clusters. Initialize7prototypes from train-only rounded-label class means and continuous sentiment means, then unchanged soft optimization. No centering/EMA combination; same12epoch budget, reject if MAE threshold unmet.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "prototype_init_method": "label_bins"
+      },
+      "seed": 1111,
+      "reference": "Soft7-12epoch",
+      "status": "completed",
+      "planned_epochs": 12,
+      "actual_epochs": 12,
+      "best_epoch": 12,
+      "end_reason": "epoch_budget",
+      "metrics": {
+        "mae": 0.713836669921875,
+        "acc5": 0.5458515283842795,
+        "acc7": 0.4672489082969432,
+        "corr": 0.8018424583394635
+      },
+      "training_seconds": 91.4055700302124,
+      "wall_seconds": 98.41703748703003,
+      "peak_cuda_allocated_mib": 3315.89013671875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "U01-EMA-6666",
+      "hypothesis": "Complete the fixed union of all existing confirmation seeds for the two retained candidates, with only4missing trainings and all references reused. No parameter changes or seed replacement. Preserve each prior stage separately; this is not new independent validation data.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "research_ema_decay": 0.98
+      },
+      "seed": 6666,
+      "reference": "F01-Soft7-6666",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 30,
+      "best_epoch": 20,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6852551698684692,
+        "acc5": 0.5545851528384279,
+        "acc7": 0.45414847161572053,
+        "corr": 0.8064779516663503
+      },
+      "training_seconds": 228.92275762557983,
+      "wall_seconds": 235.6404664516449,
+      "peak_cuda_allocated_mib": 3736.61865234375,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "U02-EMA-7777",
+      "hypothesis": "Complete the fixed union of all existing confirmation seeds for the two retained candidates, with only4missing trainings and all references reused. No parameter changes or seed replacement. Preserve each prior stage separately; this is not new independent validation data.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "research_ema_decay": 0.98
+      },
+      "seed": 7777,
+      "reference": "F03-Soft7-7777",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 38,
+      "best_epoch": 28,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6694369912147522,
+        "acc5": 0.5676855895196506,
+        "acc7": 0.462882096069869,
+        "corr": 0.8239977199950957
+      },
+      "training_seconds": 288.45295095443726,
+      "wall_seconds": 295.15339183807373,
+      "peak_cuda_allocated_mib": 3736.7294921875,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "U03-slowbert-8888",
+      "hypothesis": "Complete the fixed union of all existing confirmation seeds for the two retained candidates, with only4missing trainings and all references reused. No parameter changes or seed replacement. Preserve each prior stage separately; this is not new independent validation data.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "lr_bert": 2.5e-05
+      },
+      "seed": 8888,
+      "reference": "C03-Soft7-8888",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 62,
+      "best_epoch": 52,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6841782331466675,
+        "acc5": 0.5327510917030568,
+        "acc7": 0.44541484716157204,
+        "corr": 0.8139299568847886
+      },
+      "training_seconds": 457.63010573387146,
+      "wall_seconds": 464.3222029209137,
+      "peak_cuda_allocated_mib": 3315.9384765625,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "U04-slowbert-9999",
+      "hypothesis": "Complete the fixed union of all existing confirmation seeds for the two retained candidates, with only4missing trainings and all references reused. No parameter changes or seed replacement. Preserve each prior stage separately; this is not new independent validation data.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {
+        "num_epochs": 200,
+        "patience": 10,
+        "lr_bert": 2.5e-05
+      },
+      "seed": 9999,
+      "reference": "C03-Soft7-9999",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 52,
+      "best_epoch": 42,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6802080273628235,
+        "acc5": 0.5502183406113537,
+        "acc7": 0.4497816593886463,
+        "corr": 0.8170172625235289
+      },
+      "training_seconds": 383.05513978004456,
+      "wall_seconds": 389.71735739707947,
+      "peak_cuda_allocated_mib": 3316.478515625,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "V01-Soft7-6666",
+      "hypothesis": "Frozen calibration confirmation seed one: train Soft7 from pretrained initialization for 12 epochs, then compare raw output to fixed prediction minus .1 on identical best-raw-MAE checkpoint.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {},
+      "seed": 6666,
+      "reference": "R00-Soft7-12epoch",
+      "status": "completed",
+      "planned_epochs": 12,
+      "actual_epochs": 12,
+      "best_epoch": 10,
+      "end_reason": "epoch_budget",
+      "metrics": {
+        "mae": 0.713447630405426,
+        "acc5": 0.5502183406113537,
+        "acc7": 0.45414847161572053,
+        "corr": 0.7958626071568531
+      },
+      "training_seconds": 94.0972580909729,
+      "wall_seconds": 101.17020440101624,
+      "peak_cuda_allocated_mib": 3314.173828125,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "V02-Soft7-7777",
+      "hypothesis": "Frozen calibration confirmation seed two: identical Soft7 training budget and fixed minus .1 output transform, no seed-specific refit or selection change.",
+      "source": "local MMRest loss/trajectory observations; standard loss adaptation, not novelty claim",
+      "core_changes": {},
+      "seed": 7777,
+      "reference": "R00-Soft7-12epoch",
+      "status": "completed",
+      "planned_epochs": 12,
+      "actual_epochs": 12,
+      "best_epoch": 8,
+      "end_reason": "epoch_budget",
+      "metrics": {
+        "mae": 0.7014020085334778,
+        "acc5": 0.5545851528384279,
+        "acc7": 0.4410480349344978,
+        "corr": 0.8028981690095923
+      },
+      "training_seconds": 93.3769588470459,
+      "wall_seconds": 100.45577645301819,
+      "peak_cuda_allocated_mib": 3315.3427734375,
+      "reload_status": "passed",
+      "failure_reason": null
+    },
+    {
+      "id": "Q01-source-exact-replay",
+      "hypothesis": "The delivered isolated source-snapshot replay reproduces the original full training trajectory and selected dev predictions.",
+      "seed": 1111,
+      "reference": "R09-ema-long",
+      "status": "completed",
+      "planned_epochs": 200,
+      "actual_epochs": 23,
+      "best_epoch": 13,
+      "end_reason": "early_stop",
+      "metrics": {
+        "mae": 0.6761569380760193,
+        "acc5": 0.5589519650655022,
+        "acc7": 0.462882096069869,
+        "corr": 0.8181622339366756
+      },
+      "training_seconds": 175.24317407608032,
+      "peak_cuda_allocated_mib": 3737.53857421875,
+      "reload_status": "passed",
+      "core_trajectory_exact": true,
+      "all_trace_fields_exact": true,
+      "selected_predictions_bitwise_exact": true
+    }
+  ],
+  "calibration_conditions": {
+    "exploration": 9,
+    "fixed_confirmation": 2
+  },
+  "technical_repairs": [
+    "Disk compression insufficient temporary space",
+    "UTF8 preflight",
+    "Legacy trace schema",
+    "Table event type filter",
+    "Paired geometry audit row-count schema"
+  ]
+}

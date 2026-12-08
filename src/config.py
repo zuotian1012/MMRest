@@ -54,9 +54,14 @@ def get_args():
     parser.add_argument('--use_mmc', type=str2bool, default=None)
     parser.add_argument('--use_geometry', type=str2bool, default=True)
     parser.add_argument('--mmc_reduction', choices=['mean_n', 'sum'], default='mean_n')
+    parser.add_argument('--research_ema_decay', type=float, default=0.0,
+                        help='Optional EMA for validated ungated Soft7; inference best only, no resume')
     parser.add_argument('--eta', type=float, default=0.01)
     parser.add_argument('--gamma', type=float, default=0.05)
     parser.add_argument('--projection', choices=['fig2', 'eq20'], default='fig2')
+    parser.add_argument('--geometry_mode', choices=['hard', 'soft_pairs'], default='hard')
+    parser.add_argument('--geometry_temperature', type=float, default=0.1)
+    parser.add_argument('--geometry_gate_grad', choices=['full'], default='full')
     parser.add_argument('--cluster_seed', type=int, default=0)
     parser.add_argument('--cluster_mode', choices=['kmeans', 'soft_prototypes'], default='kmeans')
     parser.add_argument('--prototype_temperature', type=float, default=1.0)
@@ -67,7 +72,8 @@ def get_args():
     parser.add_argument('--prototype_route_norm', choices=['none', 'l2'], default='none')
     parser.add_argument('--prototype_gate', choices=['none', 'sigmoid'], default='none')
     parser.add_argument('--prototype_gate_penalty', type=float, default=0.02)
-    parser.add_argument('--prototype_gate_lr', type=float, default=0.01)
+    parser.add_argument('--prototype_gate_lr', type=float, default=0.01,
+                        help='Gate Adam learning rate; zero keeps gate parameters fixed at initialization')
     parser.add_argument('--prototype_gate_start_epoch', type=int, default=4)
     parser.add_argument('--prototype_gate_ramp_epochs', type=int, default=3)
     parser.add_argument('--prototype_gate_threshold', type=float, default=0.5)
@@ -79,6 +85,12 @@ def get_args():
     parser.add_argument('--run_dir', type=str, default=None)
     parser.add_argument('--save_last_checkpoint', type=str2bool, default=False,
                         help='also retain final-epoch state and validation predictions before restoring best')
+    parser.add_argument('--keep_unused_modules', type=str2bool, default=False,
+                        help='retain legacy forward-unused parameters (comparison/debugging only)')
+    parser.add_argument('--checkpoint_state', choices=['full', 'inference'], default='full',
+                        help='best checkpoint: full training state or explicitly non-resumable inference state')
+    parser.add_argument('--last_checkpoint_state', choices=['full', 'inference'], default='full',
+                        help='last checkpoint state; full preserves optimizer history for diagnostics')
     parser.add_argument('--resume', type=str, default=None, help='resume a v2 validation-best checkpoint at an epoch boundary')
     parser.add_argument('--max_train_batches', type=int, default=0, help='smoke only; 0 uses all batches')
     parser.add_argument('--max_eval_batches', type=int, default=0, help='smoke only; 0 uses all batches')
@@ -237,6 +249,12 @@ def get_args():
         parser.error('batch_size, update_batch, epochs, patience and k must be positive')
     if min(args.max_train_batches, args.max_eval_batches, args.eta, args.gamma) < 0:
         parser.error('batch limits and loss/prediction weights must be nonnegative')
+    if not 0 <= args.research_ema_decay < 1:
+        parser.error('research_ema_decay must be finite and in [0,1)')
+    if args.research_ema_decay and (args.cluster_mode != 'soft_prototypes' or args.prototype_gate != 'none'
+            or args.prototype_assignment != 'soft' or args.geometry_mode != 'soft_pairs'
+            or not args.skip_test or args.checkpoint_state != 'inference' or args.resume or args.save_last_checkpoint):
+        parser.error('EMA supports validation-only ungated Soft7 soft_pairs, inference best, no resume/last')
     if args.cluster_mode == 'soft_prototypes':
         if not args.use_mmc or args.triplet_rule != 'cluster' or args.mmc_reduction != 'mean_n':
             parser.error('soft_prototypes requires use_mmc=True, triplet_rule=cluster, mmc_reduction=mean_n')
@@ -248,6 +266,15 @@ def get_args():
             parser.error('Invalid prototype temperature or weights')
     if args.skip_test and args.selection_rule != 'validation':
         parser.error('skip_test requires validation-only selection')
+    if args.geometry_mode == 'soft_pairs':
+        if (args.cluster_mode != 'soft_prototypes' or not args.use_geometry or
+                args.projection != 'fig2' or args.prototype_route_norm != 'none'
+                or args.prototype_gate != 'none'):
+            parser.error('soft_pairs requires persistent prototypes, enabled fig2 geometry and raw routing')
+        if not math.isfinite(args.geometry_temperature) or args.geometry_temperature <= 0:
+            parser.error('geometry_temperature must be positive and finite')
+    elif args.geometry_gate_grad != 'full':
+        parser.error('geometry_gate_grad=detached is only meaningful with soft_pairs')
     if args.save_last_checkpoint and (not args.run_dir or args.selection_rule != 'validation'):
         parser.error('save_last_checkpoint requires run_dir and validation-only selection')
     if args.prototype_gate != 'none':
@@ -255,7 +282,7 @@ def get_args():
             parser.error('Gates require soft_prototypes with soft or detached_soft assignment')
         if not args.prototype_warmup_epochs < args.prototype_gate_start_epoch <= args.num_epochs:
             parser.error('Gate start epoch must follow warmup and occur within training')
-        if (args.prototype_gate_ramp_epochs < 1 or args.prototype_gate_lr <= 0 or
+        if (args.prototype_gate_ramp_epochs < 1 or args.prototype_gate_lr < 0 or
                 args.prototype_gate_penalty < 0 or not all(math.isfinite(v) for v in
                 (args.prototype_gate_lr, args.prototype_gate_penalty)) or
                 not 0 < args.prototype_gate_threshold < args.prototype_gate_initial_probability < 1):

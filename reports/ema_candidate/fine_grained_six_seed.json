@@ -1,0 +1,279 @@
+{
+  "scope": "229fixedvalidation_examples, sixtrainingseeds, noindependenttest",
+  "seeds": [
+    8888,
+    9999,
+    20261,
+    20262,
+    20263,
+    20264
+  ],
+  "class_definition": "numpy.round(numpy.clip(y,-3,3)), same as Acc7",
+  "classes": [
+    {
+      "true_rounded_label": -3,
+      "unique_validation_examples": 10,
+      "reference": {
+        "mae_mean": 1.111117959022522,
+        "mae_sample_sd_over_seeds": 0.08513183146715164,
+        "class_recall_mean": 0.19999999999999998,
+        "class_recall_sample_sd_over_seeds": 0.08944271909999157
+      },
+      "candidate": {
+        "mae_mean": 1.1051491498947144,
+        "mae_sample_sd_over_seeds": 0.07718577235937119,
+        "class_recall_mean": 0.21666666666666667,
+        "class_recall_sample_sd_over_seeds": 0.1169045194450012
+      },
+      "delta_mae": -0.005968809127807617,
+      "delta_recall_pp": 1.6666666666666692
+    },
+    {
+      "true_rounded_label": -2,
+      "unique_validation_examples": 30,
+      "reference": {
+        "mae_mean": 0.7787321209907532,
+        "mae_sample_sd_over_seeds": 0.08130040019750595,
+        "class_recall_mean": 0.4388888888888889,
+        "class_recall_sample_sd_over_seeds": 0.11434191739722609
+      },
+      "candidate": {
+        "mae_mean": 0.748921811580658,
+        "mae_sample_sd_over_seeds": 0.03678542748093605,
+        "class_recall_mean": 0.5111111111111111,
+        "class_recall_sample_sd_over_seeds": 0.04554200340426487
+      },
+      "delta_mae": -0.029810309410095215,
+      "delta_recall_pp": 7.222222222222219
+    },
+    {
+      "true_rounded_label": -1,
+      "unique_validation_examples": 32,
+      "reference": {
+        "mae_mean": 0.6023897528648376,
+        "mae_sample_sd_over_seeds": 0.0591476634144783,
+        "class_recall_mean": 0.5208333333333334,
+        "class_recall_sample_sd_over_seeds": 0.0756912588524373
+      },
+      "candidate": {
+        "mae_mean": 0.582356870174408,
+        "mae_sample_sd_over_seeds": 0.027179567143321037,
+        "class_recall_mean": 0.5885416666666666,
+        "class_recall_sample_sd_over_seeds": 0.05382504451151589
+      },
+      "delta_mae": -0.020032882690429688,
+      "delta_recall_pp": 6.770833333333326
+    },
+    {
+      "true_rounded_label": 0,
+      "unique_validation_examples": 49,
+      "reference": {
+        "mae_mean": 0.6534313559532166,
+        "mae_sample_sd_over_seeds": 0.07544606924057007,
+        "class_recall_mean": 0.46938775510204084,
+        "class_recall_sample_sd_over_seeds": 0.05772300254584062
+      },
+      "candidate": {
+        "mae_mean": 0.6967177391052246,
+        "mae_sample_sd_over_seeds": 0.04918042942881584,
+        "class_recall_mean": 0.41496598639455784,
+        "class_recall_sample_sd_over_seeds": 0.054251434115311255
+      },
+      "delta_mae": 0.04328638315200806,
+      "delta_recall_pp": -5.4421768707483
+    },
+    {
+      "true_rounded_label": 1,
+      "unique_validation_examples": 39,
+      "reference": {
+        "mae_mean": 0.7304180264472961,
+        "mae_sample_sd_over_seeds": 0.054379601031541824,
+        "class_recall_mean": 0.4102564102564103,
+        "class_recall_sample_sd_over_seeds": 0.06686361441233485
+      },
+      "candidate": {
+        "mae_mean": 0.7576858401298523,
+        "mae_sample_sd_over_seeds": 0.029401877894997597,
+        "class_recall_mean": 0.37606837606837606,
+        "class_recall_sample_sd_over_seeds": 0.05771604449960386
+      },
+      "delta_mae": 0.027267813682556152,
+      "delta_recall_pp": -3.4188034188034235
+    },
+    {
+      "true_rounded_label": 2,
+      "unique_validation_examples": 50,
+      "reference": {
+        "mae_mean": 0.6006511449813843,
+        "mae_sample_sd_over_seeds": 0.07543138414621353,
+        "class_recall_mean": 0.5866666666666667,
+        "class_recall_sample_sd_over_seeds": 0.0835862827661732
+      },
+      "candidate": {
+        "mae_mean": 0.5614567995071411,
+        "mae_sample_sd_over_seeds": 0.024793675169348717,
+        "class_recall_mean": 0.5766666666666668,
+        "class_recall_sample_sd_over_seeds": 0.026583202716502493
+      },
+      "delta_mae": -0.039194345474243164,
+      "delta_recall_pp": -0.9999999999999898
+    },
+    {
+      "true_rounded_label": 3,
+      "unique_validation_examples": 19,
+      "reference": {
+        "mae_mean": 0.61484295129776,
+        "mae_sample_sd_over_seeds": 0.08884422481060028,
+        "class_recall_mean": 0.21052631578947367,
+        "class_recall_sample_sd_over_seeds": 0.0665742665298606
+      },
+      "candidate": {
+        "mae_mean": 0.5866932272911072,
+        "mae_sample_sd_over_seeds": 0.02531980350613594,
+        "class_recall_mean": 0.22807017543859645,
+        "class_recall_sample_sd_over_seeds": 0.07923922660095589
+      },
+      "delta_mae": -0.028149724006652832,
+      "delta_recall_pp": 1.7543859649122777
+    }
+  ],
+  "mean_confusion_counts_per_seed": {
+    "reference": [
+      [
+        2.0,
+        6.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.16666666666666666,
+        13.166666666666666,
+        11.833333333333334,
+        3.1666666666666665,
+        1.6666666666666667,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        6.166666666666667,
+        16.666666666666668,
+        6.666666666666667,
+        1.5,
+        0.8333333333333334,
+        0.16666666666666666
+      ],
+      [
+        0.0,
+        2.1666666666666665,
+        11.5,
+        23.0,
+        10.0,
+        2.3333333333333335,
+        0.0
+      ],
+      [
+        0.0,
+        0.16666666666666666,
+        3.6666666666666665,
+        5.0,
+        16.0,
+        13.5,
+        0.6666666666666666
+      ],
+      [
+        0.0,
+        0.5,
+        1.3333333333333333,
+        3.8333333333333335,
+        13.666666666666666,
+        29.333333333333332,
+        1.3333333333333333
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.3333333333333333,
+        1.3333333333333333,
+        13.333333333333334,
+        4.0
+      ]
+    ],
+    "candidate": [
+      [
+        2.1666666666666665,
+        5.666666666666667,
+        1.1666666666666667,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        15.333333333333334,
+        9.833333333333334,
+        3.1666666666666665,
+        1.6666666666666667,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        5.5,
+        18.833333333333332,
+        4.833333333333333,
+        1.8333333333333333,
+        0.8333333333333334,
+        0.16666666666666666
+      ],
+      [
+        0.0,
+        1.8333333333333333,
+        13.5,
+        20.333333333333332,
+        10.666666666666666,
+        2.6666666666666665,
+        0.0
+      ],
+      [
+        0.0,
+        0.16666666666666666,
+        3.5,
+        5.0,
+        14.666666666666666,
+        15.333333333333334,
+        0.3333333333333333
+      ],
+      [
+        0.0,
+        0.8333333333333334,
+        1.0,
+        3.0,
+        14.0,
+        28.833333333333332,
+        2.3333333333333335
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.3333333333333333,
+        0.8333333333333334,
+        13.5,
+        4.333333333333333
+      ]
+    ]
+  },
+  "mean_prediction_variance_across_seeds": {
+    "reference": 0.07194545120000839,
+    "candidate": 0.042251378297805786
+  },
+  "examples_with_lower_seed_mean_absolute_error": 124,
+  "examples_with_higher_seed_mean_absolute_error": 105,
+  "note": "Class/support counts are unique dev examples, not six times as many independent observations. These diagnostics do not alter selection."
+}

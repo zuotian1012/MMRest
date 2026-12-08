@@ -1,4 +1,5 @@
 import io
+from contextlib import nullcontext
 import PyMMLCNLoss
 import torch
 from torch import nn
@@ -28,6 +29,7 @@ from training_utils import average_accumulated_gradients
 from run_record import write_json
 from soft_prototypes import SoftPrototypeLoss, PrototypeOptimizer
 from prototype_diagnostics import summarize_memberships
+from model_storage import prune_unused_modules
 
 
 class ConsoleFileTee(io.TextIOBase):
@@ -56,6 +58,7 @@ class Solver(object):
         # hyp_params==args
         self.hp = hp = hyp_params
         self.epoch_i = 0
+        self.research_ema = None
         self.train_loader = train_loader
         self.dev_loader = dev_loader
         self.test_loader = test_loader
@@ -94,7 +97,7 @@ class Solver(object):
 
         # initialize the model
         if model is None:
-            self.model = model = MMRest(hp)
+            self.model = model = MMRest(hp, retain_unused_for_initialization=True)
 
         if torch.cuda.is_available():
             # if False:
@@ -146,6 +149,16 @@ class Solver(object):
                         # nn.init.xavier_normal_()
                         nn.init.xavier_normal_(p)
 
+        if isinstance(model, MMRest) and not getattr(hp, 'keep_unused_modules', False):
+            removed = prune_unused_modules(model)
+            active = {id(parameter) for parameter in model.parameters()}
+            bert_param = [parameter for parameter in bert_param if id(parameter) in active]
+            main_param = [parameter for parameter in main_param if id(parameter) in active]
+            mmilb_param = [parameter for parameter in mmilb_param if id(parameter) in active]
+            print('Released {:,} forward-unused parameters after legacy initialization.'.format(removed))
+            if self.device.type == 'cuda':
+                torch.cuda.empty_cache()
+
         optimizer_main_group = [
             {'params': bert_param, 'weight_decay': hp.weight_decay_bert, 'lr': hp.lr_bert},
             {'params': main_param, 'weight_decay': hp.weight_decay_main, 'lr': hp.lr_main}
@@ -154,6 +167,13 @@ class Solver(object):
         self.optimizer_main = getattr(torch.optim, self.hp.optim)(
             optimizer_main_group
         )
+        self.storage_stats = {
+            'unused_modules_pruned': getattr(model, 'unused_modules_pruned', False),
+            'model_parameters': sum(parameter.numel() for parameter in model.parameters()),
+            'model_parameter_bytes': sum(parameter.numel() * parameter.element_size() for parameter in model.parameters()),
+            'cuda_allocated_after_initialization_mib': (torch.cuda.memory_allocated() / 2**20
+                                                       if self.device.type == 'cuda' else None),
+        }
 
         if self.is_train:
             self._prepare_metric_optimizer()
@@ -192,8 +212,9 @@ class Solver(object):
     def _format_cluster_variance_log(self, prefix='', empty_message=''):
         if self.soft_prototypes and hasattr(self.c_sim_loss, 'last_diagnostics'):
             stats = self.c_sim_loss.last_diagnostics
-            return '{}K={} usage={:.2f} entropy={:.3f}'.format(
-                prefix, '{}/{}'.format(self.c_sim_loss._cached_K, self.hp.k),
+            label = 'K_threshold' if getattr(self.hp, 'geometry_mode', 'hard') == 'soft_pairs' else 'K'
+            return '{}{}={} usage={:.2f} entropy={:.3f}'.format(
+                prefix, label, '{}/{}'.format(self.c_sim_loss._cached_K, self.hp.k),
                 stats['effective_usage'], stats['assignment_entropy'])
         # The public snapshot calls this method but does not define it.
         # Report available cache size only; do not fabricate variance statistics.
@@ -376,6 +397,8 @@ class Solver(object):
                     if stage == 1:
                         y_loss = criterion(preds, y)
                         if self.soft_prototypes and bool(self.c_sim_loss.initialized) and i_batch == 0:
+                            self.first_train_batch_task_loss = float(y_loss.detach())
+                            self.first_train_batch_geometry = getattr(model, 'last_geometry_diagnostics', None)
                             targets = (clus_text, clus_visual, clus_acoustic, self.c_sim_loss.centers,
                                        self.c_sim_loss.sentiment_logits, self.c_sim_loss.M_0, self.c_sim_loss.Delta_M)
                             names = ('features', 'centers', 'sentiment_logits', 'M_0', 'Delta_M')
@@ -414,6 +437,8 @@ class Solver(object):
                                 self.c_sim_loss.sync_cache()
                         optimizer.step()
                         self.run_stats['main_steps'] += 1
+                        if self.research_ema is not None:
+                            self.research_ema.update()
 
                     proc_loss += loss.item() * batch_size
                     proc_size += batch_size
@@ -519,8 +544,12 @@ class Solver(object):
                                              self.optimizer_main, self.optimizer_metric, self.scheduler_main, restore_rng=True)
                 if not resumed.get('loader_states') or resumed['selection']['rule'] != 'validation':
                     raise ValueError('Resume requires a validation-best checkpoint with loader RNG states; last snapshots are inference-only in this trainer')
-                allowed_changes = {'run_dir', 'resume', 'num_epochs', 'word2id', 'save_last_checkpoint'}
+                allowed_changes = {'run_dir', 'resume', 'num_epochs', 'word2id', 'save_last_checkpoint',
+                                   'keep_unused_modules', 'checkpoint_state', 'last_checkpoint_state'}
                 changed = [k for k, v in resumed['config'].items() if k not in allowed_changes and requested_config.get(k) != v]
+                anchor_key = 'prototype_gate_anchor_probability'
+                if requested_config.get(anchor_key, 1.) != resumed['config'].get(anchor_key, 1.) and anchor_key not in changed:
+                    changed.append(anchor_key)
                 if changed:
                     raise ValueError('Resume configuration differs: {}'.format(changed))
                 for name, loader in [('train', self.train_loader), ('valid', self.dev_loader), ('test', self.test_loader)]:
@@ -537,6 +566,10 @@ class Solver(object):
                 start = time.time()
                 if self.soft_prototypes and epoch > self.hp.prototype_warmup_epochs and not bool(self.c_sim_loss.initialized):
                     self._initialize_prototypes()
+                if (getattr(self.hp, 'research_ema_decay', 0.) and self.research_ema is None
+                        and bool(self.c_sim_loss.initialized)):
+                    from research_ema import ResearchEMA
+                    self.research_ema = ResearchEMA((model, self.c_sim_loss), self.hp.research_ema_decay)
                 if self.soft_prototypes and self.c_sim_loss.gate_mode != 'none':
                     strength = min(1., max(0., (epoch - self.hp.prototype_gate_start_epoch + 1)
                                            / self.hp.prototype_gate_ramp_epochs))
@@ -546,7 +579,8 @@ class Solver(object):
                 variance_line = self._format_cluster_variance_log(prefix="    ", empty_message='    K=0 (no clusters cached)')
                 if variance_line:
                     print(variance_line)
-                val_loss, valid_predictions, valid_truths = evaluate(model, criterion, epoch, test=False)
+                with self.research_ema.average_parameters() if self.research_ema is not None else nullcontext():
+                    val_loss, valid_predictions, valid_truths = evaluate(model, criterion, epoch, test=False)
                 last_epoch = epoch
                 if validation_only:
                     test_loss, results, truths = None, None, None
@@ -557,10 +591,16 @@ class Solver(object):
                 duration = end - start
                 scheduler_main.step(val_loss)
                 trace_row = {'epoch': epoch, 'train_loss': train_loss, 'valid_mae': val_loss}
+                if self.research_ema is not None:
+                    trace_row['ema'] = {'decay': self.research_ema.decay, 'updates': self.research_ema.steps,
+                        'validation_weights': 'ema', 'train_population_weights': 'raw'}
+                trace_row['learning_rates_next_epoch'] = [group['lr'] for group in optimizer_main.param_groups]
                 if self.soft_prototypes:
                     trace_row['prototype_initialized'] = bool(self.c_sim_loss.initialized)
                     trace_row['prototype_last_train_batch'] = getattr(self.c_sim_loss, 'last_diagnostics', None)
                     trace_row['prototype_first_train_batch_gradient_norms_eta_scaled'] = getattr(self, 'prototype_gradients', None)
+                    trace_row['first_train_batch_task_loss'] = getattr(self, 'first_train_batch_task_loss', None)
+                    trace_row['first_train_batch_geometry'] = getattr(self, 'first_train_batch_geometry', None)
                     if bool(self.c_sim_loss.initialized) and getattr(self.hp, 'prototype_population_diagnostics', False):
                         trace_row['prototype_full_train'] = self._prototype_population()
                 if self.hp.max_train_batches:
@@ -591,11 +631,12 @@ class Solver(object):
                     best_valid = val_loss
                     if validation_only:
                         best_epoch = epoch
-                        save_checkpoint(
-                            checkpoint_path, model, self.c_sim_loss, self.hp, epoch,
-                            self.optimizer_main, self.optimizer_metric, self.scheduler_main,
-                            {'best_valid': best_valid, 'patience': patience, 'rule': 'validation'},
-                            None, None, loader_states=loader_states())
+                        with self.research_ema.average_parameters() if self.research_ema is not None else nullcontext():
+                            save_checkpoint(
+                                checkpoint_path, model, self.c_sim_loss, self.hp, epoch,
+                                self.optimizer_main, self.optimizer_metric, self.scheduler_main,
+                                {'best_valid': best_valid, 'patience': patience, 'rule': 'validation'},
+                                None, None, loader_states=loader_states())
                         print('Saved validation-best checkpoint at {}'.format(checkpoint_path))
                     elif self.hp.dataset == "ur_funny":
                         eval_humor(results, truths, True)
@@ -640,7 +681,8 @@ class Solver(object):
                         self.optimizer_main, self.optimizer_metric, self.scheduler_main,
                         {'best_valid': best_valid, 'best_epoch': best_epoch, 'patience': patience,
                          'rule': 'validation_last', 'last_valid': val_loss},
-                        None, None, loader_states=loader_states())
+                        None, None, loader_states=loader_states(),
+                        state_policy=getattr(self.hp, 'last_checkpoint_state', 'full'))
                     torch.save({'epoch': last_epoch, 'predictions': valid_predictions.cpu(),
                                 'truths': valid_truths.cpu()}, last_path.with_suffix('.validation-predictions.pt'))
                     write_json(Path(self.hp.run_dir) / 'last-checkpoint.json', {

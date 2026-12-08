@@ -1,5 +1,12 @@
 # MMRest 论文复现
 
+## 可选EMA候选版本（2026-12-08）
+
+本分支在固定MOSI验证集上观察到小幅收益：八种子平均MAE下降约0.00294，6/8改善，Corr及部分情感档位存在退步。EMA是已有方法的适配，默认关闭，原学习率默认值保留；未声称测试集提升、统计显著性或新算法创新。
+
+见[候选说明与运行命令](EMA_CANDIDATE.md)、[真实参考版本来源](EMA_PROVENANCE.md)、[全部八种子比较](EMA_COMPARISON.md)、[全部尝试及负面结果](EMA_ATTEMPTS.md)。大权重、失败源码和完整实验现场只保留在本地。
+
+
 本项目用于复现 CVPR 2026 论文 **Multi-Metric Representation Learning Strategy Based on Clustering for Fine-Grained Multimodal Sentiment Analysis**。
 
 ## 当前状态

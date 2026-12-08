@@ -1,0 +1,650 @@
+{
+  "candidate": "C03 EMA decay.98",
+  "status": "completed",
+  "scope": "fixed229validation_examples; additional_seeds_are_not_new_data",
+  "pairs": [
+    {
+      "seed": 1111,
+      "group": "exploration",
+      "status": "completed",
+      "reference_id": "L01-Soft7-1111",
+      "candidate_id": "R09-ema-long",
+      "reference": {
+        "mae": 0.6836133599281311,
+        "acc5": 0.5458515283842795,
+        "acc7": 0.4585152838427948,
+        "corr": 0.8201650248665019
+      },
+      "candidate": {
+        "mae": 0.6761569380760193,
+        "acc5": 0.5589519650655022,
+        "acc7": 0.462882096069869,
+        "corr": 0.8181622339366756
+      },
+      "delta_candidate_minus_reference": {
+        "mae": -0.007456421852111816,
+        "acc5": 0.013100436681222627,
+        "acc7": 0.004366812227074246,
+        "corr": -0.002002790929826248
+      },
+      "identical_raw_training_epochs": 22,
+      "reference_epochs": [
+        12,
+        22
+      ],
+      "candidate_epochs": [
+        13,
+        23
+      ],
+      "training_seconds": [
+        165.77037024497986,
+        178.3556718826294
+      ],
+      "peak_cuda_allocated_mib": [
+        3315.89013671875,
+        3737.53857421875
+      ],
+      "common_prefix_diagnostic": {
+        "epochs": 22,
+        "reference_best_epoch": 12,
+        "candidate_best_epoch": 13,
+        "reference_best_mae": 0.6836132945972759,
+        "candidate_best_mae": 0.6761569625425548,
+        "delta_mae": -0.007456332054721182,
+        "note": "Derived equal-epoch-prefix diagnostic; does not replace preregistered full-protocol selection."
+      }
+    },
+    {
+      "seed": 8888,
+      "group": "primary",
+      "status": "completed",
+      "reference_id": "C03-Soft7-8888",
+      "candidate_id": "C03-EMA-8888",
+      "reference": {
+        "mae": 0.6824831366539001,
+        "acc5": 0.537117903930131,
+        "acc7": 0.4497816593886463,
+        "corr": 0.8198845652636213
+      },
+      "candidate": {
+        "mae": 0.677422285079956,
+        "acc5": 0.5414847161572053,
+        "acc7": 0.4497816593886463,
+        "corr": 0.8161793565934496
+      },
+      "delta_candidate_minus_reference": {
+        "mae": -0.005060851573944092,
+        "acc5": 0.004366812227074246,
+        "acc7": 0.0,
+        "corr": -0.0037052086701716558
+      },
+      "identical_raw_training_epochs": 40,
+      "reference_epochs": [
+        30,
+        40
+      ],
+      "candidate_epochs": [
+        31,
+        41
+      ],
+      "training_seconds": [
+        297.50386238098145,
+        315.1233730316162
+      ],
+      "peak_cuda_allocated_mib": [
+        3315.47705078125,
+        3736.392578125
+      ],
+      "common_prefix_diagnostic": {
+        "epochs": 40,
+        "reference_best_epoch": 30,
+        "candidate_best_epoch": 31,
+        "reference_best_mae": 0.6824830892825231,
+        "candidate_best_mae": 0.6774222507226936,
+        "delta_mae": -0.005060838559829528,
+        "note": "Derived equal-epoch-prefix diagnostic; does not replace preregistered full-protocol selection."
+      }
+    },
+    {
+      "seed": 9999,
+      "group": "primary",
+      "status": "completed",
+      "reference_id": "C03-Soft7-9999",
+      "candidate_id": "C03-EMA-9999",
+      "reference": {
+        "mae": 0.6985599994659424,
+        "acc5": 0.5065502183406113,
+        "acc7": 0.4017467248908297,
+        "corr": 0.8091190697003005
+      },
+      "candidate": {
+        "mae": 0.6929619908332825,
+        "acc5": 0.4978165938864629,
+        "acc7": 0.4148471615720524,
+        "corr": 0.8129048747881569
+      },
+      "delta_candidate_minus_reference": {
+        "mae": -0.005598008632659912,
+        "acc5": -0.008733624454148436,
+        "acc7": 0.013100436681222738,
+        "corr": 0.0037858050878564198
+      },
+      "identical_raw_training_epochs": 17,
+      "reference_epochs": [
+        7,
+        17
+      ],
+      "candidate_epochs": [
+        14,
+        24
+      ],
+      "training_seconds": [
+        128.5325517654419,
+        184.13324403762817
+      ],
+      "peak_cuda_allocated_mib": [
+        3314.60498046875,
+        3735.6513671875
+      ],
+      "common_prefix_diagnostic": {
+        "epochs": 17,
+        "reference_best_epoch": 7,
+        "candidate_best_epoch": 14,
+        "reference_best_mae": 0.6985600944689788,
+        "candidate_best_mae": 0.6929619994225981,
+        "delta_mae": -0.005598095046380758,
+        "note": "Derived equal-epoch-prefix diagnostic; does not replace preregistered full-protocol selection."
+      }
+    },
+    {
+      "seed": 20261,
+      "group": "prospective_supplemental",
+      "status": "completed",
+      "reference_id": "C03S-Soft7-20261",
+      "candidate_id": "C03S-EMA-20261",
+      "reference": {
+        "mae": 0.6825606822967529,
+        "acc5": 0.5240174672489083,
+        "acc7": 0.43231441048034935,
+        "corr": 0.8139166086237773
+      },
+      "candidate": {
+        "mae": 0.6734020709991455,
+        "acc5": 0.5633187772925764,
+        "acc7": 0.4759825327510917,
+        "corr": 0.8120428900212329
+      },
+      "delta_candidate_minus_reference": {
+        "mae": -0.009158611297607422,
+        "acc5": 0.0393013100436681,
+        "acc7": 0.04366812227074235,
+        "corr": -0.001873718602544483
+      },
+      "identical_raw_training_epochs": 25,
+      "reference_epochs": [
+        15,
+        25
+      ],
+      "candidate_epochs": [
+        16,
+        26
+      ],
+      "training_seconds": [
+        188.07997465133667,
+        200.5019588470459
+      ],
+      "peak_cuda_allocated_mib": [
+        3316.478515625,
+        3738.28466796875
+      ],
+      "common_prefix_diagnostic": {
+        "epochs": 25,
+        "reference_best_epoch": 15,
+        "candidate_best_epoch": 16,
+        "reference_best_mae": 0.6825607299284123,
+        "candidate_best_mae": 0.6734020832324132,
+        "delta_mae": -0.009158646695999084,
+        "note": "Derived equal-epoch-prefix diagnostic; does not replace preregistered full-protocol selection."
+      }
+    },
+    {
+      "seed": 20262,
+      "group": "prospective_supplemental",
+      "status": "completed",
+      "reference_id": "C03S-Soft7-20262",
+      "candidate_id": "C03S-EMA-20262",
+      "reference": {
+        "mae": 0.6929646730422974,
+        "acc5": 0.5545851528384279,
+        "acc7": 0.462882096069869,
+        "corr": 0.8084014460392488
+      },
+      "candidate": {
+        "mae": 0.6935169100761414,
+        "acc5": 0.5545851528384279,
+        "acc7": 0.45414847161572053,
+        "corr": 0.8106958308475326
+      },
+      "delta_candidate_minus_reference": {
+        "mae": 0.0005522370338439941,
+        "acc5": 0.0,
+        "acc7": -0.008733624454148492,
+        "corr": 0.0022943848082838114
+      },
+      "identical_raw_training_epochs": 22,
+      "reference_epochs": [
+        12,
+        22
+      ],
+      "candidate_epochs": [
+        24,
+        34
+      ],
+      "training_seconds": [
+        163.91636753082275,
+        261.61712670326233
+      ],
+      "peak_cuda_allocated_mib": [
+        3314.58642578125,
+        3735.77001953125
+      ],
+      "common_prefix_diagnostic": {
+        "epochs": 22,
+        "reference_best_epoch": 12,
+        "candidate_best_epoch": 17,
+        "reference_best_mae": 0.6929646524799963,
+        "candidate_best_mae": 0.6941118068570132,
+        "delta_mae": 0.0011471543770169568,
+        "note": "Derived equal-epoch-prefix diagnostic; does not replace preregistered full-protocol selection."
+      }
+    },
+    {
+      "seed": 20263,
+      "group": "prospective_supplemental",
+      "status": "completed",
+      "reference_id": "C03S-Soft7-20263",
+      "candidate_id": "C03S-EMA-20263",
+      "reference": {
+        "mae": 0.6647850871086121,
+        "acc5": 0.5764192139737991,
+        "acc7": 0.4847161572052402,
+        "corr": 0.8240065562160865
+      },
+      "candidate": {
+        "mae": 0.6630383729934692,
+        "acc5": 0.5589519650655022,
+        "acc7": 0.462882096069869,
+        "corr": 0.8200453559482312
+      },
+      "delta_candidate_minus_reference": {
+        "mae": -0.0017467141151428223,
+        "acc5": -0.017467248908296984,
+        "acc7": -0.021834061135371174,
+        "corr": -0.0039612002678552916
+      },
+      "identical_raw_training_epochs": 33,
+      "reference_epochs": [
+        28,
+        38
+      ],
+      "candidate_epochs": [
+        23,
+        33
+      ],
+      "training_seconds": [
+        282.3243989944458,
+        251.65697073936462
+      ],
+      "peak_cuda_allocated_mib": [
+        3315.81884765625,
+        3736.34375
+      ],
+      "common_prefix_diagnostic": {
+        "epochs": 33,
+        "reference_best_epoch": 28,
+        "candidate_best_epoch": 23,
+        "reference_best_mae": 0.6647850420797756,
+        "candidate_best_mae": 0.6630383784593974,
+        "delta_mae": -0.0017466636203782304,
+        "note": "Derived equal-epoch-prefix diagnostic; does not replace preregistered full-protocol selection."
+      }
+    },
+    {
+      "seed": 20264,
+      "group": "prospective_supplemental",
+      "status": "completed",
+      "reference_id": "C03S-Soft7-20264",
+      "candidate_id": "C03S-EMA-20264",
+      "reference": {
+        "mae": 0.6651607155799866,
+        "acc5": 0.5764192139737991,
+        "acc7": 0.4978165938864629,
+        "corr": 0.8201947949940902
+      },
+      "candidate": {
+        "mae": 0.6624573469161987,
+        "acc5": 0.5851528384279476,
+        "acc7": 0.48034934497816595,
+        "corr": 0.8160840766131583
+      },
+      "delta_candidate_minus_reference": {
+        "mae": -0.002703368663787842,
+        "acc5": 0.008733624454148492,
+        "acc7": -0.01746724890829693,
+        "corr": -0.00411071838093191
+      },
+      "identical_raw_training_epochs": 27,
+      "reference_epochs": [
+        17,
+        27
+      ],
+      "candidate_epochs": [
+        22,
+        32
+      ],
+      "training_seconds": [
+        200.18718147277832,
+        245.2075297832489
+      ],
+      "peak_cuda_allocated_mib": [
+        3315.41796875,
+        3736.59765625
+      ],
+      "common_prefix_diagnostic": {
+        "epochs": 27,
+        "reference_best_epoch": 17,
+        "candidate_best_epoch": 22,
+        "reference_best_mae": 0.6651607218267616,
+        "candidate_best_mae": 0.6624573661770883,
+        "delta_mae": -0.002703355649673278,
+        "note": "Derived equal-epoch-prefix diagnostic; does not replace preregistered full-protocol selection."
+      }
+    }
+  ],
+  "aggregates": {
+    "primary": {
+      "n": 2,
+      "reference": {
+        "mae": {
+          "mean": 0.6905215680599213,
+          "sample_sd": 0.011368058714600893
+        },
+        "acc5": {
+          "mean": 0.5218340611353711,
+          "sample_sd": 0.021614617765527703
+        },
+        "acc7": {
+          "mean": 0.425764192139738,
+          "sample_sd": 0.03396582791725774
+        },
+        "corr": {
+          "mean": 0.8145018174819609,
+          "sample_sd": 0.007612354915657863
+        }
+      },
+      "candidate": {
+        "mae": {
+          "mean": 0.6851921379566193,
+          "sample_sd": 0.010988231315820716
+        },
+        "acc5": {
+          "mean": 0.519650655021834,
+          "sample_sd": 0.03087802537932525
+        },
+        "acc7": {
+          "mean": 0.43231441048034935,
+          "sample_sd": 0.024702420303460152
+        },
+        "corr": {
+          "mean": 0.8145421156908033,
+          "sample_sd": 0.0023154082893944877
+        }
+      },
+      "delta_candidate_minus_reference": {
+        "mae": {
+          "mean": -0.005329430103302002,
+          "sample_sd": 0.000379827398780177
+        },
+        "acc5": {
+          "mean": -0.0021834061135370952,
+          "sample_sd": 0.009263407613797547
+        },
+        "acc7": {
+          "mean": 0.006550218340611369,
+          "sample_sd": 0.009263407613797587
+        },
+        "corr": {
+          "mean": 4.0298208842382e-05,
+          "sample_sd": 0.005296946626263376
+        }
+      },
+      "mae_improvement_seeds": [
+        8888,
+        9999
+      ],
+      "training_seconds_mean": [
+        213.01820707321167,
+        249.6283085346222
+      ],
+      "peak_cuda_allocated_mib_mean": [
+        3315.041015625,
+        3736.02197265625
+      ]
+    },
+    "prospective_supplemental": {
+      "n": 4,
+      "reference": {
+        "mae": {
+          "mean": 0.6763677895069122,
+          "sample_sd": 0.013827098575439515
+        },
+        "acc5": {
+          "mean": 0.5578602620087336,
+          "sample_sd": 0.024798726400874566
+        },
+        "acc7": {
+          "mean": 0.4694323144104804,
+          "sample_sd": 0.02863510272620961
+        },
+        "corr": {
+          "mean": 0.8166298514683006,
+          "sample_sd": 0.006884594829915137
+        }
+      },
+      "candidate": {
+        "mae": {
+          "mean": 0.6731036752462387,
+          "sample_sd": 0.014507972665592317
+        },
+        "acc5": {
+          "mean": 0.5655021834061136,
+          "sample_sd": 0.013576970965194814
+        },
+        "acc7": {
+          "mean": 0.4683406113537118,
+          "sample_sd": 0.012025263203681445
+        },
+        "corr": {
+          "mean": 0.8147170383575388,
+          "sample_sd": 0.004226146436282418
+        }
+      },
+      "delta_candidate_minus_reference": {
+        "mae": {
+          "mean": -0.003264114260673523,
+          "sample_sd": 0.004160391461856737
+        },
+        "acc5": {
+          "mean": 0.007641921397379903,
+          "sample_sd": 0.02375133751394574
+        },
+        "acc7": {
+          "mean": -0.0010917030567685615,
+          "sample_sd": 0.03033284713853668
+        },
+        "corr": {
+          "mean": -0.0019128131107619684,
+          "sample_sd": 0.002984890854095092
+        }
+      },
+      "mae_improvement_seeds": [
+        20261,
+        20263,
+        20264
+      ],
+      "training_seconds_mean": [
+        208.6269806623459,
+        239.74589651823044
+      ],
+      "peak_cuda_allocated_mib_mean": [
+        3315.575439453125,
+        3736.7490234375
+      ]
+    },
+    "all_new_seeds": {
+      "n": 6,
+      "reference": {
+        "mae": {
+          "mean": 0.6810857156912485,
+          "sample_sd": 0.013927703714205984
+        },
+        "acc5": {
+          "mean": 0.5458515283842794,
+          "sample_sd": 0.02843462112855845
+        },
+        "acc7": {
+          "mean": 0.45487627365356625,
+          "sample_sd": 0.03508881491509748
+        },
+        "corr": {
+          "mean": 0.8159205068061874,
+          "sample_sd": 0.006421509533968572
+        }
+      },
+      "candidate": {
+        "mae": {
+          "mean": 0.6771331628163656,
+          "sample_sd": 0.013762458217777709
+        },
+        "acc5": {
+          "mean": 0.5502183406113538,
+          "sample_sd": 0.029358491378116355
+        },
+        "acc7": {
+          "mean": 0.4563318777292577,
+          "sample_sd": 0.023556513465958384
+        },
+        "corr": {
+          "mean": 0.8146587308019603,
+          "sample_sd": 0.0034346136289764807
+        }
+      },
+      "delta_candidate_minus_reference": {
+        "mae": {
+          "mean": -0.003952552874883016,
+          "sample_sd": 0.0033987707456358887
+        },
+        "acc5": {
+          "mean": 0.0043668122270742364,
+          "sample_sd": 0.019528977969430476
+        },
+        "acc7": {
+          "mean": 0.0014556040756914153,
+          "sample_sd": 0.024182311100198178
+        },
+        "corr": {
+          "mean": -0.0012617760042271848,
+          "sample_sd": 0.003460420655443113
+        }
+      },
+      "mae_improvement_seeds": [
+        8888,
+        9999,
+        20261,
+        20263,
+        20264
+      ],
+      "training_seconds_mean": [
+        210.09072279930115,
+        243.04003385702768
+      ],
+      "peak_cuda_allocated_mib_mean": [
+        3315.3972981770835,
+        3736.5066731770835
+      ]
+    },
+    "including_selected_exploration": {
+      "n": 7,
+      "reference": {
+        "mae": {
+          "mean": 0.6814468077250889,
+          "sample_sd": 0.012750038738133703
+        },
+        "acc5": {
+          "mean": 0.5458515283842795,
+          "sample_sd": 0.025957139010374112
+        },
+        "acc7": {
+          "mean": 0.45539613225202746,
+          "sample_sd": 0.03206107527088049
+        },
+        "corr": {
+          "mean": 0.8165268665290896,
+          "sample_sd": 0.006077570131827314
+        }
+      },
+      "candidate": {
+        "mae": {
+          "mean": 0.6769937021391732,
+          "sample_sd": 0.012568765192337376
+        },
+        "acc5": {
+          "mean": 0.5514660012476605,
+          "sample_sd": 0.027003038954461628
+        },
+        "acc7": {
+          "mean": 0.4572676232064879,
+          "sample_sd": 0.0216461030229538
+        },
+        "corr": {
+          "mean": 0.8151592312497768,
+          "sample_sd": 0.0034035247227167304
+        }
+      },
+      "delta_candidate_minus_reference": {
+        "mae": {
+          "mean": -0.004453105585915702,
+          "sample_sd": 0.003373461120789816
+        },
+        "acc5": {
+          "mean": 0.005614472863381149,
+          "sample_sd": 0.018130473882917286
+        },
+        "acc7": {
+          "mean": 0.001871490954460391,
+          "sample_sd": 0.02210273456069404
+        },
+        "corr": {
+          "mean": -0.0013676352793127653,
+          "sample_sd": 0.0031713092821996983
+        }
+      },
+      "mae_improvement_seeds": [
+        1111,
+        8888,
+        9999,
+        20261,
+        20263,
+        20264
+      ],
+      "training_seconds_mean": [
+        203.75924386296953,
+        233.79941071782793
+      ],
+      "peak_cuda_allocated_mib_mean": [
+        3315.467703683036,
+        3736.6540876116073
+      ]
+    }
+  }
+}

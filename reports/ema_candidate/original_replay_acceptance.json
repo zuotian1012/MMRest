@@ -1,0 +1,20 @@
+{
+  "id": "Q01-source-exact-replay",
+  "status": "completed",
+  "seed": 1111,
+  "reference": "R09-ema-long",
+  "actual_epochs": 23,
+  "best_epoch": 13,
+  "core_trajectory_exact": true,
+  "all_trace_fields_exact": true,
+  "selected_predictions_bitwise_exact": true,
+  "reload_status": "passed",
+  "metrics": {
+    "mae": 0.6761569380760193,
+    "acc5": 0.5589519650655022,
+    "acc7": 0.462882096069869,
+    "corr": 0.8181622339366756
+  },
+  "training_seconds": 175.24317407608032,
+  "attempt_wall_seconds": 191.14360284805298
+}

@@ -1,0 +1,1797 @@
+{
+  "status": "completed",
+  "scope": "Fixed 229 validation examples; these seeds assess training randomness, not new datasets.",
+  "preregistration": "confirmation-final-union-frozen.json",
+  "rows": [
+    {
+      "seed": 6666,
+      "ids": {
+        "reference": "F01-Soft7-6666",
+        "ema": "U01-EMA-6666",
+        "slowbert": "F02-slowbert-6666"
+      },
+      "runs": {
+        "reference": {
+          "id": "F01-Soft7-6666",
+          "metrics": {
+            "mae": 0.6779676675796509,
+            "acc5": 0.5109170305676856,
+            "acc7": 0.4410480349344978,
+            "corr": 0.8103140393775481
+          },
+          "best_epoch": 20,
+          "actual_epochs": 30,
+          "training_seconds": 225.5445544719696,
+          "peak_cuda_allocated_mib": 3315.77880859375
+        },
+        "ema": {
+          "id": "U01-EMA-6666",
+          "metrics": {
+            "mae": 0.6852551698684692,
+            "acc5": 0.5545851528384279,
+            "acc7": 0.45414847161572053,
+            "corr": 0.8064779516663503
+          },
+          "best_epoch": 20,
+          "actual_epochs": 30,
+          "training_seconds": 228.92275762557983,
+          "peak_cuda_allocated_mib": 3736.61865234375
+        },
+        "slowbert": {
+          "id": "F02-slowbert-6666",
+          "metrics": {
+            "mae": 0.6822264790534973,
+            "acc5": 0.5545851528384279,
+            "acc7": 0.462882096069869,
+            "corr": 0.8105890399102639
+          },
+          "best_epoch": 23,
+          "actual_epochs": 33,
+          "training_seconds": 247.4426805973053,
+          "peak_cuda_allocated_mib": 3315.77880859375
+        }
+      },
+      "checks": {
+        "ema": {
+          "effective_config_differences": {
+            "research_ema_decay": [
+              0.0,
+              0.98
+            ]
+          },
+          "common_prefix_epochs": 30,
+          "common_prefix_delta_mae": 0.007287508275310994,
+          "identical_raw_training_epochs": 30,
+          "different_local_output_directories": true
+        },
+        "slowbert": {
+          "effective_config_differences": {
+            "lr_bert": [
+              5e-05,
+              2.5e-05
+            ]
+          },
+          "common_prefix_epochs": 30,
+          "common_prefix_delta_mae": 0.0042587667052922384,
+          "different_local_output_directories": true
+        }
+      },
+      "status": "completed"
+    },
+    {
+      "seed": 7777,
+      "ids": {
+        "reference": "F03-Soft7-7777",
+        "ema": "U02-EMA-7777",
+        "slowbert": "F04-slowbert-7777"
+      },
+      "runs": {
+        "reference": {
+          "id": "F03-Soft7-7777",
+          "metrics": {
+            "mae": 0.6765056848526001,
+            "acc5": 0.5327510917030568,
+            "acc7": 0.4279475982532751,
+            "corr": 0.827510716263692
+          },
+          "best_epoch": 27,
+          "actual_epochs": 37,
+          "training_seconds": 272.8254187107086,
+          "peak_cuda_allocated_mib": 3315.3427734375
+        },
+        "ema": {
+          "id": "U02-EMA-7777",
+          "metrics": {
+            "mae": 0.6694369912147522,
+            "acc5": 0.5676855895196506,
+            "acc7": 0.462882096069869,
+            "corr": 0.8239977199950957
+          },
+          "best_epoch": 28,
+          "actual_epochs": 38,
+          "training_seconds": 288.45295095443726,
+          "peak_cuda_allocated_mib": 3736.7294921875
+        },
+        "slowbert": {
+          "id": "F04-slowbert-7777",
+          "metrics": {
+            "mae": 0.6772899627685547,
+            "acc5": 0.5589519650655022,
+            "acc7": 0.47161572052401746,
+            "corr": 0.8168174150397175
+          },
+          "best_epoch": 27,
+          "actual_epochs": 37,
+          "training_seconds": 273.438663482666,
+          "peak_cuda_allocated_mib": 3315.3427734375
+        }
+      },
+      "checks": {
+        "ema": {
+          "effective_config_differences": {
+            "research_ema_decay": [
+              0.0,
+              0.98
+            ]
+          },
+          "common_prefix_epochs": 37,
+          "common_prefix_delta_mae": -0.00706873189934476,
+          "identical_raw_training_epochs": 37,
+          "different_local_output_directories": true
+        },
+        "slowbert": {
+          "effective_config_differences": {
+            "lr_bert": [
+              5e-05,
+              2.5e-05
+            ]
+          },
+          "common_prefix_epochs": 37,
+          "common_prefix_delta_mae": 0.0007843016016432225,
+          "different_local_output_directories": true
+        }
+      },
+      "status": "completed"
+    },
+    {
+      "seed": 8888,
+      "ids": {
+        "reference": "C03-Soft7-8888",
+        "ema": "C03-EMA-8888",
+        "slowbert": "U03-slowbert-8888"
+      },
+      "runs": {
+        "reference": {
+          "id": "C03-Soft7-8888",
+          "metrics": {
+            "mae": 0.6824831366539001,
+            "acc5": 0.537117903930131,
+            "acc7": 0.4497816593886463,
+            "corr": 0.8198845652636213
+          },
+          "best_epoch": 30,
+          "actual_epochs": 40,
+          "training_seconds": 297.50386238098145,
+          "peak_cuda_allocated_mib": 3315.47705078125
+        },
+        "ema": {
+          "id": "C03-EMA-8888",
+          "metrics": {
+            "mae": 0.677422285079956,
+            "acc5": 0.5414847161572053,
+            "acc7": 0.4497816593886463,
+            "corr": 0.8161793565934496
+          },
+          "best_epoch": 31,
+          "actual_epochs": 41,
+          "training_seconds": 315.1233730316162,
+          "peak_cuda_allocated_mib": 3736.392578125
+        },
+        "slowbert": {
+          "id": "U03-slowbert-8888",
+          "metrics": {
+            "mae": 0.6841782331466675,
+            "acc5": 0.5327510917030568,
+            "acc7": 0.44541484716157204,
+            "corr": 0.8139299568847886
+          },
+          "best_epoch": 52,
+          "actual_epochs": 62,
+          "training_seconds": 457.63010573387146,
+          "peak_cuda_allocated_mib": 3315.9384765625
+        }
+      },
+      "checks": {
+        "ema": {
+          "effective_config_differences": {
+            "research_ema_decay": [
+              0.0,
+              0.98
+            ]
+          },
+          "common_prefix_epochs": 40,
+          "common_prefix_delta_mae": -0.005060838559829528,
+          "identical_raw_training_epochs": 40,
+          "different_local_output_directories": true
+        },
+        "slowbert": {
+          "effective_config_differences": {
+            "lr_bert": [
+              5e-05,
+              2.5e-05
+            ]
+          },
+          "common_prefix_epochs": 40,
+          "common_prefix_delta_mae": 0.010370696475932695,
+          "different_local_output_directories": true
+        }
+      },
+      "status": "completed"
+    },
+    {
+      "seed": 9999,
+      "ids": {
+        "reference": "C03-Soft7-9999",
+        "ema": "C03-EMA-9999",
+        "slowbert": "U04-slowbert-9999"
+      },
+      "runs": {
+        "reference": {
+          "id": "C03-Soft7-9999",
+          "metrics": {
+            "mae": 0.6985599994659424,
+            "acc5": 0.5065502183406113,
+            "acc7": 0.4017467248908297,
+            "corr": 0.8091190697003005
+          },
+          "best_epoch": 7,
+          "actual_epochs": 17,
+          "training_seconds": 128.5325517654419,
+          "peak_cuda_allocated_mib": 3314.60498046875
+        },
+        "ema": {
+          "id": "C03-EMA-9999",
+          "metrics": {
+            "mae": 0.6929619908332825,
+            "acc5": 0.4978165938864629,
+            "acc7": 0.4148471615720524,
+            "corr": 0.8129048747881569
+          },
+          "best_epoch": 14,
+          "actual_epochs": 24,
+          "training_seconds": 184.13324403762817,
+          "peak_cuda_allocated_mib": 3735.6513671875
+        },
+        "slowbert": {
+          "id": "U04-slowbert-9999",
+          "metrics": {
+            "mae": 0.6802080273628235,
+            "acc5": 0.5502183406113537,
+            "acc7": 0.4497816593886463,
+            "corr": 0.8170172625235289
+          },
+          "best_epoch": 42,
+          "actual_epochs": 52,
+          "training_seconds": 383.05513978004456,
+          "peak_cuda_allocated_mib": 3316.478515625
+        }
+      },
+      "checks": {
+        "ema": {
+          "effective_config_differences": {
+            "research_ema_decay": [
+              0.0,
+              0.98
+            ]
+          },
+          "common_prefix_epochs": 17,
+          "common_prefix_delta_mae": -0.005598095046380758,
+          "identical_raw_training_epochs": 17,
+          "different_local_output_directories": true
+        },
+        "slowbert": {
+          "effective_config_differences": {
+            "lr_bert": [
+              5e-05,
+              2.5e-05
+            ]
+          },
+          "common_prefix_epochs": 17,
+          "common_prefix_delta_mae": -0.001229549078962222,
+          "different_local_output_directories": true
+        }
+      },
+      "status": "completed"
+    },
+    {
+      "seed": 20261,
+      "ids": {
+        "reference": "C03S-Soft7-20261",
+        "ema": "C03S-EMA-20261",
+        "slowbert": "C02X-slowbert-20261"
+      },
+      "runs": {
+        "reference": {
+          "id": "C03S-Soft7-20261",
+          "metrics": {
+            "mae": 0.6825606822967529,
+            "acc5": 0.5240174672489083,
+            "acc7": 0.43231441048034935,
+            "corr": 0.8139166086237773
+          },
+          "best_epoch": 15,
+          "actual_epochs": 25,
+          "training_seconds": 188.07997465133667,
+          "peak_cuda_allocated_mib": 3316.478515625
+        },
+        "ema": {
+          "id": "C03S-EMA-20261",
+          "metrics": {
+            "mae": 0.6734020709991455,
+            "acc5": 0.5633187772925764,
+            "acc7": 0.4759825327510917,
+            "corr": 0.8120428900212329
+          },
+          "best_epoch": 16,
+          "actual_epochs": 26,
+          "training_seconds": 200.5019588470459,
+          "peak_cuda_allocated_mib": 3738.28466796875
+        },
+        "slowbert": {
+          "id": "C02X-slowbert-20261",
+          "metrics": {
+            "mae": 0.6787254810333252,
+            "acc5": 0.5545851528384279,
+            "acc7": 0.4585152838427948,
+            "corr": 0.8119186182989789
+          },
+          "best_epoch": 17,
+          "actual_epochs": 27,
+          "training_seconds": 201.70918321609497,
+          "peak_cuda_allocated_mib": 3316.478515625
+        }
+      },
+      "checks": {
+        "ema": {
+          "effective_config_differences": {
+            "research_ema_decay": [
+              0.0,
+              0.98
+            ]
+          },
+          "common_prefix_epochs": 25,
+          "common_prefix_delta_mae": -0.009158646695999084,
+          "identical_raw_training_epochs": 25,
+          "different_local_output_directories": true
+        },
+        "slowbert": {
+          "effective_config_differences": {
+            "lr_bert": [
+              5e-05,
+              2.5e-05
+            ]
+          },
+          "common_prefix_epochs": 25,
+          "common_prefix_delta_mae": -0.003835259826943327,
+          "different_local_output_directories": true
+        }
+      },
+      "status": "completed"
+    },
+    {
+      "seed": 20262,
+      "ids": {
+        "reference": "C03S-Soft7-20262",
+        "ema": "C03S-EMA-20262",
+        "slowbert": "C02X-slowbert-20262"
+      },
+      "runs": {
+        "reference": {
+          "id": "C03S-Soft7-20262",
+          "metrics": {
+            "mae": 0.6929646730422974,
+            "acc5": 0.5545851528384279,
+            "acc7": 0.462882096069869,
+            "corr": 0.8084014460392488
+          },
+          "best_epoch": 12,
+          "actual_epochs": 22,
+          "training_seconds": 163.91636753082275,
+          "peak_cuda_allocated_mib": 3314.58642578125
+        },
+        "ema": {
+          "id": "C03S-EMA-20262",
+          "metrics": {
+            "mae": 0.6935169100761414,
+            "acc5": 0.5545851528384279,
+            "acc7": 0.45414847161572053,
+            "corr": 0.8106958308475326
+          },
+          "best_epoch": 24,
+          "actual_epochs": 34,
+          "training_seconds": 261.61712670326233,
+          "peak_cuda_allocated_mib": 3735.77001953125
+        },
+        "slowbert": {
+          "id": "C02X-slowbert-20262",
+          "metrics": {
+            "mae": 0.6731714606285095,
+            "acc5": 0.5676855895196506,
+            "acc7": 0.48034934497816595,
+            "corr": 0.8176078190492138
+          },
+          "best_epoch": 42,
+          "actual_epochs": 52,
+          "training_seconds": 384.747211933136,
+          "peak_cuda_allocated_mib": 3315.693359375
+        }
+      },
+      "checks": {
+        "ema": {
+          "effective_config_differences": {
+            "research_ema_decay": [
+              0.0,
+              0.98
+            ]
+          },
+          "common_prefix_epochs": 22,
+          "common_prefix_delta_mae": 0.0011471543770169568,
+          "identical_raw_training_epochs": 22,
+          "different_local_output_directories": true
+        },
+        "slowbert": {
+          "effective_config_differences": {
+            "lr_bert": [
+              5e-05,
+              2.5e-05
+            ]
+          },
+          "common_prefix_epochs": 22,
+          "common_prefix_delta_mae": 0.003148806147179828,
+          "different_local_output_directories": true
+        }
+      },
+      "status": "completed"
+    },
+    {
+      "seed": 20263,
+      "ids": {
+        "reference": "C03S-Soft7-20263",
+        "ema": "C03S-EMA-20263",
+        "slowbert": "C02X-slowbert-20263"
+      },
+      "runs": {
+        "reference": {
+          "id": "C03S-Soft7-20263",
+          "metrics": {
+            "mae": 0.6647850871086121,
+            "acc5": 0.5764192139737991,
+            "acc7": 0.4847161572052402,
+            "corr": 0.8240065562160865
+          },
+          "best_epoch": 28,
+          "actual_epochs": 38,
+          "training_seconds": 282.3243989944458,
+          "peak_cuda_allocated_mib": 3315.81884765625
+        },
+        "ema": {
+          "id": "C03S-EMA-20263",
+          "metrics": {
+            "mae": 0.6630383729934692,
+            "acc5": 0.5589519650655022,
+            "acc7": 0.462882096069869,
+            "corr": 0.8200453559482312
+          },
+          "best_epoch": 23,
+          "actual_epochs": 33,
+          "training_seconds": 251.65697073936462,
+          "peak_cuda_allocated_mib": 3736.34375
+        },
+        "slowbert": {
+          "id": "C02X-slowbert-20263",
+          "metrics": {
+            "mae": 0.6756298542022705,
+            "acc5": 0.5720524017467249,
+            "acc7": 0.48034934497816595,
+            "corr": 0.8125168487182961
+          },
+          "best_epoch": 41,
+          "actual_epochs": 51,
+          "training_seconds": 375.854455947876,
+          "peak_cuda_allocated_mib": 3315.81884765625
+        }
+      },
+      "checks": {
+        "ema": {
+          "effective_config_differences": {
+            "research_ema_decay": [
+              0.0,
+              0.98
+            ]
+          },
+          "common_prefix_epochs": 33,
+          "common_prefix_delta_mae": -0.0017466636203782304,
+          "identical_raw_training_epochs": 33,
+          "different_local_output_directories": true
+        },
+        "slowbert": {
+          "effective_config_differences": {
+            "lr_bert": [
+              5e-05,
+              2.5e-05
+            ]
+          },
+          "common_prefix_epochs": 38,
+          "common_prefix_delta_mae": 0.022123358135140103,
+          "different_local_output_directories": true
+        }
+      },
+      "status": "completed"
+    },
+    {
+      "seed": 20264,
+      "ids": {
+        "reference": "C03S-Soft7-20264",
+        "ema": "C03S-EMA-20264",
+        "slowbert": "C02X-slowbert-20264"
+      },
+      "runs": {
+        "reference": {
+          "id": "C03S-Soft7-20264",
+          "metrics": {
+            "mae": 0.6651607155799866,
+            "acc5": 0.5764192139737991,
+            "acc7": 0.4978165938864629,
+            "corr": 0.8201947949940902
+          },
+          "best_epoch": 17,
+          "actual_epochs": 27,
+          "training_seconds": 200.18718147277832,
+          "peak_cuda_allocated_mib": 3315.41796875
+        },
+        "ema": {
+          "id": "C03S-EMA-20264",
+          "metrics": {
+            "mae": 0.6624573469161987,
+            "acc5": 0.5851528384279476,
+            "acc7": 0.48034934497816595,
+            "corr": 0.8160840766131583
+          },
+          "best_epoch": 22,
+          "actual_epochs": 32,
+          "training_seconds": 245.2075297832489,
+          "peak_cuda_allocated_mib": 3736.59765625
+        },
+        "slowbert": {
+          "id": "C02X-slowbert-20264",
+          "metrics": {
+            "mae": 0.6803466081619263,
+            "acc5": 0.5327510917030568,
+            "acc7": 0.44541484716157204,
+            "corr": 0.812203304667109
+          },
+          "best_epoch": 55,
+          "actual_epochs": 65,
+          "training_seconds": 479.62999176979065,
+          "peak_cuda_allocated_mib": 3315.8681640625
+        }
+      },
+      "checks": {
+        "ema": {
+          "effective_config_differences": {
+            "research_ema_decay": [
+              0.0,
+              0.98
+            ]
+          },
+          "common_prefix_epochs": 27,
+          "common_prefix_delta_mae": -0.002703355649673278,
+          "identical_raw_training_epochs": 27,
+          "different_local_output_directories": true
+        },
+        "slowbert": {
+          "effective_config_differences": {
+            "lr_bert": [
+              5e-05,
+              2.5e-05
+            ]
+          },
+          "common_prefix_epochs": 27,
+          "common_prefix_delta_mae": 0.03665140518455012,
+          "different_local_output_directories": true
+        }
+      },
+      "status": "completed"
+    }
+  ],
+  "groups": {
+    "old_C02_two": {
+      "ema": {
+        "n": 2,
+        "seeds": [
+          6666,
+          7777
+        ],
+        "reference": {
+          "mae": {
+            "mean": 0.6772366762161255,
+            "sample_sd": 0.0010337779002752088
+          },
+          "acc5": {
+            "mean": 0.5218340611353711,
+            "sample_sd": 0.015439012689662645
+          },
+          "acc7": {
+            "mean": 0.4344978165938864,
+            "sample_sd": 0.009263407613797547
+          },
+          "corr": {
+            "mean": 0.81891237782062,
+            "sample_sd": 0.012159886840066317
+          },
+          "training_seconds": {
+            "mean": 249.1849865913391,
+            "sample_sd": 33.432619723572884
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3315.560791015625,
+            "sample_sd": 0.3083234158201108
+          },
+          "actual_epochs": {
+            "mean": 33.5,
+            "sample_sd": 4.949747468305833
+          }
+        },
+        "ema": {
+          "mae": {
+            "mean": 0.6773460805416107,
+            "sample_sd": 0.011185141392063613
+          },
+          "acc5": {
+            "mean": 0.5611353711790392,
+            "sample_sd": 0.009263407613797587
+          },
+          "acc7": {
+            "mean": 0.4585152838427948,
+            "sample_sd": 0.006175605075865058
+          },
+          "corr": {
+            "mean": 0.8152378358307231,
+            "sample_sd": 0.012388346990073226
+          },
+          "training_seconds": {
+            "mean": 258.68785429000854,
+            "sample_sd": 42.094203388181256
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3736.674072265625,
+            "sample_sd": 0.07837560514128236
+          },
+          "actual_epochs": {
+            "mean": 34.0,
+            "sample_sd": 5.656854249492381
+          }
+        },
+        "delta": {
+          "mae": {
+            "mean": 0.00010940432548522949,
+            "sample_sd": 0.010151363491788403
+          },
+          "acc5": {
+            "mean": 0.0393013100436681,
+            "sample_sd": 0.006175605075865058
+          },
+          "acc7": {
+            "mean": 0.024017467248908325,
+            "sample_sd": 0.015439012689662607
+          },
+          "corr": {
+            "mean": -0.003674541989897029,
+            "sample_sd": 0.00022846015000691015
+          }
+        },
+        "mae_improvement_seeds": [
+          7777
+        ],
+        "common_prefix_delta_mae": {
+          "mean": 0.00010938818798311711,
+          "sample_sd": 0.01015139477984183
+        }
+      },
+      "slowbert": {
+        "n": 2,
+        "seeds": [
+          6666,
+          7777
+        ],
+        "reference": {
+          "mae": {
+            "mean": 0.6772366762161255,
+            "sample_sd": 0.0010337779002752088
+          },
+          "acc5": {
+            "mean": 0.5218340611353711,
+            "sample_sd": 0.015439012689662645
+          },
+          "acc7": {
+            "mean": 0.4344978165938864,
+            "sample_sd": 0.009263407613797547
+          },
+          "corr": {
+            "mean": 0.81891237782062,
+            "sample_sd": 0.012159886840066317
+          },
+          "training_seconds": {
+            "mean": 249.1849865913391,
+            "sample_sd": 33.432619723572884
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3315.560791015625,
+            "sample_sd": 0.3083234158201108
+          },
+          "actual_epochs": {
+            "mean": 33.5,
+            "sample_sd": 4.949747468305833
+          }
+        },
+        "slowbert": {
+          "mae": {
+            "mean": 0.679758220911026,
+            "sample_sd": 0.0034906441405207545
+          },
+          "acc5": {
+            "mean": 0.5567685589519651,
+            "sample_sd": 0.003087802537932529
+          },
+          "acc7": {
+            "mean": 0.4672489082969432,
+            "sample_sd": 0.006175605075865019
+          },
+          "corr": {
+            "mean": 0.8137032274749907,
+            "sample_sd": 0.004404126289810298
+          },
+          "training_seconds": {
+            "mean": 260.44067203998566,
+            "sample_sd": 18.381935781847993
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3315.560791015625,
+            "sample_sd": 0.3083234158201108
+          },
+          "actual_epochs": {
+            "mean": 35.0,
+            "sample_sd": 2.8284271247461903
+          }
+        },
+        "delta": {
+          "mae": {
+            "mean": 0.0025215446949005127,
+            "sample_sd": 0.002456866240245546
+          },
+          "acc5": {
+            "mean": 0.03493449781659386,
+            "sample_sd": 0.012351210151730116
+          },
+          "acc7": {
+            "mean": 0.03275109170305679,
+            "sample_sd": 0.015439012689662567
+          },
+          "corr": {
+            "mean": -0.005209150345629354,
+            "sample_sd": 0.007755760550256018
+          }
+        },
+        "mae_improvement_seeds": [],
+        "common_prefix_delta_mae": {
+          "mean": 0.0025215341534677305,
+          "sample_sd": 0.0024568178357862397
+        }
+      }
+    },
+    "original_C03_primary_two": {
+      "ema": {
+        "n": 2,
+        "seeds": [
+          8888,
+          9999
+        ],
+        "reference": {
+          "mae": {
+            "mean": 0.6905215680599213,
+            "sample_sd": 0.011368058714600893
+          },
+          "acc5": {
+            "mean": 0.5218340611353711,
+            "sample_sd": 0.021614617765527703
+          },
+          "acc7": {
+            "mean": 0.425764192139738,
+            "sample_sd": 0.03396582791725774
+          },
+          "corr": {
+            "mean": 0.8145018174819609,
+            "sample_sd": 0.007612354915657863
+          },
+          "training_seconds": {
+            "mean": 213.01820707321167,
+            "sample_sd": 119.48075956222648
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3315.041015625,
+            "sample_sd": 0.6166468316402216
+          },
+          "actual_epochs": {
+            "mean": 28.5,
+            "sample_sd": 16.263455967290593
+          }
+        },
+        "ema": {
+          "mae": {
+            "mean": 0.6851921379566193,
+            "sample_sd": 0.010988231315820716
+          },
+          "acc5": {
+            "mean": 0.519650655021834,
+            "sample_sd": 0.03087802537932525
+          },
+          "acc7": {
+            "mean": 0.43231441048034935,
+            "sample_sd": 0.024702420303460152
+          },
+          "corr": {
+            "mean": 0.8145421156908033,
+            "sample_sd": 0.0023154082893944877
+          },
+          "training_seconds": {
+            "mean": 249.6283085346222,
+            "sample_sd": 92.62400848014954
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3736.02197265625,
+            "sample_sd": 0.5241152801958883
+          },
+          "actual_epochs": {
+            "mean": 32.5,
+            "sample_sd": 12.020815280171307
+          }
+        },
+        "delta": {
+          "mae": {
+            "mean": -0.005329430103302002,
+            "sample_sd": 0.000379827398780177
+          },
+          "acc5": {
+            "mean": -0.0021834061135370952,
+            "sample_sd": 0.009263407613797547
+          },
+          "acc7": {
+            "mean": 0.006550218340611369,
+            "sample_sd": 0.009263407613797587
+          },
+          "corr": {
+            "mean": 4.0298208842382e-05,
+            "sample_sd": 0.005296946626263376
+          }
+        },
+        "mae_improvement_seeds": [
+          8888,
+          9999
+        ],
+        "common_prefix_delta_mae": {
+          "mean": -0.005329466803105143,
+          "sample_sd": 0.0003798977048768337
+        }
+      },
+      "slowbert": {
+        "n": 2,
+        "seeds": [
+          8888,
+          9999
+        ],
+        "reference": {
+          "mae": {
+            "mean": 0.6905215680599213,
+            "sample_sd": 0.011368058714600893
+          },
+          "acc5": {
+            "mean": 0.5218340611353711,
+            "sample_sd": 0.021614617765527703
+          },
+          "acc7": {
+            "mean": 0.425764192139738,
+            "sample_sd": 0.03396582791725774
+          },
+          "corr": {
+            "mean": 0.8145018174819609,
+            "sample_sd": 0.007612354915657863
+          },
+          "training_seconds": {
+            "mean": 213.01820707321167,
+            "sample_sd": 119.48075956222648
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3315.041015625,
+            "sample_sd": 0.6166468316402216
+          },
+          "actual_epochs": {
+            "mean": 28.5,
+            "sample_sd": 16.263455967290593
+          }
+        },
+        "slowbert": {
+          "mae": {
+            "mean": 0.6821931302547455,
+            "sample_sd": 0.0028073594324621405
+          },
+          "acc5": {
+            "mean": 0.5414847161572052,
+            "sample_sd": 0.012351210151730038
+          },
+          "acc7": {
+            "mean": 0.44759825327510916,
+            "sample_sd": 0.003087802537932529
+          },
+          "corr": {
+            "mean": 0.8154736097041588,
+            "sample_sd": 0.0021830547527487087
+          },
+          "training_seconds": {
+            "mean": 420.342622756958,
+            "sample_sd": 52.73246413270691
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3316.20849609375,
+            "sample_sd": 0.38186528319937574
+          },
+          "actual_epochs": {
+            "mean": 57.0,
+            "sample_sd": 7.0710678118654755
+          }
+        },
+        "delta": {
+          "mae": {
+            "mean": -0.008328437805175781,
+            "sample_sd": 0.014175418147063034
+          },
+          "acc5": {
+            "mean": 0.01965065502183405,
+            "sample_sd": 0.03396582791725774
+          },
+          "acc7": {
+            "mean": 0.021834061135371174,
+            "sample_sd": 0.03705363045519027
+          },
+          "corr": {
+            "mean": 0.0009717922221978981,
+            "sample_sd": 0.009795409668406573
+          }
+        },
+        "mae_improvement_seeds": [
+          9999
+        ],
+        "common_prefix_delta_mae": {
+          "mean": 0.004570573698485236,
+          "sample_sd": 0.0082026122952953
+        }
+      }
+    },
+    "original_C03_supplemental_four": {
+      "ema": {
+        "n": 4,
+        "seeds": [
+          20261,
+          20262,
+          20263,
+          20264
+        ],
+        "reference": {
+          "mae": {
+            "mean": 0.6763677895069122,
+            "sample_sd": 0.013827098575439515
+          },
+          "acc5": {
+            "mean": 0.5578602620087336,
+            "sample_sd": 0.024798726400874566
+          },
+          "acc7": {
+            "mean": 0.4694323144104804,
+            "sample_sd": 0.02863510272620961
+          },
+          "corr": {
+            "mean": 0.8166298514683006,
+            "sample_sd": 0.006884594829915137
+          },
+          "training_seconds": {
+            "mean": 208.6269806623459,
+            "sample_sd": 51.393119065331234
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3315.575439453125,
+            "sample_sd": 0.7911466764672018
+          },
+          "actual_epochs": {
+            "mean": 28.0,
+            "sample_sd": 6.97614984548545
+          }
+        },
+        "ema": {
+          "mae": {
+            "mean": 0.6731036752462387,
+            "sample_sd": 0.014507972665592317
+          },
+          "acc5": {
+            "mean": 0.5655021834061136,
+            "sample_sd": 0.013576970965194814
+          },
+          "acc7": {
+            "mean": 0.4683406113537118,
+            "sample_sd": 0.012025263203681445
+          },
+          "corr": {
+            "mean": 0.8147170383575388,
+            "sample_sd": 0.004226146436282418
+          },
+          "training_seconds": {
+            "mean": 239.74589651823044,
+            "sample_sd": 27.019378729406977
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3736.7490234375,
+            "sample_sd": 1.0807113952401164
+          },
+          "actual_epochs": {
+            "mean": 31.25,
+            "sample_sd": 3.593976442141304
+          }
+        },
+        "delta": {
+          "mae": {
+            "mean": -0.003264114260673523,
+            "sample_sd": 0.004160391461856737
+          },
+          "acc5": {
+            "mean": 0.007641921397379903,
+            "sample_sd": 0.02375133751394574
+          },
+          "acc7": {
+            "mean": -0.0010917030567685615,
+            "sample_sd": 0.03033284713853668
+          },
+          "corr": {
+            "mean": -0.0019128131107619684,
+            "sample_sd": 0.002984890854095092
+          }
+        },
+        "mae_improvement_seeds": [
+          20261,
+          20263,
+          20264
+        ],
+        "common_prefix_delta_mae": {
+          "mean": -0.003115377897258409,
+          "sample_sd": 0.004348694067085444
+        }
+      },
+      "slowbert": {
+        "n": 4,
+        "seeds": [
+          20261,
+          20262,
+          20263,
+          20264
+        ],
+        "reference": {
+          "mae": {
+            "mean": 0.6763677895069122,
+            "sample_sd": 0.013827098575439515
+          },
+          "acc5": {
+            "mean": 0.5578602620087336,
+            "sample_sd": 0.024798726400874566
+          },
+          "acc7": {
+            "mean": 0.4694323144104804,
+            "sample_sd": 0.02863510272620961
+          },
+          "corr": {
+            "mean": 0.8166298514683006,
+            "sample_sd": 0.006884594829915137
+          },
+          "training_seconds": {
+            "mean": 208.6269806623459,
+            "sample_sd": 51.393119065331234
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3315.575439453125,
+            "sample_sd": 0.7911466764672018
+          },
+          "actual_epochs": {
+            "mean": 28.0,
+            "sample_sd": 6.97614984548545
+          }
+        },
+        "slowbert": {
+          "mae": {
+            "mean": 0.6769683510065079,
+            "sample_sd": 0.003199378980196456
+          },
+          "acc5": {
+            "mean": 0.5567685589519651,
+            "sample_sd": 0.017648261503613004
+          },
+          "acc7": {
+            "mean": 0.4661572052401747,
+            "sample_sd": 0.01723831045462448
+          },
+          "corr": {
+            "mean": 0.8135616476833994,
+            "sample_sd": 0.0027084896718153314
+          },
+          "training_seconds": {
+            "mean": 360.4852107167244,
+            "sample_sd": 115.80179066414037
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3315.9647216796875,
+            "sample_sd": 0.35034474583181063
+          },
+          "actual_epochs": {
+            "mean": 48.75,
+            "sample_sd": 15.840349322747484
+          }
+        },
+        "delta": {
+          "mae": {
+            "mean": 0.0006005614995956421,
+            "sample_sd": 0.015845689600593224
+          },
+          "acc5": {
+            "mean": -0.0010917030567685615,
+            "sample_sd": 0.0317658702224093
+          },
+          "acc7": {
+            "mean": -0.0032751091703056845,
+            "sample_sd": 0.03518379029191215
+          },
+          "corr": {
+            "mean": -0.0030682037849012744,
+            "sample_sd": 0.00907324027943133
+          }
+        },
+        "mae_improvement_seeds": [
+          20261,
+          20262
+        ],
+        "common_prefix_delta_mae": {
+          "mean": 0.014522077409981682,
+          "sample_sd": 0.01838323281384805
+        }
+      }
+    },
+    "original_C03_six": {
+      "ema": {
+        "n": 6,
+        "seeds": [
+          8888,
+          9999,
+          20261,
+          20262,
+          20263,
+          20264
+        ],
+        "reference": {
+          "mae": {
+            "mean": 0.6810857156912485,
+            "sample_sd": 0.013927703714205984
+          },
+          "acc5": {
+            "mean": 0.5458515283842794,
+            "sample_sd": 0.02843462112855845
+          },
+          "acc7": {
+            "mean": 0.45487627365356625,
+            "sample_sd": 0.03508881491509748
+          },
+          "corr": {
+            "mean": 0.8159205068061874,
+            "sample_sd": 0.006421509533968572
+          },
+          "training_seconds": {
+            "mean": 210.09072279930115,
+            "sample_sd": 66.67101388141401
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3315.3972981770835,
+            "sample_sd": 0.7264715103545714
+          },
+          "actual_epochs": {
+            "mean": 28.166666666666668,
+            "sample_sd": 9.064583093924764
+          }
+        },
+        "ema": {
+          "mae": {
+            "mean": 0.6771331628163656,
+            "sample_sd": 0.013762458217777709
+          },
+          "acc5": {
+            "mean": 0.5502183406113538,
+            "sample_sd": 0.029358491378116355
+          },
+          "acc7": {
+            "mean": 0.4563318777292577,
+            "sample_sd": 0.023556513465958384
+          },
+          "corr": {
+            "mean": 0.8146587308019603,
+            "sample_sd": 0.0034346136289764807
+          },
+          "training_seconds": {
+            "mean": 243.04003385702768,
+            "sample_sd": 46.689535267300535
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3736.5066731770835,
+            "sample_sd": 0.9469225914538787
+          },
+          "actual_epochs": {
+            "mean": 31.666666666666668,
+            "sample_sd": 6.088240030309799
+          }
+        },
+        "delta": {
+          "mae": {
+            "mean": -0.003952552874883016,
+            "sample_sd": 0.0033987707456358887
+          },
+          "acc5": {
+            "mean": 0.0043668122270742364,
+            "sample_sd": 0.019528977969430476
+          },
+          "acc7": {
+            "mean": 0.0014556040756914153,
+            "sample_sd": 0.024182311100198178
+          },
+          "corr": {
+            "mean": -0.0012617760042271848,
+            "sample_sd": 0.003460420655443113
+          }
+        },
+        "mae_improvement_seeds": [
+          8888,
+          9999,
+          20261,
+          20263,
+          20264
+        ],
+        "common_prefix_delta_mae": {
+          "mean": -0.0038534075325406536,
+          "sample_sd": 0.0035612917724932684
+        }
+      },
+      "slowbert": {
+        "n": 6,
+        "seeds": [
+          8888,
+          9999,
+          20261,
+          20262,
+          20263,
+          20264
+        ],
+        "reference": {
+          "mae": {
+            "mean": 0.6810857156912485,
+            "sample_sd": 0.013927703714205984
+          },
+          "acc5": {
+            "mean": 0.5458515283842794,
+            "sample_sd": 0.02843462112855845
+          },
+          "acc7": {
+            "mean": 0.45487627365356625,
+            "sample_sd": 0.03508881491509748
+          },
+          "corr": {
+            "mean": 0.8159205068061874,
+            "sample_sd": 0.006421509533968572
+          },
+          "training_seconds": {
+            "mean": 210.09072279930115,
+            "sample_sd": 66.67101388141401
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3315.3972981770835,
+            "sample_sd": 0.7264715103545714
+          },
+          "actual_epochs": {
+            "mean": 28.166666666666668,
+            "sample_sd": 9.064583093924764
+          }
+        },
+        "slowbert": {
+          "mae": {
+            "mean": 0.6787099440892538,
+            "sample_sd": 0.003872650310839388
+          },
+          "acc5": {
+            "mean": 0.5516739446870451,
+            "sample_sd": 0.016723617602730785
+          },
+          "acc7": {
+            "mean": 0.4599708879184861,
+            "sample_sd": 0.01649399181859133
+          },
+          "corr": {
+            "mean": 0.8141989683569859,
+            "sample_sd": 0.0025158540757467557
+          },
+          "training_seconds": {
+            "mean": 380.43768139680225,
+            "sample_sd": 97.76307070816034
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3316.0459798177085,
+            "sample_sd": 0.3444648130779575
+          },
+          "actual_epochs": {
+            "mean": 51.5,
+            "sample_sd": 13.367871932360812
+          }
+        },
+        "delta": {
+          "mae": {
+            "mean": -0.0023757716019948325,
+            "sample_sd": 0.014563672759153901
+          },
+          "acc5": {
+            "mean": 0.005822416302765643,
+            "sample_sd": 0.03083682719502849
+          },
+          "acc7": {
+            "mean": 0.005094614264919935,
+            "sample_sd": 0.03443049831882059
+          },
+          "corr": {
+            "mean": -0.0017215384492015502,
+            "sample_sd": 0.008540295175148238
+          }
+        },
+        "mae_improvement_seeds": [
+          9999,
+          20261,
+          20262
+        ],
+        "common_prefix_delta_mae": {
+          "mean": 0.011204909506149533,
+          "sample_sd": 0.01557662241538851
+        }
+      }
+    },
+    "C02_old_two_plus_shared_four": {
+      "ema": {
+        "n": 6,
+        "seeds": [
+          6666,
+          7777,
+          20261,
+          20262,
+          20263,
+          20264
+        ],
+        "reference": {
+          "mae": {
+            "mean": 0.6766574184099833,
+            "sample_sd": 0.010729783600891416
+          },
+          "acc5": {
+            "mean": 0.5458515283842794,
+            "sample_sd": 0.027618145503653976
+          },
+          "acc7": {
+            "mean": 0.45778748180494905,
+            "sample_sd": 0.028889249079791717
+          },
+          "corr": {
+            "mean": 0.8173906935857405,
+            "sample_sd": 0.007707170098181868
+          },
+          "training_seconds": {
+            "mean": 222.14631597201029,
+            "sample_sd": 47.40204056779126
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3315.570556640625,
+            "sample_sd": 0.6281860587585816
+          },
+          "actual_epochs": {
+            "mean": 29.833333333333332,
+            "sample_sd": 6.493586579592718
+          }
+        },
+        "ema": {
+          "mae": {
+            "mean": 0.674517810344696,
+            "sample_sd": 0.012494387039606572
+          },
+          "acc5": {
+            "mean": 0.5640465793304221,
+            "sample_sd": 0.011525958017367801
+          },
+          "acc7": {
+            "mean": 0.4650655021834061,
+            "sample_sd": 0.010960611701319766
+          },
+          "corr": {
+            "mean": 0.8148906375152668,
+            "sample_sd": 0.006440709933849388
+          },
+          "training_seconds": {
+            "mean": 246.05988244215646,
+            "sample_sd": 29.800870653809408
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3736.7240397135415,
+            "sample_sd": 0.8387424315534173
+          },
+          "actual_epochs": {
+            "mean": 32.166666666666664,
+            "sample_sd": 4.020779360604939
+          }
+        },
+        "delta": {
+          "mae": {
+            "mean": -0.002139608065287272,
+            "sample_sd": 0.005833539616590094
+          },
+          "acc5": {
+            "mean": 0.018195050946142637,
+            "sample_sd": 0.02476666597841857
+          },
+          "acc7": {
+            "mean": 0.007278020378457067,
+            "sample_sd": 0.02771005306385047
+          },
+          "corr": {
+            "mean": -0.002500056070473655,
+            "sample_sd": 0.0024867314208612905
+          }
+        },
+        "mae_improvement_seeds": [
+          7777,
+          20261,
+          20263,
+          20264
+        ],
+        "common_prefix_delta_mae": {
+          "mean": -0.002040455868844567,
+          "sample_sd": 0.0058932117669322605
+        }
+      },
+      "slowbert": {
+        "n": 6,
+        "seeds": [
+          6666,
+          7777,
+          20261,
+          20262,
+          20263,
+          20264
+        ],
+        "reference": {
+          "mae": {
+            "mean": 0.6766574184099833,
+            "sample_sd": 0.010729783600891416
+          },
+          "acc5": {
+            "mean": 0.5458515283842794,
+            "sample_sd": 0.027618145503653976
+          },
+          "acc7": {
+            "mean": 0.45778748180494905,
+            "sample_sd": 0.028889249079791717
+          },
+          "corr": {
+            "mean": 0.8173906935857405,
+            "sample_sd": 0.007707170098181868
+          },
+          "training_seconds": {
+            "mean": 222.14631597201029,
+            "sample_sd": 47.40204056779126
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3315.570556640625,
+            "sample_sd": 0.6281860587585816
+          },
+          "actual_epochs": {
+            "mean": 29.833333333333332,
+            "sample_sd": 6.493586579592718
+          }
+        },
+        "slowbert": {
+          "mae": {
+            "mean": 0.6778983076413473,
+            "sample_sd": 0.0032640620767596298
+          },
+          "acc5": {
+            "mean": 0.5567685589519651,
+            "sample_sd": 0.013739853906159182
+          },
+          "acc7": {
+            "mean": 0.4665211062590975,
+            "sample_sd": 0.01364701599223782
+          },
+          "corr": {
+            "mean": 0.8136088409472632,
+            "sample_sd": 0.002878569218672309
+          },
+          "training_seconds": {
+            "mean": 327.13703115781146,
+            "sample_sd": 103.83956152148767
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3315.830078125,
+            "sample_sd": 0.3690079384960379
+          },
+          "actual_epochs": {
+            "mean": 44.166666666666664,
+            "sample_sd": 14.232591705893437
+          }
+        },
+        "delta": {
+          "mae": {
+            "mean": 0.0012408892313639324,
+            "sample_sd": 0.012362961325882738
+          },
+          "acc5": {
+            "mean": 0.010917030567685579,
+            "sample_sd": 0.031337773131893704
+          },
+          "acc7": {
+            "mean": 0.008733624454148473,
+            "sample_sd": 0.03371224290937779
+          },
+          "corr": {
+            "mean": -0.003781852638477301,
+            "sample_sd": 0.007914978527479622
+          }
+        },
+        "mae_improvement_seeds": [
+          20261,
+          20262
+        ],
+        "common_prefix_delta_mae": {
+          "mean": 0.010521896324477031,
+          "sample_sd": 0.015568449406055868
+        }
+      }
+    },
+    "final_common_eight": {
+      "ema": {
+        "n": 8,
+        "seeds": [
+          6666,
+          7777,
+          8888,
+          9999,
+          20261,
+          20262,
+          20263,
+          20264
+        ],
+        "reference": {
+          "mae": {
+            "mean": 0.6801234558224678,
+            "sample_sd": 0.011911555061141362
+          },
+          "acc5": {
+            "mean": 0.5398471615720524,
+            "sample_sd": 0.027114201882391165
+          },
+          "acc7": {
+            "mean": 0.4497816593886462,
+            "sample_sd": 0.0313160334323422
+          },
+          "corr": {
+            "mean": 0.8166684745597956,
+            "sample_sd": 0.007245379904147462
+          },
+          "training_seconds": {
+            "mean": 219.86428874731064,
+            "sample_sd": 60.51611675958929
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3315.4381713867188,
+            "sample_sd": 0.6295080242208263
+          },
+          "actual_epochs": {
+            "mean": 29.5,
+            "sample_sd": 8.263517065131184
+          }
+        },
+        "ema": {
+          "mae": {
+            "mean": 0.6771863922476768,
+            "sample_sd": 0.012376254163734139
+          },
+          "acc5": {
+            "mean": 0.5529475982532751,
+            "sample_sd": 0.02556277465165117
+          },
+          "acc7": {
+            "mean": 0.4568777292576419,
+            "sample_sd": 0.02007071649656139
+          },
+          "corr": {
+            "mean": 0.814803507059151,
+            "sample_sd": 0.0055156535553655805
+          },
+          "training_seconds": {
+            "mean": 246.9519889652729,
+            "sample_sd": 43.15878805183464
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3736.5485229492188,
+            "sample_sd": 0.8045840441563382
+          },
+          "actual_epochs": {
+            "mean": 32.25,
+            "sample_sd": 5.67576300723398
+          }
+        },
+        "delta": {
+          "mae": {
+            "mean": -0.0029370635747909546,
+            "sample_sd": 0.005148614766486797
+          },
+          "acc5": {
+            "mean": 0.013100436681222703,
+            "sample_sd": 0.02322459197627733
+          },
+          "acc7": {
+            "mean": 0.007096069868995643,
+            "sample_sd": 0.023681941487542917
+          },
+          "corr": {
+            "mean": -0.001864967500644646,
+            "sample_sd": 0.0031317933966621375
+          }
+        },
+        "mae_improvement_seeds": [
+          7777,
+          8888,
+          9999,
+          20261,
+          20263,
+          20264
+        ],
+        "common_prefix_delta_mae": {
+          "mean": -0.002862708602409711,
+          "sample_sd": 0.005210160901055928
+        }
+      },
+      "slowbert": {
+        "n": 8,
+        "seeds": [
+          6666,
+          7777,
+          8888,
+          9999,
+          20261,
+          20262,
+          20263,
+          20264
+        ],
+        "reference": {
+          "mae": {
+            "mean": 0.6801234558224678,
+            "sample_sd": 0.011911555061141362
+          },
+          "acc5": {
+            "mean": 0.5398471615720524,
+            "sample_sd": 0.027114201882391165
+          },
+          "acc7": {
+            "mean": 0.4497816593886462,
+            "sample_sd": 0.0313160334323422
+          },
+          "corr": {
+            "mean": 0.8166684745597956,
+            "sample_sd": 0.007245379904147462
+          },
+          "training_seconds": {
+            "mean": 219.86428874731064,
+            "sample_sd": 60.51611675958929
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3315.4381713867188,
+            "sample_sd": 0.6295080242208263
+          },
+          "actual_epochs": {
+            "mean": 29.5,
+            "sample_sd": 8.263517065131184
+          }
+        },
+        "slowbert": {
+          "mae": {
+            "mean": 0.6789720132946968,
+            "sample_sd": 0.0035621026115919504
+          },
+          "acc5": {
+            "mean": 0.5529475982532751,
+            "sample_sd": 0.0143768866830836
+          },
+          "acc7": {
+            "mean": 0.46179039301310043,
+            "sample_sd": 0.014530024577482373
+          },
+          "corr": {
+            "mean": 0.8140750331364871,
+            "sample_sd": 0.0027101021478370805
+          },
+          "training_seconds": {
+            "mean": 350.4384290575981,
+            "sample_sd": 99.8033129398602
+          },
+          "peak_cuda_allocated_mib": {
+            "mean": 3315.9246826171875,
+            "sample_sd": 0.3857192958778872
+          },
+          "actual_epochs": {
+            "mean": 47.375,
+            "sample_sd": 13.679364020304453
+          }
+        },
+        "delta": {
+          "mae": {
+            "mean": -0.001151442527770996,
+            "sample_sd": 0.012549983342440967
+          },
+          "acc5": {
+            "mean": 0.013100436681222696,
+            "sample_sd": 0.029708997878454532
+          },
+          "acc7": {
+            "mean": 0.012008733624454149,
+            "sample_sd": 0.03232199671535593
+          },
+          "corr": {
+            "mean": -0.0025934414233085012,
+            "sample_sd": 0.007955951817138143
+          }
+        },
+        "mae_improvement_seeds": [
+          9999,
+          20261,
+          20262
+        ],
+        "common_prefix_delta_mae": {
+          "mean": 0.009034065667979083,
+          "sample_sd": 0.013795927424474115
+        }
+      }
+    }
+  },
+  "direct_slowbert_minus_ema": {
+    "n": 8,
+    "delta": {
+      "mae": {
+        "mean": 0.0017856210470199585,
+        "sample_sd": 0.012953146794409114
+      },
+      "acc5": {
+        "mean": -6.938893903907228e-18,
+        "sample_sd": 0.029432629100649903
+      },
+      "acc7": {
+        "mean": 0.004912663755458506,
+        "sample_sd": 0.023040588190173284
+      },
+      "corr": {
+        "mean": -0.0007284739226638554,
+        "sample_sd": 0.005421041018349399
+      }
+    }
+  }
+}

@@ -103,4 +103,4 @@ if __name__ == '__main__':
         'smoke_only': bool(args.max_train_batches or args.max_eval_batches),
         'elapsed_seconds': time.time() - started,
         'peak_cuda_allocated_mib': torch.cuda.max_memory_allocated() / 2**20,
-        'protocol': args.selection_rule, 'stats': solver.run_stats})
+        'protocol': args.selection_rule, 'stats': solver.run_stats, 'storage': solver.storage_stats})

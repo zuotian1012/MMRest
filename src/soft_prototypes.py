@@ -68,6 +68,12 @@ class SoftPrototypeLoss(PyMMLCNLoss):
     def active_mask(self):
         return self.gate_probabilities().detach() >= self.gate_threshold
 
+    def geometry_log_gates(self, detach=False):
+        # This release validates continuous geometry only without gates.
+        if self.gate_mode != 'none':
+            raise ValueError('Continuous geometry is supported only for ungated prototypes')
+        return self.centers.new_zeros(self.max_clusters)
+
     def routing_gates(self):
         g = self.gate_probabilities()
         return g if self.training else self.active_mask().to(g.dtype)

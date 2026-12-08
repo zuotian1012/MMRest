@@ -10,7 +10,8 @@ from transformers import BertModel, BertConfig
 from modules.transformer import TransformerEncoder
 import torchvision
 from torchvision import models
-from geometry import project_bias
+from geometry import project_bias, soft_pair_geometry
+from model_storage import prune_unused_modules, active_state_dict
 
 
 
@@ -24,7 +25,7 @@ def uniform_loss(x, t=2):
 
 
 class MMRest(nn.Module):
-    def __init__(self, hp):
+    def __init__(self, hp, retain_unused_for_initialization=False):
         """Construct MMRest model.
         Args:
             hp (dict): a dict stores training and model configurations
@@ -138,6 +139,19 @@ class MMRest(nn.Module):
 
         self.clus_text = nn.Linear(768, 64)
 
+        # Keep the original constructor RNG consumption. Training additionally
+        # needs the solver's historical repeated Xavier initialization before
+        # pruning; inference can release these modules immediately.
+        self._legacy_parameter_names = tuple(name for name, _ in self.named_parameters())
+        self.unused_modules_pruned = False
+        if not retain_unused_for_initialization and not getattr(hp, 'keep_unused_modules', False):
+            prune_unused_modules(self)
+
+    def load_state_dict(self, state_dict, strict=True, assign=False):
+        if getattr(self, 'unused_modules_pruned', False):
+            state_dict = active_state_dict(state_dict)
+        return super().load_state_dict(state_dict, strict=strict, assign=assign)
+
 
     def forward(self, sentences, visual, acoustic, v_len, a_len, bert_sent, bert_sent_type, bert_sent_mask, y=None, c_sim_loss=None):
         """
@@ -182,7 +196,34 @@ class MMRest(nn.Module):
         pred_from_geometry = None
         self.geometry_executed = False
         self.last_geometry_bias = None
-        if getattr(self.hp, 'use_geometry', True) and c_sim_loss is not None:
+        self.last_geometry_diagnostics = None
+        geometry_mode = getattr(self.hp, 'geometry_mode', 'hard')
+        if geometry_mode not in ('hard', 'soft_pairs'):
+            raise ValueError('Unknown geometry mode')
+        if getattr(self.hp, 'use_geometry', True) and c_sim_loss is not None and geometry_mode == 'soft_pairs':
+            if getattr(self.hp, 'projection', 'fig2') != 'fig2' or not hasattr(c_sim_loss, 'geometry_log_gates'):
+                raise ValueError('Soft pair geometry requires fig2 and persistent prototypes')
+            gate_grad = getattr(self.hp, 'geometry_gate_grad', 'full')
+            if gate_grad not in ('full', 'detached'):
+                raise ValueError('Unknown geometry gate gradient mode')
+            if bool(c_sim_loss.initialized):
+                log_gates = c_sim_loss.geometry_log_gates(detach=gate_grad == 'detached')
+                r, routing = soft_pair_geometry(
+                    c_fusion, c_sim_loss.centers, c_sim_loss.M_0, c_sim_loss.Delta_M,
+                    c_sim_loss.beta, log_gates, c_sim_loss.routing_scale,
+                    getattr(self.hp, 'geometry_temperature', .1))
+                l, a, v = r.unsqueeze(-1).chunk(3)
+                avg_r = (l + a + v) / 3
+                pred_from_geometry = avg_r
+                with torch.no_grad():
+                    first = routing['first_probabilities']
+                    self.last_geometry_diagnostics = {
+                        'mode': 'soft_pairs', 'gate_grad': gate_grad,
+                        'candidate_k': c_sim_loss.max_clusters,
+                        'threshold_active_k_diagnostic_only': int(c_sim_loss.active_mask().sum()),
+                        'first_entropy': float(-(first * first.clamp_min(1e-12).log()).sum(-1).mean()),
+                        'mean_pair_mass': float(routing['pair_weights'].sum((1, 2)).mean())}
+        elif getattr(self.hp, 'use_geometry', True) and c_sim_loss is not None:
             try:
                 # pdb.set_trace()
                 centers, M_0, Delta_M_list, K, bins, beta = c_sim_loss.get_current_clusters_info(c_fusion.device)
