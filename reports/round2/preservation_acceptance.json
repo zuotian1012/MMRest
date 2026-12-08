@@ -1,0 +1,8 @@
+{
+  "verified_at": "2026-12-08T15:18:50.076783+00:00",
+  "original_head": "4808be701931a78ae4f8806affc6b8645bc905f9",
+  "original_branch": "autoresearch/20261207-continuous",
+  "preserved_source_files_checked": 185,
+  "all_original_hashes_and_bytes_unchanged": true,
+  "large_artifacts": "In-place transparent compression only; individual original bytes verified before/after in local ledgers; no historical deletion/move"
+}

@@ -1,0 +1,33 @@
+{
+  "created_at": "2026-12-08T15:01:35.802212+00:00",
+  "complete_seeds": [
+    30301,
+    30302
+  ],
+  "criteria_source": "HYPOTHESES preconfirmation11:42UTC and confirmation-frozen.json",
+  "scope": "Practical retention thresholds, not statistical significance or independent data generalization",
+  "decisions": {
+    "fusionRaw": {
+      "accuracy_retention": false,
+      "resource_retention": true,
+      "classification": "resource_tradeoff_only",
+      "paired_mae_mean": -0.0014210343360900879,
+      "paired_mae_sample_std": 0.0009448480499172224,
+      "mae_improved_seeds": 2,
+      "n": 2,
+      "peak_memory_reduction_fraction": 0.1262784676127634,
+      "worst_paired_mae_delta": -0.0007529258728027344
+    },
+    "neutral": {
+      "accuracy_retention": false,
+      "resource_retention": false,
+      "classification": "not_retained",
+      "paired_mae_mean": 0.0032108724117279053,
+      "paired_mae_sample_std": 0.016207444154318768,
+      "mae_improved_seeds": 1,
+      "n": 2,
+      "peak_memory_reduction_fraction": 0.0,
+      "worst_paired_mae_delta": 0.014671266078948975
+    }
+  }
+}

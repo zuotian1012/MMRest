@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "scope": "Final retained fusion cleanup; neutral draft preserved locally and excluded",
+  "base": "99f25448dc79a8acb9f128b05c925f77e3b72d0e",
+  "solver_only_change": "Empty first-batch gradient diagnostic dictionary, no numerical training change",
+  "solver_otherwise_exact_base_text": true,
+  "unchanged_core_files": [
+    "model.py",
+    "model_storage.py",
+    "research_ema.py",
+    "checkpoint.py",
+    "data_loader.py",
+    "create_dataset.py",
+    "optimizers.py",
+    "soft_prototypes.py",
+    "modules/encoders.py"
+  ],
+  "no_new_learnable_parameters": true,
+  "fresh_gpu_prefix_acceptance": "passed: QA01-fusion-clean40, exact40epoch trajectory and best predictions"
+}

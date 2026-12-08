@@ -1,0 +1,297 @@
+{
+  "created_at": "2026-12-08T15:01:35.420324+00:00",
+  "scope": "new training seeds on SAME validation set; no independent-data or significance claim",
+  "plan": "LOCAL_ONLY: MMRest-ema-release-20261208/autoresearch_round2/confirmation-frozen.json",
+  "complete_paired_seeds": [
+    30301,
+    30302
+  ],
+  "missing_or_unverified": [
+    "C07-EMA-30303",
+    "C08-fusionRaw-30303",
+    "C09-neutral-30303"
+  ],
+  "roles": [
+    "EMA",
+    "fusionRaw",
+    "neutral"
+  ],
+  "per_seed": [
+    {
+      "seed": 30301,
+      "variants": {
+        "EMA": {
+          "id": "C01-EMA-30301",
+          "best_epoch": 20,
+          "mae": 0.657830536365509,
+          "acc5": 0.5720524017467249,
+          "acc7": 0.4890829694323144,
+          "corr": 0.8183859881396547,
+          "training_seconds": 1564.6184740066528,
+          "peak_cuda_allocated_mib": 3737.9794921875
+        },
+        "fusionRaw": {
+          "id": "C02-fusionRaw-30301",
+          "best_epoch": 15,
+          "mae": 0.6557413935661316,
+          "acc5": 0.5676855895196506,
+          "acc7": 0.4890829694323144,
+          "corr": 0.8191929311322904,
+          "training_seconds": 1405.3020117282867,
+          "peak_cuda_allocated_mib": 3265.98388671875
+        },
+        "neutral": {
+          "id": "C03-neutral-30301",
+          "best_epoch": 13,
+          "mae": 0.6495810151100159,
+          "acc5": 0.5720524017467249,
+          "acc7": 0.49344978165938863,
+          "corr": 0.8200109112383946,
+          "training_seconds": 1574.2942781448364,
+          "peak_cuda_allocated_mib": 3737.9794921875
+        }
+      },
+      "paired_deltas_candidate_minus_reference": {
+        "fusionRaw": {
+          "mae": -0.0020891427993774414,
+          "acc5": -0.004366812227074246,
+          "acc7": 0.0,
+          "corr": 0.0008069429926357286,
+          "training_seconds": -159.3164622783661,
+          "peak_cuda_allocated_mib": -471.99560546875
+        },
+        "neutral": {
+          "mae": -0.008249521255493164,
+          "acc5": 0.0,
+          "acc7": 0.004366812227074246,
+          "corr": 0.001624923098739961,
+          "training_seconds": 9.675804138183594,
+          "peak_cuda_allocated_mib": 0.0
+        }
+      }
+    },
+    {
+      "seed": 30302,
+      "variants": {
+        "EMA": {
+          "id": "C04-EMA-30302",
+          "best_epoch": 16,
+          "mae": 0.659816563129425,
+          "acc5": 0.5764192139737991,
+          "acc7": 0.4847161572052402,
+          "corr": 0.8171709308596583,
+          "training_seconds": 1549.6134734153748,
+          "peak_cuda_allocated_mib": 3738.0498046875
+        },
+        "fusionRaw": {
+          "id": "C05-fusionRaw-30302",
+          "best_epoch": 18,
+          "mae": 0.6590636372566223,
+          "acc5": 0.5676855895196506,
+          "acc7": 0.49344978165938863,
+          "corr": 0.8188520000505595,
+          "training_seconds": 1393.6426255702972,
+          "peak_cuda_allocated_mib": 3265.98388671875
+        },
+        "neutral": {
+          "id": "C06-neutral-30302",
+          "best_epoch": 15,
+          "mae": 0.674487829208374,
+          "acc5": 0.5414847161572053,
+          "acc7": 0.4497816593886463,
+          "corr": 0.8146749770339636,
+          "training_seconds": 1559.2243235111237,
+          "peak_cuda_allocated_mib": 3738.0498046875
+        }
+      },
+      "paired_deltas_candidate_minus_reference": {
+        "fusionRaw": {
+          "mae": -0.0007529258728027344,
+          "acc5": -0.008733624454148492,
+          "acc7": 0.008733624454148436,
+          "corr": 0.0016810691909011632,
+          "training_seconds": -155.97084784507751,
+          "peak_cuda_allocated_mib": -472.06591796875
+        },
+        "neutral": {
+          "mae": 0.014671266078948975,
+          "acc5": -0.03493449781659386,
+          "acc7": -0.03493449781659391,
+          "corr": -0.0024959538256946745,
+          "training_seconds": 9.610850095748901,
+          "peak_cuda_allocated_mib": 0.0
+        }
+      }
+    }
+  ],
+  "summary": {
+    "EMA": {
+      "metrics": {
+        "mae": {
+          "n": 2,
+          "mean": 0.658823549747467,
+          "sample_std": 0.001404332992382989
+        },
+        "acc5": {
+          "n": 2,
+          "mean": 0.5742358078602621,
+          "sample_std": 0.003087802537932529
+        },
+        "acc7": {
+          "n": 2,
+          "mean": 0.48689956331877726,
+          "sample_std": 0.00308780253793249
+        },
+        "corr": {
+          "n": 2,
+          "mean": 0.8177784594996564,
+          "sample_std": 0.0008591752422155211
+        },
+        "training_seconds": {
+          "n": 2,
+          "mean": 1557.1159737110138,
+          "sample_std": 10.610137669800883
+        },
+        "peak_cuda_allocated_mib": {
+          "n": 2,
+          "mean": 3738.0146484375,
+          "sample_std": 0.04971844555217912
+        }
+      }
+    },
+    "fusionRaw": {
+      "metrics": {
+        "mae": {
+          "n": 2,
+          "mean": 0.657402515411377,
+          "sample_std": 0.0023491810423002116
+        },
+        "acc5": {
+          "n": 2,
+          "mean": 0.5676855895196506,
+          "sample_std": 0.0
+        },
+        "acc7": {
+          "n": 2,
+          "mean": 0.4912663755458515,
+          "sample_std": 0.003087802537932529
+        },
+        "corr": {
+          "n": 2,
+          "mean": 0.8190224655914249,
+          "sample_std": 0.00024107467980921565
+        },
+        "training_seconds": {
+          "n": 2,
+          "mean": 1399.472318649292,
+          "sample_std": 8.244431016786944
+        },
+        "peak_cuda_allocated_mib": {
+          "n": 2,
+          "mean": 3265.98388671875,
+          "sample_std": 0.0
+        }
+      },
+      "paired_deltas": {
+        "mae": {
+          "n": 2,
+          "mean": -0.0014210343360900879,
+          "sample_std": 0.0009448480499172224
+        },
+        "acc5": {
+          "n": 2,
+          "mean": -0.006550218340611369,
+          "sample_std": 0.003087802537932529
+        },
+        "acc7": {
+          "n": 2,
+          "mean": 0.004366812227074218,
+          "sample_std": 0.006175605075865019
+        },
+        "corr": {
+          "n": 2,
+          "mean": 0.001244006091768446,
+          "sample_std": 0.0006181005624063053
+        },
+        "training_seconds": {
+          "n": 2,
+          "mean": -157.6436550617218,
+          "sample_std": 2.3657066530139392
+        },
+        "peak_cuda_allocated_mib": {
+          "n": 2,
+          "mean": -472.03076171875,
+          "sample_std": 0.04971844555217912
+        }
+      },
+      "mae_improved_seeds": 2
+    },
+    "neutral": {
+      "metrics": {
+        "mae": {
+          "n": 2,
+          "mean": 0.662034422159195,
+          "sample_std": 0.017611777146701757
+        },
+        "acc5": {
+          "n": 2,
+          "mean": 0.5567685589519651,
+          "sample_std": 0.021614617765527627
+        },
+        "acc7": {
+          "n": 2,
+          "mean": 0.47161572052401746,
+          "sample_std": 0.030878025379325214
+        },
+        "corr": {
+          "n": 2,
+          "mean": 0.8173429441361791,
+          "sample_std": 0.0037730752599184156
+        },
+        "training_seconds": {
+          "n": 2,
+          "mean": 1566.75930082798,
+          "sample_std": 10.656067113671932
+        },
+        "peak_cuda_allocated_mib": {
+          "n": 2,
+          "mean": 3738.0146484375,
+          "sample_std": 0.04971844555217912
+        }
+      },
+      "paired_deltas": {
+        "mae": {
+          "n": 2,
+          "mean": 0.0032108724117279053,
+          "sample_std": 0.016207444154318768
+        },
+        "acc5": {
+          "n": 2,
+          "mean": -0.01746724890829693,
+          "sample_std": 0.024702420303460152
+        },
+        "acc7": {
+          "n": 2,
+          "mean": -0.015283842794759833,
+          "sample_std": 0.027790222841392723
+        },
+        "corr": {
+          "n": 2,
+          "mean": -0.00043551536347735675,
+          "sample_std": 0.002913900017702895
+        },
+        "training_seconds": {
+          "n": 2,
+          "mean": 9.643327116966248,
+          "sample_std": 0.04592944387104975
+        },
+        "peak_cuda_allocated_mib": {
+          "n": 2,
+          "mean": 0.0,
+          "sample_std": 0.0
+        }
+      },
+      "mae_improved_seeds": 1
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "scope": "SHA256 of actual Windows worktree source bytes after acceptance, not Git LF-normalized blob bytes",
+  "files": {
+    "src/checkpoint.py": "8b4e9c28fd07dd4f32a17096dec47b86d00acdac059bc9bd7fe1e2ebc79572f1",
+    "src/config.py": "b4bb725c5c354d4fec1b5b6ffd9efa9e0af422179568aed4a7c3f866e06a52ef",
+    "src/create_dataset.py": "df44707911c9fe63d081aad4662e725431f7d2fbcbfdbab5398c7c681c2a7a6d",
+    "src/data_loader.py": "4033554ebd62644010d5cc9021f3943a46f39af798a57260e162b54e3bea1f32",
+    "src/geometry.py": "92882624581d05fd60b1da2f1c6605d50243235a3cfc82323aa9d6fcb5a14a83",
+    "src/main.py": "4f1c74413d0227ac3175245b1b807eb9ce1d87533f12b211bddc14895c405345",
+    "src/model.py": "d688118c77cbbdf618d2994b1d75615ff6b81868b3284033a05583c842bbbe42",
+    "src/model_storage.py": "a2329b6bc7ff36200fbb34d72dc640881f26c907b2fbcfa9ca9fc97439779a36",
+    "src/optimizers.py": "23d4163eb7f979c7cc275b7b7c2633ed80ac14d5a1fb0836ba7985287893c2b7",
+    "src/prototype_diagnostics.py": "a3f690d8888cb0a891a1f9dde88b2c19bfc64063a16fc784fc813f22b543d19c",
+    "src/PyMMLCNLoss.py": "23621957ae1cf311b0de85a261930db2e044fd083ab6a9c5dd8e897df4e71aab",
+    "src/research_ema.py": "c5255e6fce6ba8ef03c6dad4e1613849d312289f9151660f21dbd1fdc61d89cc",
+    "src/run_record.py": "a1f7b12dffe01d4699ea28e851127caa60692451c43f534a6939d91ea77d70de",
+    "src/soft_prototypes.py": "4f5a6f805b23900ab2efcfdd0ad722210f60af1bbccf81d00abcb59e0ef97705",
+    "src/solver.py": "280ae23afd18f33d324672bd4fa2035b624ebe35a9ed3b66fd8fc442a440924b",
+    "src/training_utils.py": "6f78c6f936dcb539f586f7660fe0a4d7dac2ead00b2b84b6c8ceabf7a33abb3f",
+    "src/modules/encoders.py": "9932b9d9a0af059ea659cdf64f30d405fd38050aa7d0ad05df31caf71d578585",
+    "src/modules/multihead_attention.py": "d0e3a51775efb6bace31325670fd803730a4f07b114e95217af5525a23f1129e",
+    "src/modules/position_embedding.py": "c5e3bcbd78e5d5f9039fbe5392aa5a55da24ea71813c0f3df95ab5790013608a",
+    "src/modules/transformer.py": "5f3dd624756c23b2570fb7478d077873f5155bb7b0a7c14e35e11cf2d5dd3739",
+    "src/utils/eval_metrics.py": "80ca23236e6bfce580cc90071ee923d0b2486c2af18f0fae0186d88992f0c128",
+    "src/utils/functions.py": "4e05f44669d0471fd83571e71db271e574f53964e3d9cfdd0a067d93a0d734e1",
+    "src/utils/tools.py": "105049d7d768b6549905674caef1326f038dcabb115228eab633b303bd27377a",
+    "src/utils/__init__.py": "5a40bac6b75a29fc0594f790f0762bc359e63d82a2b1658cf2fe4c3f7b21389a"
+  },
+  "input_fingerprints": "../ema_candidate/input_fingerprints.json",
+  "input_recheck_local_only": "autoresearch_round2/input_verification.json",
+  "execution_support_files": {
+    "experiments/mosi_round2_ema.json": "f32227bdb6ccdfc3d27f1954970790b99ed82d763fffb0be603844af796c2697",
+    "experiments/mosi_round2_fusion.json": "d6a24b96122f50121623ad49d291b13ecbc98ffe34f43955260e8dcf74946cd4",
+    "scripts/run_round2_candidate.py": "5f5e74e60aeab0bfd5b54ad281f7aef2d42bcd2d523c364cc79f3f408bac59d0",
+    "scripts/test_round2_candidates.py": "67a97f433fc619c15c7b6c7f5a3f63349498349be2ed28211de882ef2486e15e",
+    "scripts/test_ema_candidate.py": "6af5ea4ae7f00cc7574d25d76011a5eb9cafc89a20bea9d83895e0d911ba965c",
+    "scripts/verify_prototype_validation.py": "a925278f68f18868d4389373ecbf4d56c678d6b3a27dd0f026be527fe6c531b8",
+    "requirements-lock.txt": "2de863609cc19cd7c454716a425b49bc00b597eccef451588fabfa94b04d30d8"
+  }
+}

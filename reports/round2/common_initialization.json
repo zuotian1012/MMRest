@@ -1,0 +1,20 @@
+{
+  "pairs": [
+    {
+      "reference": "B02-EMA-200",
+      "fusion": "B03-fusionRaw-200",
+      "training_feature_and_center_fingerprints_equal": true
+    },
+    {
+      "reference": "C01-EMA-30301",
+      "fusion": "C02-fusionRaw-30301",
+      "training_feature_and_center_fingerprints_equal": true
+    },
+    {
+      "reference": "C04-EMA-30302",
+      "fusion": "C05-fusionRaw-30302",
+      "training_feature_and_center_fingerprints_equal": true
+    }
+  ],
+  "limitation": "Recorded training features, centers and initial sentiments, not every initial model tensor"
+}

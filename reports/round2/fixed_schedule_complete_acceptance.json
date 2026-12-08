@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "epochs_compared": 200,
+  "raw_train_loss_and_lr_bitwise_equal": true,
+  "best_predictions_F02_B04_bitwise_equal": true,
+  "selected_epochs_raw_ema": [
+    29,
+    18
+  ],
+  "selected_scores_precede_first_schedule_difference": true,
+  "limitation": "Only scalar training losses and learning-rate sequences are stored each epoch, not every raw parameter tensor. Fixed scheduling produced no selected-score improvement in this seed."
+}

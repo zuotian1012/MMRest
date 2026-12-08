@@ -1,0 +1,310 @@
+{
+  "scope": "Secondary diagnostic only; original full-budget comparison remains primary. No new training. Patience changes only stopping/checkpoint selection after prototype initialization. Identical prefix verified on existing A runs. Earlier prediction metrics unavailable when its checkpoint was superseded; do not invent Acc/Corr or measured time.",
+  "patience": 10,
+  "rows": [
+    {
+      "id": "A01-modelEMA",
+      "seed": 1111,
+      "actual": {
+        "mae_from_trace": 0.6767890711018092,
+        "best_epoch": 13,
+        "end_epoch": 23
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.6767890711018092,
+        "best_epoch": 13,
+        "end_epoch": 23
+      },
+      "delta_mae_long_minus_pat10": 0.0,
+      "readout_has_same_saved_weights": true
+    },
+    {
+      "id": "A02-metricEMA",
+      "seed": 1111,
+      "actual": {
+        "mae_from_trace": 0.6825508488317764,
+        "best_epoch": 12,
+        "end_epoch": 22
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.6825508488317764,
+        "best_epoch": 12,
+        "end_epoch": 22
+      },
+      "delta_mae_long_minus_pat10": 0.0,
+      "readout_has_same_saved_weights": true
+    },
+    {
+      "id": "A03-fusionRaw",
+      "seed": 1111,
+      "actual": {
+        "mae_from_trace": 0.6715485011125756,
+        "best_epoch": 16,
+        "end_epoch": 26
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.6715485011125756,
+        "best_epoch": 16,
+        "end_epoch": 26
+      },
+      "delta_mae_long_minus_pat10": 0.0,
+      "readout_has_same_saved_weights": true
+    },
+    {
+      "id": "A04-fusionEMA",
+      "seed": 1111,
+      "actual": {
+        "mae_from_trace": 0.668255514713354,
+        "best_epoch": 18,
+        "end_epoch": 28
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.668255514713354,
+        "best_epoch": 18,
+        "end_epoch": 28
+      },
+      "delta_mae_long_minus_pat10": 0.0,
+      "readout_has_same_saved_weights": true
+    },
+    {
+      "id": "A05-neutralWeight",
+      "seed": 1111,
+      "actual": {
+        "mae_from_trace": 0.6692190693455492,
+        "best_epoch": 23,
+        "end_epoch": 33
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.6692190693455492,
+        "best_epoch": 23,
+        "end_epoch": 33
+      },
+      "delta_mae_long_minus_pat10": 0.0,
+      "readout_has_same_saved_weights": true
+    },
+    {
+      "id": "B01-Soft7-200",
+      "seed": 1111,
+      "actual": {
+        "mae_from_trace": 0.6784999446056815,
+        "best_epoch": 37,
+        "end_epoch": 200
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.6836132945972759,
+        "best_epoch": 12,
+        "end_epoch": 22
+      },
+      "delta_mae_long_minus_pat10": -0.005113349991594407,
+      "readout_has_same_saved_weights": false
+    },
+    {
+      "id": "B02-EMA-200",
+      "seed": 1111,
+      "actual": {
+        "mae_from_trace": 0.6743958988043939,
+        "best_epoch": 36,
+        "end_epoch": 200
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.6761569625425548,
+        "best_epoch": 13,
+        "end_epoch": 23
+      },
+      "delta_mae_long_minus_pat10": -0.001761063738160873,
+      "readout_has_same_saved_weights": false
+    },
+    {
+      "id": "B03-fusionRaw-200",
+      "seed": 1111,
+      "actual": {
+        "mae_from_trace": 0.6652427461470058,
+        "best_epoch": 29,
+        "end_epoch": 200
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.6715485011125756,
+        "best_epoch": 16,
+        "end_epoch": 26
+      },
+      "delta_mae_long_minus_pat10": -0.006305754965569732,
+      "readout_has_same_saved_weights": false
+    },
+    {
+      "id": "B04-fusionEMA-200",
+      "seed": 1111,
+      "actual": {
+        "mae_from_trace": 0.668255514713354,
+        "best_epoch": 18,
+        "end_epoch": 200
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.668255514713354,
+        "best_epoch": 18,
+        "end_epoch": 28
+      },
+      "delta_mae_long_minus_pat10": 0.0,
+      "readout_has_same_saved_weights": true
+    },
+    {
+      "id": "B05-neutral-200",
+      "seed": 1111,
+      "actual": {
+        "mae_from_trace": 0.6692190693455492,
+        "best_epoch": 23,
+        "end_epoch": 200
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.6692190693455492,
+        "best_epoch": 23,
+        "end_epoch": 33
+      },
+      "delta_mae_long_minus_pat10": 0.0,
+      "readout_has_same_saved_weights": true
+    },
+    {
+      "id": "B06-distribution-200",
+      "seed": 1111,
+      "actual": {
+        "mae_from_trace": 0.6808624952120552,
+        "best_epoch": 13,
+        "end_epoch": 200
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.6808624952120552,
+        "best_epoch": 13,
+        "end_epoch": 23
+      },
+      "delta_mae_long_minus_pat10": 0.0,
+      "readout_has_same_saved_weights": true
+    },
+    {
+      "id": "C01-EMA-30301",
+      "seed": 30301,
+      "actual": {
+        "mae_from_trace": 0.6578305009671174,
+        "best_epoch": 20,
+        "end_epoch": 200
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.6578305009671174,
+        "best_epoch": 20,
+        "end_epoch": 30
+      },
+      "delta_mae_long_minus_pat10": 0.0,
+      "readout_has_same_saved_weights": true
+    },
+    {
+      "id": "C02-fusionRaw-30301",
+      "seed": 30301,
+      "actual": {
+        "mae_from_trace": 0.6557414068405285,
+        "best_epoch": 15,
+        "end_epoch": 200
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.6557414068405285,
+        "best_epoch": 15,
+        "end_epoch": 25
+      },
+      "delta_mae_long_minus_pat10": 0.0,
+      "readout_has_same_saved_weights": true
+    },
+    {
+      "id": "C03-neutral-30301",
+      "seed": 30301,
+      "actual": {
+        "mae_from_trace": 0.6495811088116409,
+        "best_epoch": 13,
+        "end_epoch": 200
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.6495811088116409,
+        "best_epoch": 13,
+        "end_epoch": 23
+      },
+      "delta_mae_long_minus_pat10": 0.0,
+      "readout_has_same_saved_weights": true
+    },
+    {
+      "id": "C04-EMA-30302",
+      "seed": 30302,
+      "actual": {
+        "mae_from_trace": 0.6598165253884928,
+        "best_epoch": 16,
+        "end_epoch": 200
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.6598165253884928,
+        "best_epoch": 16,
+        "end_epoch": 26
+      },
+      "delta_mae_long_minus_pat10": 0.0,
+      "readout_has_same_saved_weights": true
+    },
+    {
+      "id": "C05-fusionRaw-30302",
+      "seed": 30302,
+      "actual": {
+        "mae_from_trace": 0.659063566459839,
+        "best_epoch": 18,
+        "end_epoch": 200
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.659063566459839,
+        "best_epoch": 18,
+        "end_epoch": 28
+      },
+      "delta_mae_long_minus_pat10": 0.0,
+      "readout_has_same_saved_weights": true
+    },
+    {
+      "id": "C06-neutral-30302",
+      "seed": 30302,
+      "actual": {
+        "mae_from_trace": 0.6744878190573647,
+        "best_epoch": 15,
+        "end_epoch": 200
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.6744878190573647,
+        "best_epoch": 15,
+        "end_epoch": 25
+      },
+      "delta_mae_long_minus_pat10": 0.0,
+      "readout_has_same_saved_weights": true
+    },
+    {
+      "id": "F01-fixed40Raw",
+      "seed": 1111,
+      "actual": {
+        "mae_from_trace": 0.6652427461470058,
+        "best_epoch": 29,
+        "end_epoch": 200
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.6715485011125756,
+        "best_epoch": 16,
+        "end_epoch": 26
+      },
+      "delta_mae_long_minus_pat10": -0.006305754965569732,
+      "readout_has_same_saved_weights": false
+    },
+    {
+      "id": "F02-fixed40EMA",
+      "seed": 1111,
+      "actual": {
+        "mae_from_trace": 0.668255514713354,
+        "best_epoch": 18,
+        "end_epoch": 200
+      },
+      "fixed_patience10_readout": {
+        "mae_from_trace": 0.668255514713354,
+        "best_epoch": 18,
+        "end_epoch": 28
+      },
+      "delta_mae_long_minus_pat10": 0.0,
+      "readout_has_same_saved_weights": true
+    }
+  ]
+}

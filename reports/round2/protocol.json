@@ -1,0 +1,60 @@
+{
+  "started_at": "2026-12-08T08:49:10+00:00",
+  "deadline": "2026-12-08T16:49:10+00:00",
+  "initial_published_base": "79df55e26694fe2aa5cbc289c49c6190cb0f246f",
+  "clean_results_parent": "99f25448dc79a8acb9f128b05c925f77e3b72d0e",
+  "selection_seed": 1111,
+  "new_seed_order": [
+    30301,
+    30302,
+    30303
+  ],
+  "complete_new_seeds": [
+    30301,
+    30302
+  ],
+  "not_started": [
+    "C07-EMA-30303",
+    "C08-fusionRaw-30303",
+    "C09-neutral-30303"
+  ],
+  "not_started_reason": "Original whole-group reserve failed:6750seconds and2820MiB required. No seed replacement or shortened run.",
+  "screening_A": "200epoch cap/patience10; exact published reference replays reused",
+  "comparison_B_F_C": "200epochs/patience200, same batch64/data/BERT/LRs; F alone explicitly changes schedule",
+  "metrics": "Continuous devMAE selects one checkpoint; Acc5/7 use numpy.clip then numpy.round, Corr Pearson, train seconds and PyTorch peak allocated MiB",
+  "test_access": false,
+  "confirmation_frozen_original_sha256": "72ed753629e6ab4827431ab3a265980e776335aa2f900e424282519573e7bbf8",
+  "retention_rules": {
+    "accuracy": "mean pairedMAE<=-.003 and >=2/3improve; n2requires2/2",
+    "resource_only": "mean pairedMAE<=+.002, meanAcc7>=-.01, peakmemory reduction>=10%",
+    "status": "Practical preregistered thresholds, not significance"
+  },
+  "published_configs": "experiments/mosi_round2_ema.json and mosi_round2_fusion.json; experimental plateau switch removed, unchanged original plateau behavior",
+  "original_source_file_sha256": {
+    "src\\checkpoint.py": "8b4e9c28fd07dd4f32a17096dec47b86d00acdac059bc9bd7fe1e2ebc79572f1",
+    "src\\config.py": "9f50ed213698f7408af37f06e378a6d47d554c0902a6fa068188e469da371bb8",
+    "src\\create_dataset.py": "df44707911c9fe63d081aad4662e725431f7d2fbcbfdbab5398c7c681c2a7a6d",
+    "src\\data_loader.py": "4033554ebd62644010d5cc9021f3943a46f39af798a57260e162b54e3bea1f32",
+    "src\\geometry.py": "92882624581d05fd60b1da2f1c6605d50243235a3cfc82323aa9d6fcb5a14a83",
+    "src\\main.py": "4f1c74413d0227ac3175245b1b807eb9ce1d87533f12b211bddc14895c405345",
+    "src\\model.py": "5eef84f8dad5d80f488efd7b2f6de81940e84ae14308e40b558a7cb850cd7260",
+    "src\\model_storage.py": "cec4a5bc510c8200ecc02d2a149f77c5d1ab0c6148a251b9b52c4fb5c6ce9336",
+    "src\\optimizers.py": "23d4163eb7f979c7cc275b7b7c2633ed80ac14d5a1fb0836ba7985287893c2b7",
+    "src\\prototype_diagnostics.py": "a3f690d8888cb0a891a1f9dde88b2c19bfc64063a16fc784fc813f22b543d19c",
+    "src\\PyMMLCNLoss.py": "23621957ae1cf311b0de85a261930db2e044fd083ab6a9c5dd8e897df4e71aab",
+    "src\\research_ema.py": "62f1dd874879751a8b8ed5fac1881e14a0078a96702cf7fb0b611dcdd8cd1898",
+    "src\\research_objectives.py": "765e3f26b6907445fde25e4d9d7683074a7286a7e7f8994f36a54f408ded2351",
+    "src\\run_record.py": "a1f7b12dffe01d4699ea28e851127caa60692451c43f534a6939d91ea77d70de",
+    "src\\soft_prototypes.py": "4f5a6f805b23900ab2efcfdd0ad722210f60af1bbccf81d00abcb59e0ef97705",
+    "src\\solver.py": "6691588153a098a89fdf5c06c14a02ca1302b9dac345ea766b0922b688c6f9fc",
+    "src\\training_utils.py": "6f78c6f936dcb539f586f7660fe0a4d7dac2ead00b2b84b6c8ceabf7a33abb3f",
+    "src\\modules\\encoders.py": "358e5f37208242df2ee7f86617ea7209f4118c28051546523433f40b86f22d16",
+    "src\\modules\\multihead_attention.py": "d0e3a51775efb6bace31325670fd803730a4f07b114e95217af5525a23f1129e",
+    "src\\modules\\position_embedding.py": "c5e3bcbd78e5d5f9039fbe5392aa5a55da24ea71813c0f3df95ab5790013608a",
+    "src\\modules\\transformer.py": "5f3dd624756c23b2570fb7478d077873f5155bb7b0a7c14e35e11cf2d5dd3739",
+    "src\\utils\\eval_metrics.py": "80ca23236e6bfce580cc90071ee923d0b2486c2af18f0fae0186d88992f0c128",
+    "src\\utils\\functions.py": "4e05f44669d0471fd83571e71db271e574f53964e3d9cfdd0a067d93a0d734e1",
+    "src\\utils\\tools.py": "105049d7d768b6549905674caef1326f038dcabb115228eab633b303bd27377a",
+    "src\\utils\\__init__.py": "5a40bac6b75a29fc0594f790f0762bc359e63d82a2b1658cf2fe4c3f7b21389a"
+  }
+}

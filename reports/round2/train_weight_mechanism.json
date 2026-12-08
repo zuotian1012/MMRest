@@ -1,0 +1,45 @@
+{
+  "scope": "train.pkl only; no dev fitting or test read",
+  "n": 1284,
+  "mean_weight": 1.1206467151641846,
+  "normalized_weight_at_y0": 1.3385128245169013,
+  "normalized_weight_at_y3": 0.8923419332211923,
+  "buckets": {
+    "-3": {
+      "count": 24,
+      "ordinary_mass": 0.018691588785046728,
+      "weighted_mass": 0.0166793130338192
+    },
+    "-2": {
+      "count": 199,
+      "ordinary_mass": 0.15498442367601245,
+      "weighted_mass": 0.13860058784484863
+    },
+    "-1": {
+      "count": 227,
+      "ordinary_mass": 0.17679127725856697,
+      "weighted_mass": 0.17464329302310944
+    },
+    "0": {
+      "count": 248,
+      "ordinary_mass": 0.19314641744548286,
+      "weighted_mass": 0.24624231457710266
+    },
+    "1": {
+      "count": 227,
+      "ordinary_mass": 0.17679127725856697,
+      "weighted_mass": 0.1739966869354248
+    },
+    "2": {
+      "count": 313,
+      "ordinary_mass": 0.24376947040498442,
+      "weighted_mass": 0.21786916255950928
+    },
+    "3": {
+      "count": 46,
+      "ordinary_mass": 0.03582554517133956,
+      "weighted_mass": 0.03196869418025017
+    }
+  },
+  "note": "Actual objective normalizes weights within each physical batch, so this population table describes intended emphasis, not exact realized batch-gradient shares."
+}

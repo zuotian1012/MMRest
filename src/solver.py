@@ -380,6 +380,8 @@ class Solver(object):
                     self.run_stats['train_geometry'] += int(model.geometry_executed)
                     feats_c = torch.cat([clus_text, clus_visual, clus_acoustic], dim=0)  # [3B, D]
                     labels_rep_c = y.repeat(3, 1).view(-1)  # [3B]
+                    if i_batch == 0:
+                        self.prototype_gradients = {}
                     if self.soft_prototypes and not bool(self.c_sim_loss.initialized):
                         loss_mmrest = feats_c.new_zeros(())
                     elif self.hp.use_mmc:

@@ -1,0 +1,19 @@
+{
+  "reference": "publication-20261208/verify-soft7",
+  "long_run": "B01-Soft7-200",
+  "common_epochs": 22,
+  "train_loss_exact": true,
+  "valid_mae_exact": true,
+  "ema": {
+    "common_epochs": 23,
+    "training_exact": true,
+    "validation_exact": true
+  },
+  "fusion_raw": {
+    "common_epochs": 26,
+    "training_exact": true,
+    "validation_exact": true
+  },
+  "B04_prefix28_matches_A04": true,
+  "B05_prefix33_matches_A05": true
+}
