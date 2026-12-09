@@ -1,0 +1,29 @@
+{
+  "official": {
+    "counts": {
+      "train": 1284,
+      "dev": 229
+    },
+    "sha256": {
+      "train.pkl": "7783d847b0b1267934ff2860c7eefbcc0ce2656ed033cd75ac0d846b46d741d8",
+      "dev.pkl": "f48e82bed39350c786d922f7a615b10692a6187de377ecbe270c2d1c2e76bb81"
+    }
+  },
+  "internal": {
+    "counts": {
+      "train": 1007,
+      "dev": 277
+    },
+    "sha256": {
+      "train.pkl": "42c4a2724cc5506f3e95e26cfcf0183fafb1bc54b2e32f922e6581cebacf50bf",
+      "dev.pkl": "992571c9cfc941933a8a89d505d227504216c8e39ea37de18d9b15633996b74e"
+    }
+  },
+  "pretrained": {
+    "model.safetensors": "68d45e234eb4a928074dfd868cead0219ab85354cc53d20e772753c6bb9169d3",
+    "config.json": "7160e1553ad2ca51d8c1cb066be533db31826e12d173824c1bb0cb1a4f187d20",
+    "tokenizer_config.json": "a025160ef0431f1a392f6f050c1310f4c5d9fb6f275932dbccba73c4d214bf10",
+    "tokenizer.json": "ce64fce797c24f68df90b40a3f74f579b336a493db14bd583fd520ea0d8c9a98",
+    "vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3"
+  }
+}

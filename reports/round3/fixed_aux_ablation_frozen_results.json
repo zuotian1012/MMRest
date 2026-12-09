@@ -1,0 +1,917 @@
+{
+  "plan": {
+    "frozen_at": "2026-12-08T18:32:13.968099+00:00",
+    "purpose": "fixed auxiliary-weight ablation, not an additional accuracy candidate",
+    "kind": "ablation",
+    "candidate": "fixed_aux_weight_control",
+    "candidate_count": 0,
+    "candidate_selection_rule": "No selection; fixed control runs regardless of G1 pass/fail if whole group fits after primary and internal checks",
+    "ordered_seeds": [
+      40401,
+      40402,
+      40403
+    ],
+    "epochs": 200,
+    "patience": 200,
+    "scheduler": "original ReduceLROnPlateau; same defaults in source for all methods",
+    "checkpoint_selection": "minimum continuous unclipped dev MAE after epoch1 warmup",
+    "physical_batch_size": 64,
+    "precision": "FP32",
+    "pairs": [
+      {
+        "seed": 40401,
+        "A": "Q40401-fusion",
+        "B": "Q40401-EMA",
+        "candidate": "L40401-fixedAux"
+      },
+      {
+        "seed": 40402,
+        "A": "Q40402-fusion",
+        "B": "Q40402-EMA",
+        "candidate": "L40402-fixedAux"
+      },
+      {
+        "seed": 40403,
+        "A": "Q40403-fusion",
+        "B": "Q40403-EMA",
+        "candidate": "L40403-fixedAux"
+      }
+    ],
+    "jobs": [
+      {
+        "id": "Q40401-fusion",
+        "seed": 40401,
+        "role": "A",
+        "variant": "fusion",
+        "overrides": {},
+        "frozen_config": {
+          "dataset": "mosi",
+          "batch_size": 64,
+          "num_epochs": 200,
+          "patience": 200,
+          "selection_rule": "validation",
+          "seed_protocol": "complete",
+          "cluster_seed": 0,
+          "update_batch": 1,
+          "triplet_rule": "cluster",
+          "mmc_reduction": "mean_n",
+          "eta": 0.01,
+          "gamma": 0.05,
+          "projection": "fig2",
+          "use_mmc": false,
+          "use_geometry": false,
+          "k": 7,
+          "cluster_mode": "soft_prototypes",
+          "prototype_temperature": 1.0,
+          "prototype_semantic_weight": 1.0,
+          "prototype_compact_weight": 0.1,
+          "prototype_warmup_epochs": 1,
+          "skip_test": true,
+          "prototype_population_diagnostics": true,
+          "prototype_route_norm": "none",
+          "prototype_gate_lr": 0.01,
+          "prototype_gate_start_epoch": 4,
+          "prototype_gate_ramp_epochs": 3,
+          "prototype_gate_threshold": 0.5,
+          "prototype_gate_initial_probability": 0.9,
+          "save_last_checkpoint": false,
+          "geometry_temperature": 0.1,
+          "geometry_gate_grad": "full",
+          "prototype_assignment": "soft",
+          "geometry_mode": "hard",
+          "prototype_gate_penalty": 0.0,
+          "keep_unused_modules": false,
+          "checkpoint_state": "inference",
+          "last_checkpoint_state": "inference",
+          "prototype_gate": "none",
+          "lr_bert": 5e-05,
+          "lr_main": 0.0001,
+          "research_ema_decay": 0,
+          "seed": 40401,
+          "run_dir": "<OUTPUT_ROOT>\\Q40401-fusion",
+          "data_path": "<OFFICIAL_DATA_ROOT>"
+        }
+      },
+      {
+        "id": "Q40401-EMA",
+        "seed": 40401,
+        "role": "B",
+        "variant": "ema",
+        "overrides": {},
+        "frozen_config": {
+          "dataset": "mosi",
+          "batch_size": 64,
+          "num_epochs": 200,
+          "patience": 200,
+          "selection_rule": "validation",
+          "seed_protocol": "complete",
+          "cluster_seed": 0,
+          "update_batch": 1,
+          "triplet_rule": "cluster",
+          "mmc_reduction": "mean_n",
+          "eta": 0.01,
+          "gamma": 0.05,
+          "projection": "fig2",
+          "use_mmc": true,
+          "use_geometry": true,
+          "k": 7,
+          "cluster_mode": "soft_prototypes",
+          "prototype_temperature": 1.0,
+          "prototype_semantic_weight": 1.0,
+          "prototype_compact_weight": 0.1,
+          "prototype_warmup_epochs": 1,
+          "skip_test": true,
+          "prototype_population_diagnostics": true,
+          "prototype_route_norm": "none",
+          "prototype_gate_lr": 0.01,
+          "prototype_gate_start_epoch": 4,
+          "prototype_gate_ramp_epochs": 3,
+          "prototype_gate_threshold": 0.5,
+          "prototype_gate_initial_probability": 0.9,
+          "save_last_checkpoint": false,
+          "geometry_temperature": 0.1,
+          "geometry_gate_grad": "full",
+          "prototype_assignment": "soft",
+          "geometry_mode": "soft_pairs",
+          "prototype_gate_penalty": 0.0,
+          "keep_unused_modules": false,
+          "checkpoint_state": "inference",
+          "last_checkpoint_state": "inference",
+          "prototype_gate": "none",
+          "lr_bert": 5e-05,
+          "lr_main": 0.0001,
+          "research_ema_decay": 0.98,
+          "seed": 40401,
+          "run_dir": "<OUTPUT_ROOT>\\Q40401-EMA",
+          "data_path": "<OFFICIAL_DATA_ROOT>"
+        }
+      },
+      {
+        "id": "L40401-fixedAux",
+        "seed": 40401,
+        "role": "candidate",
+        "variant": "ema",
+        "overrides": {
+          "eta": 0.0054
+        },
+        "frozen_config": {
+          "dataset": "mosi",
+          "batch_size": 64,
+          "num_epochs": 200,
+          "patience": 200,
+          "selection_rule": "validation",
+          "seed_protocol": "complete",
+          "cluster_seed": 0,
+          "update_batch": 1,
+          "triplet_rule": "cluster",
+          "mmc_reduction": "mean_n",
+          "eta": 0.0054,
+          "gamma": 0.05,
+          "projection": "fig2",
+          "use_mmc": true,
+          "use_geometry": true,
+          "k": 7,
+          "cluster_mode": "soft_prototypes",
+          "prototype_temperature": 1.0,
+          "prototype_semantic_weight": 1.0,
+          "prototype_compact_weight": 0.1,
+          "prototype_warmup_epochs": 1,
+          "skip_test": true,
+          "prototype_population_diagnostics": true,
+          "prototype_route_norm": "none",
+          "prototype_gate_lr": 0.01,
+          "prototype_gate_start_epoch": 4,
+          "prototype_gate_ramp_epochs": 3,
+          "prototype_gate_threshold": 0.5,
+          "prototype_gate_initial_probability": 0.9,
+          "save_last_checkpoint": false,
+          "geometry_temperature": 0.1,
+          "geometry_gate_grad": "full",
+          "prototype_assignment": "soft",
+          "geometry_mode": "soft_pairs",
+          "prototype_gate_penalty": 0.0,
+          "keep_unused_modules": false,
+          "checkpoint_state": "inference",
+          "last_checkpoint_state": "inference",
+          "prototype_gate": "none",
+          "lr_bert": 5e-05,
+          "lr_main": 0.0001,
+          "research_ema_decay": 0.98,
+          "seed": 40401,
+          "run_dir": "<OUTPUT_ROOT>\\L40401-fixedAux",
+          "data_path": "<OFFICIAL_DATA_ROOT>"
+        }
+      },
+      {
+        "id": "Q40402-fusion",
+        "seed": 40402,
+        "role": "A",
+        "variant": "fusion",
+        "overrides": {},
+        "frozen_config": {
+          "dataset": "mosi",
+          "batch_size": 64,
+          "num_epochs": 200,
+          "patience": 200,
+          "selection_rule": "validation",
+          "seed_protocol": "complete",
+          "cluster_seed": 0,
+          "update_batch": 1,
+          "triplet_rule": "cluster",
+          "mmc_reduction": "mean_n",
+          "eta": 0.01,
+          "gamma": 0.05,
+          "projection": "fig2",
+          "use_mmc": false,
+          "use_geometry": false,
+          "k": 7,
+          "cluster_mode": "soft_prototypes",
+          "prototype_temperature": 1.0,
+          "prototype_semantic_weight": 1.0,
+          "prototype_compact_weight": 0.1,
+          "prototype_warmup_epochs": 1,
+          "skip_test": true,
+          "prototype_population_diagnostics": true,
+          "prototype_route_norm": "none",
+          "prototype_gate_lr": 0.01,
+          "prototype_gate_start_epoch": 4,
+          "prototype_gate_ramp_epochs": 3,
+          "prototype_gate_threshold": 0.5,
+          "prototype_gate_initial_probability": 0.9,
+          "save_last_checkpoint": false,
+          "geometry_temperature": 0.1,
+          "geometry_gate_grad": "full",
+          "prototype_assignment": "soft",
+          "geometry_mode": "hard",
+          "prototype_gate_penalty": 0.0,
+          "keep_unused_modules": false,
+          "checkpoint_state": "inference",
+          "last_checkpoint_state": "inference",
+          "prototype_gate": "none",
+          "lr_bert": 5e-05,
+          "lr_main": 0.0001,
+          "research_ema_decay": 0,
+          "seed": 40402,
+          "run_dir": "<OUTPUT_ROOT>\\Q40402-fusion",
+          "data_path": "<OFFICIAL_DATA_ROOT>"
+        }
+      },
+      {
+        "id": "Q40402-EMA",
+        "seed": 40402,
+        "role": "B",
+        "variant": "ema",
+        "overrides": {},
+        "frozen_config": {
+          "dataset": "mosi",
+          "batch_size": 64,
+          "num_epochs": 200,
+          "patience": 200,
+          "selection_rule": "validation",
+          "seed_protocol": "complete",
+          "cluster_seed": 0,
+          "update_batch": 1,
+          "triplet_rule": "cluster",
+          "mmc_reduction": "mean_n",
+          "eta": 0.01,
+          "gamma": 0.05,
+          "projection": "fig2",
+          "use_mmc": true,
+          "use_geometry": true,
+          "k": 7,
+          "cluster_mode": "soft_prototypes",
+          "prototype_temperature": 1.0,
+          "prototype_semantic_weight": 1.0,
+          "prototype_compact_weight": 0.1,
+          "prototype_warmup_epochs": 1,
+          "skip_test": true,
+          "prototype_population_diagnostics": true,
+          "prototype_route_norm": "none",
+          "prototype_gate_lr": 0.01,
+          "prototype_gate_start_epoch": 4,
+          "prototype_gate_ramp_epochs": 3,
+          "prototype_gate_threshold": 0.5,
+          "prototype_gate_initial_probability": 0.9,
+          "save_last_checkpoint": false,
+          "geometry_temperature": 0.1,
+          "geometry_gate_grad": "full",
+          "prototype_assignment": "soft",
+          "geometry_mode": "soft_pairs",
+          "prototype_gate_penalty": 0.0,
+          "keep_unused_modules": false,
+          "checkpoint_state": "inference",
+          "last_checkpoint_state": "inference",
+          "prototype_gate": "none",
+          "lr_bert": 5e-05,
+          "lr_main": 0.0001,
+          "research_ema_decay": 0.98,
+          "seed": 40402,
+          "run_dir": "<OUTPUT_ROOT>\\Q40402-EMA",
+          "data_path": "<OFFICIAL_DATA_ROOT>"
+        }
+      },
+      {
+        "id": "L40402-fixedAux",
+        "seed": 40402,
+        "role": "candidate",
+        "variant": "ema",
+        "overrides": {
+          "eta": 0.0054
+        },
+        "frozen_config": {
+          "dataset": "mosi",
+          "batch_size": 64,
+          "num_epochs": 200,
+          "patience": 200,
+          "selection_rule": "validation",
+          "seed_protocol": "complete",
+          "cluster_seed": 0,
+          "update_batch": 1,
+          "triplet_rule": "cluster",
+          "mmc_reduction": "mean_n",
+          "eta": 0.0054,
+          "gamma": 0.05,
+          "projection": "fig2",
+          "use_mmc": true,
+          "use_geometry": true,
+          "k": 7,
+          "cluster_mode": "soft_prototypes",
+          "prototype_temperature": 1.0,
+          "prototype_semantic_weight": 1.0,
+          "prototype_compact_weight": 0.1,
+          "prototype_warmup_epochs": 1,
+          "skip_test": true,
+          "prototype_population_diagnostics": true,
+          "prototype_route_norm": "none",
+          "prototype_gate_lr": 0.01,
+          "prototype_gate_start_epoch": 4,
+          "prototype_gate_ramp_epochs": 3,
+          "prototype_gate_threshold": 0.5,
+          "prototype_gate_initial_probability": 0.9,
+          "save_last_checkpoint": false,
+          "geometry_temperature": 0.1,
+          "geometry_gate_grad": "full",
+          "prototype_assignment": "soft",
+          "geometry_mode": "soft_pairs",
+          "prototype_gate_penalty": 0.0,
+          "keep_unused_modules": false,
+          "checkpoint_state": "inference",
+          "last_checkpoint_state": "inference",
+          "prototype_gate": "none",
+          "lr_bert": 5e-05,
+          "lr_main": 0.0001,
+          "research_ema_decay": 0.98,
+          "seed": 40402,
+          "run_dir": "<OUTPUT_ROOT>\\L40402-fixedAux",
+          "data_path": "<OFFICIAL_DATA_ROOT>"
+        }
+      },
+      {
+        "id": "Q40403-fusion",
+        "seed": 40403,
+        "role": "A",
+        "variant": "fusion",
+        "overrides": {},
+        "frozen_config": {
+          "dataset": "mosi",
+          "batch_size": 64,
+          "num_epochs": 200,
+          "patience": 200,
+          "selection_rule": "validation",
+          "seed_protocol": "complete",
+          "cluster_seed": 0,
+          "update_batch": 1,
+          "triplet_rule": "cluster",
+          "mmc_reduction": "mean_n",
+          "eta": 0.01,
+          "gamma": 0.05,
+          "projection": "fig2",
+          "use_mmc": false,
+          "use_geometry": false,
+          "k": 7,
+          "cluster_mode": "soft_prototypes",
+          "prototype_temperature": 1.0,
+          "prototype_semantic_weight": 1.0,
+          "prototype_compact_weight": 0.1,
+          "prototype_warmup_epochs": 1,
+          "skip_test": true,
+          "prototype_population_diagnostics": true,
+          "prototype_route_norm": "none",
+          "prototype_gate_lr": 0.01,
+          "prototype_gate_start_epoch": 4,
+          "prototype_gate_ramp_epochs": 3,
+          "prototype_gate_threshold": 0.5,
+          "prototype_gate_initial_probability": 0.9,
+          "save_last_checkpoint": false,
+          "geometry_temperature": 0.1,
+          "geometry_gate_grad": "full",
+          "prototype_assignment": "soft",
+          "geometry_mode": "hard",
+          "prototype_gate_penalty": 0.0,
+          "keep_unused_modules": false,
+          "checkpoint_state": "inference",
+          "last_checkpoint_state": "inference",
+          "prototype_gate": "none",
+          "lr_bert": 5e-05,
+          "lr_main": 0.0001,
+          "research_ema_decay": 0,
+          "seed": 40403,
+          "run_dir": "<OUTPUT_ROOT>\\Q40403-fusion",
+          "data_path": "<OFFICIAL_DATA_ROOT>"
+        }
+      },
+      {
+        "id": "Q40403-EMA",
+        "seed": 40403,
+        "role": "B",
+        "variant": "ema",
+        "overrides": {},
+        "frozen_config": {
+          "dataset": "mosi",
+          "batch_size": 64,
+          "num_epochs": 200,
+          "patience": 200,
+          "selection_rule": "validation",
+          "seed_protocol": "complete",
+          "cluster_seed": 0,
+          "update_batch": 1,
+          "triplet_rule": "cluster",
+          "mmc_reduction": "mean_n",
+          "eta": 0.01,
+          "gamma": 0.05,
+          "projection": "fig2",
+          "use_mmc": true,
+          "use_geometry": true,
+          "k": 7,
+          "cluster_mode": "soft_prototypes",
+          "prototype_temperature": 1.0,
+          "prototype_semantic_weight": 1.0,
+          "prototype_compact_weight": 0.1,
+          "prototype_warmup_epochs": 1,
+          "skip_test": true,
+          "prototype_population_diagnostics": true,
+          "prototype_route_norm": "none",
+          "prototype_gate_lr": 0.01,
+          "prototype_gate_start_epoch": 4,
+          "prototype_gate_ramp_epochs": 3,
+          "prototype_gate_threshold": 0.5,
+          "prototype_gate_initial_probability": 0.9,
+          "save_last_checkpoint": false,
+          "geometry_temperature": 0.1,
+          "geometry_gate_grad": "full",
+          "prototype_assignment": "soft",
+          "geometry_mode": "soft_pairs",
+          "prototype_gate_penalty": 0.0,
+          "keep_unused_modules": false,
+          "checkpoint_state": "inference",
+          "last_checkpoint_state": "inference",
+          "prototype_gate": "none",
+          "lr_bert": 5e-05,
+          "lr_main": 0.0001,
+          "research_ema_decay": 0.98,
+          "seed": 40403,
+          "run_dir": "<OUTPUT_ROOT>\\Q40403-EMA",
+          "data_path": "<OFFICIAL_DATA_ROOT>"
+        }
+      },
+      {
+        "id": "L40403-fixedAux",
+        "seed": 40403,
+        "role": "candidate",
+        "variant": "ema",
+        "overrides": {
+          "eta": 0.0054
+        },
+        "frozen_config": {
+          "dataset": "mosi",
+          "batch_size": 64,
+          "num_epochs": 200,
+          "patience": 200,
+          "selection_rule": "validation",
+          "seed_protocol": "complete",
+          "cluster_seed": 0,
+          "update_batch": 1,
+          "triplet_rule": "cluster",
+          "mmc_reduction": "mean_n",
+          "eta": 0.0054,
+          "gamma": 0.05,
+          "projection": "fig2",
+          "use_mmc": true,
+          "use_geometry": true,
+          "k": 7,
+          "cluster_mode": "soft_prototypes",
+          "prototype_temperature": 1.0,
+          "prototype_semantic_weight": 1.0,
+          "prototype_compact_weight": 0.1,
+          "prototype_warmup_epochs": 1,
+          "skip_test": true,
+          "prototype_population_diagnostics": true,
+          "prototype_route_norm": "none",
+          "prototype_gate_lr": 0.01,
+          "prototype_gate_start_epoch": 4,
+          "prototype_gate_ramp_epochs": 3,
+          "prototype_gate_threshold": 0.5,
+          "prototype_gate_initial_probability": 0.9,
+          "save_last_checkpoint": false,
+          "geometry_temperature": 0.1,
+          "geometry_gate_grad": "full",
+          "prototype_assignment": "soft",
+          "geometry_mode": "soft_pairs",
+          "prototype_gate_penalty": 0.0,
+          "keep_unused_modules": false,
+          "checkpoint_state": "inference",
+          "last_checkpoint_state": "inference",
+          "prototype_gate": "none",
+          "lr_bert": 5e-05,
+          "lr_main": 0.0001,
+          "research_ema_decay": 0.98,
+          "seed": 40403,
+          "run_dir": "<OUTPUT_ROOT>\\L40403-fixedAux",
+          "data_path": "<OFFICIAL_DATA_ROOT>"
+        }
+      }
+    ],
+    "source_hashes": {
+      "src\\checkpoint.py": "8b4e9c28fd07dd4f32a17096dec47b86d00acdac059bc9bd7fe1e2ebc79572f1",
+      "src\\config.py": "95ef2a6bca8a19ffc16bd6263750814f4b172cabc24ce8929222cd04ab697748",
+      "src\\create_dataset.py": "df44707911c9fe63d081aad4662e725431f7d2fbcbfdbab5398c7c681c2a7a6d",
+      "src\\data_loader.py": "4033554ebd62644010d5cc9021f3943a46f39af798a57260e162b54e3bea1f32",
+      "src\\geometry.py": "92882624581d05fd60b1da2f1c6605d50243235a3cfc82323aa9d6fcb5a14a83",
+      "src\\main.py": "4f1c74413d0227ac3175245b1b807eb9ce1d87533f12b211bddc14895c405345",
+      "src\\model.py": "63dda59b1d41ed09e674969328f1f8f1aed052d84cfa731489c107b43123f5f8",
+      "src\\model_storage.py": "a2329b6bc7ff36200fbb34d72dc640881f26c907b2fbcfa9ca9fc97439779a36",
+      "src\\modules\\encoders.py": "9932b9d9a0af059ea659cdf64f30d405fd38050aa7d0ad05df31caf71d578585",
+      "src\\modules\\multihead_attention.py": "d0e3a51775efb6bace31325670fd803730a4f07b114e95217af5525a23f1129e",
+      "src\\modules\\position_embedding.py": "c5e3bcbd78e5d5f9039fbe5392aa5a55da24ea71813c0f3df95ab5790013608a",
+      "src\\modules\\transformer.py": "5f3dd624756c23b2570fb7478d077873f5155bb7b0a7c14e35e11cf2d5dd3739",
+      "src\\optimizers.py": "23d4163eb7f979c7cc275b7b7c2633ed80ac14d5a1fb0836ba7985287893c2b7",
+      "src\\prototype_diagnostics.py": "a3f690d8888cb0a891a1f9dde88b2c19bfc64063a16fc784fc813f22b543d19c",
+      "src\\PyMMLCNLoss.py": "23621957ae1cf311b0de85a261930db2e044fd083ab6a9c5dd8e897df4e71aab",
+      "src\\research_ema.py": "c5255e6fce6ba8ef03c6dad4e1613849d312289f9151660f21dbd1fdc61d89cc",
+      "src\\round3_auxiliary.py": "36875b22f84107e3d405dea1eb0043057ed1b7a270d69f21f630cc048798537e",
+      "src\\round3_consistency.py": "0f277506d02fd3f403b20a778d12684e01a9db7eb6f4c826b686ad6350d73457",
+      "src\\round3_mixup.py": "0cd0bbc24a7dda6560e9fe898fe0ecb3712ec7ea20db1c528bc5f9218403ffb6",
+      "src\\round3_semantic_geometry.py": "44d89167409642283a5c14763ccaed056bac00a5f1fb6bb7cd75d75f1d0ca405",
+      "src\\round3_unimodal.py": "af43601b04991a7f3e5e3892f1a236baa85e5342accd30f6f7f987936c349165",
+      "src\\run_record.py": "a1f7b12dffe01d4699ea28e851127caa60692451c43f534a6939d91ea77d70de",
+      "src\\soft_prototypes.py": "4f5a6f805b23900ab2efcfdd0ad722210f60af1bbccf81d00abcb59e0ef97705",
+      "src\\solver.py": "cc755cf072bff37cfd02e265c862451c1142dc9b6cefcb119a8f4f4c0b47b39a",
+      "src\\training_utils.py": "6f78c6f936dcb539f586f7660fe0a4d7dac2ead00b2b84b6c8ceabf7a33abb3f",
+      "src\\utils\\__init__.py": "5a40bac6b75a29fc0594f790f0762bc359e63d82a2b1658cf2fe4c3f7b21389a",
+      "src\\utils\\eval_metrics.py": "80ca23236e6bfce580cc90071ee923d0b2486c2af18f0fae0186d88992f0c128",
+      "src\\utils\\functions.py": "4e05f44669d0471fd83571e71db271e574f53964e3d9cfdd0a067d93a0d734e1",
+      "src\\utils\\tools.py": "105049d7d768b6549905674caef1326f038dcabb115228eab633b303bd27377a"
+    },
+    "data_hashes": {
+      "train.pkl": "7783d847b0b1267934ff2860c7eefbcc0ce2656ed033cd75ac0d846b46d741d8",
+      "dev.pkl": "f48e82bed39350c786d922f7a615b10692a6187de377ecbe270c2d1c2e76bb81"
+    },
+    "config_file_hashes": {
+      "experiments/mosi_round2_fusion.json": "d6a24b96122f50121623ad49d291b13ecbc98ffe34f43955260e8dcf74946cd4",
+      "experiments/mosi_round2_ema.json": "f32227bdb6ccdfc3d27f1954970790b99ed82d763fffb0be603844af796c2697"
+    },
+    "source_commit": "e15fdfeff2df466051c5b98e518116ab77307146",
+    "estimated_seconds_per_run": 1920,
+    "estimated_complete_group_seconds": 5760,
+    "estimated_checkpoint_gib": 1.29,
+    "reserve_seconds": 3600,
+    "retention": {
+      "applicable": false,
+      "reason": "Mechanism control only; does not replace or revise frozen G1 retention"
+    },
+    "seed_audit": "No 40401/40402/40403 attempt in current ledger or run manifests; earlier historical reports searched before use",
+    "data_boundary": "229 reused dev samples; new seed is training randomness, not independent data; no test",
+    "reference_candidate": "G1",
+    "fixed_eta": 0.0054,
+    "eta_source": "G01 active auxiliary fraction .53995 multiplied by .01, rounded before formal results"
+  },
+  "per_seed": [
+    {
+      "seed": 40401,
+      "methods": {
+        "A": {
+          "id": "Q40401-fusion",
+          "metrics": {
+            "mae": 0.6871222473648437,
+            "corr": 0.8093432328898438,
+            "seconds": 1333.7529740333557,
+            "peak_mib": 3265.76513671875,
+            "acc5": 0.5414847161572053,
+            "acc7": 0.44541484716157204
+          },
+          "best_epoch": 31
+        },
+        "B": {
+          "id": "Q40401-EMA",
+          "metrics": {
+            "mae": 0.6788144530687791,
+            "corr": 0.8096272347553144,
+            "seconds": 1482.4519817829132,
+            "peak_mib": 3737.09228515625,
+            "acc5": 0.5545851528384279,
+            "acc7": 0.47161572052401746
+          },
+          "best_epoch": 24
+        },
+        "candidate": {
+          "id": "L40401-fixedAux",
+          "metrics": {
+            "mae": 0.6898664173600976,
+            "corr": 0.8121679616683242,
+            "seconds": 1479.4724078178406,
+            "peak_mib": 3737.09228515625,
+            "acc5": 0.519650655021834,
+            "acc7": 0.43231441048034935
+          },
+          "best_epoch": 49
+        }
+      },
+      "paired_differences": {
+        "A": {
+          "mae": 0.0027441699952538423,
+          "acc5": -0.02183406113537123,
+          "acc7": -0.013100436681222682,
+          "corr": 0.00282472877848039,
+          "seconds": 145.71943378448486,
+          "peak_mib": 471.3271484375
+        },
+        "B": {
+          "mae": 0.011051964291318495,
+          "acc5": -0.03493449781659386,
+          "acc7": -0.0393013100436681,
+          "corr": 0.002540726913009772,
+          "seconds": -2.979573965072632,
+          "peak_mib": 0.0
+        }
+      }
+    },
+    {
+      "seed": 40402,
+      "methods": {
+        "A": {
+          "id": "Q40402-fusion",
+          "metrics": {
+            "mae": 0.6821597119606218,
+            "corr": 0.813253797556326,
+            "seconds": 1335.103352546692,
+            "peak_mib": 3266.61328125,
+            "acc5": 0.5589519650655022,
+            "acc7": 0.4890829694323144
+          },
+          "best_epoch": 33
+        },
+        "B": {
+          "id": "Q40402-EMA",
+          "metrics": {
+            "mae": 0.6833021882840119,
+            "corr": 0.8100246740148397,
+            "seconds": 1480.9344313144684,
+            "peak_mib": 3737.27099609375,
+            "acc5": 0.5545851528384279,
+            "acc7": 0.4847161572052402
+          },
+          "best_epoch": 30
+        },
+        "candidate": {
+          "id": "L40402-fixedAux",
+          "metrics": {
+            "mae": 0.6967406543581767,
+            "corr": 0.8062373761188943,
+            "seconds": 1482.344985961914,
+            "peak_mib": 3737.27099609375,
+            "acc5": 0.5502183406113537,
+            "acc7": 0.4672489082969432
+          },
+          "best_epoch": 21
+        }
+      },
+      "paired_differences": {
+        "A": {
+          "mae": 0.014580942397554919,
+          "acc5": -0.008733624454148492,
+          "acc7": -0.021834061135371174,
+          "corr": -0.007016421437431641,
+          "seconds": 147.24163341522217,
+          "peak_mib": 470.65771484375
+        },
+        "B": {
+          "mae": 0.013438466074164768,
+          "acc5": -0.004366812227074246,
+          "acc7": -0.017467248908296984,
+          "corr": -0.0037872978959453407,
+          "seconds": 1.4105546474456787,
+          "peak_mib": 0.0
+        }
+      }
+    },
+    {
+      "seed": 40403,
+      "methods": {
+        "A": {
+          "id": "Q40403-fusion",
+          "metrics": {
+            "mae": 0.6681537950923869,
+            "corr": 0.8217467157987328,
+            "seconds": 1333.662685394287,
+            "peak_mib": 3266.4365234375,
+            "acc5": 0.5414847161572053,
+            "acc7": 0.44541484716157204
+          },
+          "best_epoch": 40
+        },
+        "B": {
+          "id": "Q40403-EMA",
+          "metrics": {
+            "mae": 0.6741661611602816,
+            "corr": 0.8149680162684844,
+            "seconds": 1479.3323023319244,
+            "peak_mib": 3738.0732421875,
+            "acc5": 0.5545851528384279,
+            "acc7": 0.462882096069869
+          },
+          "best_epoch": 18
+        },
+        "candidate": {
+          "id": "L40403-fixedAux",
+          "metrics": {
+            "mae": 0.6629028497304458,
+            "corr": 0.819615869563391,
+            "seconds": 1480.585056066513,
+            "peak_mib": 3738.0732421875,
+            "acc5": 0.5545851528384279,
+            "acc7": 0.4585152838427948
+          },
+          "best_epoch": 18
+        }
+      },
+      "paired_differences": {
+        "A": {
+          "mae": -0.005250945361941151,
+          "acc5": 0.013100436681222627,
+          "acc7": 0.013100436681222738,
+          "corr": -0.0021308462353417656,
+          "seconds": 146.92237067222595,
+          "peak_mib": 471.63671875
+        },
+        "B": {
+          "mae": -0.011263311429835832,
+          "acc5": 0.0,
+          "acc7": -0.004366812227074246,
+          "corr": 0.00464785329490669,
+          "seconds": 1.252753734588623,
+          "peak_mib": 0.0
+        }
+      }
+    }
+  ],
+  "method_aggregates": {
+    "A": {
+      "mae": {
+        "mean": 0.6791452514726175,
+        "sample_sd": 0.009836959613031975
+      },
+      "acc5": {
+        "mean": 0.5473071324599709,
+        "sample_sd": 0.010084720859207396
+      },
+      "acc7": {
+        "mean": 0.4599708879184861,
+        "sample_sd": 0.025211802148018585
+      },
+      "corr": {
+        "mean": 0.8147812487483009,
+        "sample_sd": 0.006341248096839828
+      },
+      "seconds": {
+        "mean": 1334.1730039914448,
+        "sample_sd": 0.8069692282075165
+      },
+      "peak_mib": {
+        "mean": 3266.2716471354165,
+        "sample_sd": 0.44746556595321
+      }
+    },
+    "B": {
+      "mae": {
+        "mean": 0.6787609341710242,
+        "sample_sd": 0.004568248691314494
+      },
+      "acc5": {
+        "mean": 0.5545851528384279,
+        "sample_sd": 0.0
+      },
+      "acc7": {
+        "mean": 0.4730713245997089,
+        "sample_sd": 0.010989569774775472
+      },
+      "corr": {
+        "mean": 0.8115399750128794,
+        "sample_sd": 0.0029754141945029814
+      },
+      "seconds": {
+        "mean": 1480.9062384764354,
+        "sample_sd": 1.5600307997977685
+      },
+      "peak_mib": {
+        "mean": 3737.4788411458335,
+        "sample_sd": 0.5224642079093514
+      }
+    },
+    "candidate": {
+      "mae": {
+        "mean": 0.68316997381624,
+        "sample_sd": 0.017885217991631397
+      },
+      "acc5": {
+        "mean": 0.5414847161572052,
+        "sample_sd": 0.019034493203234363
+      },
+      "acc7": {
+        "mean": 0.4526928675400291,
+        "sample_sd": 0.018180489078306824
+      },
+      "corr": {
+        "mean": 0.8126737357835365,
+        "sample_sd": 0.006703571980878887
+      },
+      "seconds": {
+        "mean": 1480.8008166154225,
+        "sample_sd": 1.4483924741938792
+      },
+      "peak_mib": {
+        "mean": 3737.4788411458335,
+        "sample_sd": 0.5224642079093514
+      }
+    }
+  },
+  "paired": {
+    "A": {
+      "metrics": {
+        "mae": {
+          "mean": 0.004024722343622537,
+          "sample_sd": 0.00997776546948248
+        },
+        "acc5": {
+          "mean": -0.005822416302765698,
+          "sample_sd": 0.017648261503612997
+        },
+        "acc7": {
+          "mean": -0.00727802037845704,
+          "sample_sd": 0.018180489078306848
+        },
+        "corr": {
+          "mean": -0.002107512964764339,
+          "sample_sd": 0.004920616599997731
+        },
+        "seconds": {
+          "mean": 146.62781262397766,
+          "sample_sd": 0.8027118174009141
+        },
+        "peak_mib": {
+          "mean": 471.2071940104167,
+          "sample_sd": 0.5004037974934421
+        }
+      },
+      "mae_wins": 1,
+      "n": 3
+    },
+    "B": {
+      "metrics": {
+        "mae": {
+          "mean": 0.0044090396452158105,
+          "sample_sd": 0.013625006013012853
+        },
+        "acc5": {
+          "mean": -0.013100436681222702,
+          "sample_sd": 0.019034493203234363
+        },
+        "acc7": {
+          "mean": -0.020378457059679778,
+          "sample_sd": 0.017648261503612997
+        },
+        "corr": {
+          "mean": 0.0011337607706570403,
+          "sample_sd": 0.004390057994768213
+        },
+        "seconds": {
+          "mean": -0.10542186101277669,
+          "sample_sd": 2.4903389367671216
+        },
+        "peak_mib": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      },
+      "mae_wins": 1,
+      "n": 3
+    }
+  },
+  "passes_default_A_practical_gate": false,
+  "also_beats_B_mean_mae": false,
+  "retention_applicable": false,
+  "retention_scope": "Only the preregistered official confirmation decides retention; screening, ablations and internal split are descriptive",
+  "all_matched_protocols": true,
+  "all_reloads_passed": true,
+  "all_test_batches_zero": true,
+  "interpretation": "Practical gate is not statistical significance. New training seeds are not new independent data. Report all secondary metrics and resource costs; internal split checks are descriptive, not a new selection stage."
+}

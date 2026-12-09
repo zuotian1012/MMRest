@@ -1,0 +1,1547 @@
+{
+  "scope": "CPU-only post hoc summaries of recorded training diagnostics; no fitting, model forwards, threshold selection or candidate changes",
+  "limits": [
+    "Representation-gradient sign is not shared-parameter gradient sign",
+    "Small cosine does not by itself establish floating-point instability",
+    "Tail-vs-full batches differ in both size and composition; no causal attribution",
+    "The selected-epoch window is conditional on the original MAE-selected checkpoint"
+  ],
+  "runs": [
+    {
+      "id": "Q40401-G1",
+      "seed": 40401,
+      "kind": "confirmation",
+      "train_count": 1284,
+      "batch_size": 64,
+      "partial_batch_size": 4,
+      "windows": {
+        "through_selected_epoch": {
+          "last_epoch": 19,
+          "all_batches": {
+            "batches": 378,
+            "retained_fraction": 0.6084656084656085,
+            "cosine": {
+              "mean": 0.004623555164760055,
+              "median": 0.005385858239606023,
+              "p10": -0.027316302992403507,
+              "p90": 0.03484784625470639
+            },
+            "absolute_cosine_below_0_001_fraction": 0.047619047619047616,
+            "absolute_cosine_below_0_01_fraction": 0.36507936507936506,
+            "task_norm": {
+              "mean": 0.11040601016037048,
+              "median": 0.09713371843099594,
+              "p10": 0.08438700810074806,
+              "p90": 0.10970455855131149
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.005604113157402488,
+              "median": 0.002022537519223988,
+              "p10": 0.0013192974380217492,
+              "p90": 0.011693168804049492
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.0420984140682495,
+              "median": 0.019499691391265502,
+              "p10": 0.014530605988368918,
+              "p90": 0.09822403610389295
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.36507936507936506,
+              0.4365079365079365,
+              0.4603174603174603
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.36507936507936506,
+              0.12962962962962962,
+              0.13227513227513227
+            ]
+          },
+          "full_batches": {
+            "batches": 360,
+            "retained_fraction": 0.5972222222222222,
+            "cosine": {
+              "mean": 0.0035411947307440843,
+              "median": 0.0046764949802309275,
+              "p10": -0.027194897644221783,
+              "p90": 0.0340684786438942
+            },
+            "absolute_cosine_below_0_001_fraction": 0.04722222222222222,
+            "absolute_cosine_below_0_01_fraction": 0.375,
+            "task_norm": {
+              "mean": 0.09607711318466398,
+              "median": 0.09648223593831062,
+              "p10": 0.08428551107645035,
+              "p90": 0.10721328556537629
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.003660748370910167,
+              "median": 0.0018683664966374636,
+              "p10": 0.0013186585740186274,
+              "p90": 0.008480243012309083
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.0382017791211599,
+              "median": 0.018312214001313762,
+              "p10": 0.014458057277081082,
+              "p90": 0.09302213292687665
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.375,
+              0.44166666666666665,
+              0.4666666666666667
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.37777777777777777,
+              0.12777777777777777,
+              0.13055555555555556
+            ]
+          },
+          "partial_batches": {
+            "batches": 18,
+            "retained_fraction": 0.8333333333333334,
+            "cosine": {
+              "mean": 0.026270763845079474,
+              "median": 0.01938312966376543,
+              "p10": -0.030444470979273316,
+              "p90": 0.08772502765059471
+            },
+            "absolute_cosine_below_0_001_fraction": 0.05555555555555555,
+            "absolute_cosine_below_0_01_fraction": 0.16666666666666666,
+            "task_norm": {
+              "mean": 0.39698394967450035,
+              "median": 0.4033493995666504,
+              "p10": 0.3054839164018631,
+              "p90": 0.46412900388240813
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.0444714088872489,
+              "median": 0.03970748744904995,
+              "p10": 0.012988341227173806,
+              "p90": 0.07823061347007754
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.12003111301004123,
+              "median": 0.08940817145963323,
+              "p10": 0.03251469154261967,
+              "p90": 0.24734631550338917
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.16666666666666666,
+              0.3333333333333333,
+              0.3333333333333333
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.1111111111111111,
+              0.16666666666666666,
+              0.16666666666666666
+            ]
+          }
+        },
+        "all_epochs": {
+          "last_epoch": 200,
+          "all_batches": {
+            "batches": 4179,
+            "retained_fraction": 0.49676956209619527,
+            "cosine": {
+              "mean": 0.00015599059609786256,
+              "median": -7.295022078324109e-05,
+              "p10": -0.014848526380956174,
+              "p90": 0.015178950130939515
+            },
+            "absolute_cosine_below_0_001_fraction": 0.0765733429050012,
+            "absolute_cosine_below_0_01_fraction": 0.6472840392438383,
+            "task_norm": {
+              "mean": 0.06292134490319633,
+              "median": 0.050096627324819565,
+              "p10": 0.044981402903795244,
+              "p90": 0.09249106794595718
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.0033706198707474768,
+              "median": 0.0010889965342357755,
+              "p10": 0.0008890058263204992,
+              "p90": 0.004755381681025033
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.036759137361858686,
+              "median": 0.021187462500229473,
+              "p10": 0.017881348737948433,
+              "p90": 0.06470693512485705
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.4611150993060541,
+              0.5020339794209141,
+              0.5254845656855707
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.4091888011486001,
+              0.20794448432639387,
+              0.21177315147164394
+            ]
+          },
+          "full_batches": {
+            "batches": 3980,
+            "retained_fraction": 0.492964824120603,
+            "cosine": {
+              "mean": -1.7445502364590817e-05,
+              "median": -0.00015336782234953716,
+              "p10": -0.01379139358177781,
+              "p90": 0.013554211705923079
+            },
+            "absolute_cosine_below_0_001_fraction": 0.07889447236180905,
+            "absolute_cosine_below_0_01_fraction": 0.6703517587939698,
+            "task_norm": {
+              "mean": 0.05527606720582175,
+              "median": 0.04978855326771736,
+              "p10": 0.04489218257367611,
+              "p90": 0.07719056233763695
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.0016576297477358044,
+              "median": 0.001071718113962561,
+              "p10": 0.0008862243790645153,
+              "p90": 0.0028541821055114267
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.029187564375780097,
+              "median": 0.021026590528041775,
+              "p10": 0.01779119245839496,
+              "p90": 0.03906252033559042
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.46080402010050253,
+              0.5050251256281407,
+              0.5281407035175879
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.41608040201005025,
+              0.20251256281407035,
+              0.2100502512562814
+            ]
+          },
+          "partial_batches": {
+            "batches": 199,
+            "retained_fraction": 0.5728643216080402,
+            "cosine": {
+              "mean": 0.00362471256534693,
+              "median": 0.005743512883782387,
+              "p10": -0.06547874808311462,
+              "p90": 0.07064143419265749
+            },
+            "absolute_cosine_below_0_001_fraction": 0.03015075376884422,
+            "absolute_cosine_below_0_01_fraction": 0.18592964824120603,
+            "task_norm": {
+              "mean": 0.2158268988506878,
+              "median": 0.20244349539279938,
+              "p10": 0.1413353979587555,
+              "p90": 0.3015246927738191
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.03763042233098093,
+              "median": 0.02694009244441986,
+              "p10": 0.0073625679127871995,
+              "p90": 0.09257730245590211
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.1881905970834304,
+              "median": 0.11099304000574046,
+              "p10": 0.03700834224491738,
+              "p90": 0.47477748983589163
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.46733668341708545,
+              0.44221105527638194,
+              0.4723618090452261
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.271356783919598,
+              0.3165829145728643,
+              0.24623115577889448
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "Q40402-G1",
+      "seed": 40402,
+      "kind": "confirmation",
+      "train_count": 1284,
+      "batch_size": 64,
+      "partial_batch_size": 4,
+      "windows": {
+        "through_selected_epoch": {
+          "last_epoch": 24,
+          "all_batches": {
+            "batches": 483,
+            "retained_fraction": 0.6231884057971014,
+            "cosine": {
+              "mean": 0.004052091933239425,
+              "median": 0.0030237920582294464,
+              "p10": -0.012162881158292293,
+              "p90": 0.018677952885627746
+            },
+            "absolute_cosine_below_0_001_fraction": 0.060041407867494824,
+            "absolute_cosine_below_0_01_fraction": 0.5755693581780539,
+            "task_norm": {
+              "mean": 0.11030208555437764,
+              "median": 0.09749064594507217,
+              "p10": 0.07982220202684402,
+              "p90": 0.11584008634090424
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.004676659891813778,
+              "median": 0.0018585945945233107,
+              "p10": 0.0012965517584234477,
+              "p90": 0.008735188841819766
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.03488683098713205,
+              "median": 0.017825505489928433,
+              "p10": 0.013432600868417,
+              "p90": 0.0791742514560977
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.40372670807453415,
+              0.45962732919254656,
+              0.4057971014492754
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.2712215320910973,
+              0.2484472049689441,
+              0.2318840579710145
+            ]
+          },
+          "full_batches": {
+            "batches": 460,
+            "retained_fraction": 0.6239130434782608,
+            "cosine": {
+              "mean": 0.003696855372299979,
+              "median": 0.003003291436471045,
+              "p10": -0.011546161770820617,
+              "p90": 0.018452112562954426
+            },
+            "absolute_cosine_below_0_001_fraction": 0.06304347826086956,
+            "absolute_cosine_below_0_01_fraction": 0.5956521739130435,
+            "task_norm": {
+              "mean": 0.09614657377419264,
+              "median": 0.09695924073457718,
+              "p10": 0.07947584837675095,
+              "p90": 0.11349456384778023
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.0030098035531725895,
+              "median": 0.0017308900132775307,
+              "p10": 0.00129199989605695,
+              "p90": 0.006738124601542952
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.03164773898122925,
+              "median": 0.017620177548212067,
+              "p10": 0.013402398204769968,
+              "p90": 0.07229874318161401
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.4043478260869565,
+              0.4543478260869565,
+              0.4
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.2717391304347826,
+              0.2391304347826087,
+              0.22826086956521738
+            ]
+          },
+          "partial_batches": {
+            "batches": 23,
+            "retained_fraction": 0.6086956521739131,
+            "cosine": {
+              "mean": 0.011156823152028348,
+              "median": 0.00553864473477006,
+              "p10": -0.03995812088251114,
+              "p90": 0.07389452680945399
+            },
+            "absolute_cosine_below_0_001_fraction": 0.0,
+            "absolute_cosine_below_0_01_fraction": 0.17391304347826086,
+            "task_norm": {
+              "mean": 0.3934123211580774,
+              "median": 0.4026886522769928,
+              "p10": 0.3185046136379242,
+              "p90": 0.46939905285835265
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.03801378666463753,
+              "median": 0.024528803303837776,
+              "p10": 0.007811344042420388,
+              "p90": 0.07053396254777909
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.09966867110518791,
+              "median": 0.07574359975158285,
+              "p10": 0.02970893327338104,
+              "p90": 0.18046137782206095
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.391304347826087,
+              0.5652173913043478,
+              0.5217391304347826
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.2608695652173913,
+              0.43478260869565216,
+              0.30434782608695654
+            ]
+          }
+        },
+        "all_epochs": {
+          "last_epoch": 200,
+          "all_batches": {
+            "batches": 4179,
+            "retained_fraction": 0.5604211533859775,
+            "cosine": {
+              "mean": 0.0017040223068975492,
+              "median": 0.0010152440518140793,
+              "p10": -0.007957049459218978,
+              "p90": 0.010846342332661163
+            },
+            "absolute_cosine_below_0_001_fraction": 0.11797080641301746,
+            "absolute_cosine_below_0_01_fraction": 0.8131131849724814,
+            "task_norm": {
+              "mean": 0.06642459878231327,
+              "median": 0.052392806857824326,
+              "p10": 0.047066961973905565,
+              "p90": 0.09707868546247485
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.003041045681788397,
+              "median": 0.0009814441436901689,
+              "p10": 0.0007189479656517506,
+              "p90": 0.0036650435533374616
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.03145043138547526,
+              "median": 0.018017359948547768,
+              "p10": 0.013912666955133293,
+              "p90": 0.05553731081069754
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.42952859535774107,
+              0.5156736061258674,
+              0.496290978703039
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.17276860492940896,
+              0.3670734625508495,
+              0.36252692031586503
+            ]
+          },
+          "full_batches": {
+            "batches": 3980,
+            "retained_fraction": 0.5585427135678392,
+            "cosine": {
+              "mean": 0.001170919649945997,
+              "median": 0.0009390281338710338,
+              "p10": -0.007243881467729807,
+              "p90": 0.009828181844204665
+            },
+            "absolute_cosine_below_0_001_fraction": 0.12236180904522613,
+            "absolute_cosine_below_0_01_fraction": 0.8442211055276382,
+            "task_norm": {
+              "mean": 0.05795914644665604,
+              "median": 0.05209321156144142,
+              "p10": 0.0469595093280077,
+              "p90": 0.08142980262637138
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.0014776415984414227,
+              "median": 0.000965313141932711,
+              "p10": 0.0007155102153774351,
+              "p90": 0.002418334502726793
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.024653514868106977,
+              "median": 0.017807412517700516,
+              "p10": 0.013852834138013193,
+              "p90": 0.030230326128646793
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.42763819095477384,
+              0.5168341708542713,
+              0.4979899497487437
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.16809045226130653,
+              0.3673366834170854,
+              0.364572864321608
+            ]
+          },
+          "partial_batches": {
+            "batches": 199,
+            "retained_fraction": 0.5979899497487438,
+            "cosine": {
+              "mean": 0.01236607544592859,
+              "median": 0.008513425476849079,
+              "p10": -0.04566357433795929,
+              "p90": 0.07505488991737373
+            },
+            "absolute_cosine_below_0_001_fraction": 0.03015075376884422,
+            "absolute_cosine_below_0_01_fraction": 0.19095477386934673,
+            "task_norm": {
+              "mean": 0.23573364549545786,
+              "median": 0.23081496357917786,
+              "p10": 0.12897266447544098,
+              "p90": 0.33507330417633086
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.03430912734872788,
+              "median": 0.01995609700679779,
+              "p10": 0.006422154605388641,
+              "p90": 0.08766413629055027
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.16738876173284079,
+              "median": 0.08575401075296908,
+              "p10": 0.026042350883366577,
+              "p90": 0.42463024675641425
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.46733668341708545,
+              0.49246231155778897,
+              0.4623115577889447
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.2663316582914573,
+              0.36180904522613067,
+              0.32160804020100503
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "Q40403-G1",
+      "seed": 40403,
+      "kind": "confirmation",
+      "train_count": 1284,
+      "batch_size": 64,
+      "partial_batch_size": 4,
+      "windows": {
+        "through_selected_epoch": {
+          "last_epoch": 20,
+          "all_batches": {
+            "batches": 399,
+            "retained_fraction": 0.5914786967418546,
+            "cosine": {
+              "mean": 0.0027316523849829784,
+              "median": 0.002312611322849989,
+              "p10": -0.00965290367603302,
+              "p90": 0.016697824746370313
+            },
+            "absolute_cosine_below_0_001_fraction": 0.07769423558897243,
+            "absolute_cosine_below_0_01_fraction": 0.6842105263157895,
+            "task_norm": {
+              "mean": 0.08800271541851207,
+              "median": 0.07773978263139725,
+              "p10": 0.06746479868888855,
+              "p90": 0.08826039284467697
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.004727351791132008,
+              "median": 0.0021333531476557255,
+              "p10": 0.0013324579922482371,
+              "p90": 0.006332506798207759
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.04070763388000198,
+              "median": 0.026518579030966966,
+              "p10": 0.01889631116358872,
+              "p90": 0.0778056135220919
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.40601503759398494,
+              0.5012531328320802,
+              0.39849624060150374
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.2581453634085213,
+              0.3333333333333333,
+              0.2807017543859649
+            ]
+          },
+          "full_batches": {
+            "batches": 380,
+            "retained_fraction": 0.5868421052631579,
+            "cosine": {
+              "mean": 0.002346587379523905,
+              "median": 0.0020714286947622895,
+              "p10": -0.009621634427458049,
+              "p90": 0.015098191983997837
+            },
+            "absolute_cosine_below_0_001_fraction": 0.08157894736842106,
+            "absolute_cosine_below_0_01_fraction": 0.7026315789473684,
+            "task_norm": {
+              "mean": 0.07724148968332692,
+              "median": 0.0770566277205944,
+              "p10": 0.06728034690022469,
+              "p90": 0.08657096326351166
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.0026534119979355875,
+              "median": 0.0021113274851813912,
+              "p10": 0.0013283899752423167,
+              "p90": 0.004631709493696691
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.034884225755159044,
+              "median": 0.026115469470834388,
+              "p10": 0.018886298380455493,
+              "p90": 0.06580526764377813
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.4131578947368421,
+              0.5,
+              0.39210526315789473
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.26842105263157895,
+              0.32894736842105265,
+              0.2736842105263158
+            ]
+          },
+          "partial_batches": {
+            "batches": 19,
+            "retained_fraction": 0.6842105263157895,
+            "cosine": {
+              "mean": 0.010432952494164439,
+              "median": 0.015014206990599632,
+              "p10": -0.028802862018346784,
+              "p90": 0.041952756792306894
+            },
+            "absolute_cosine_below_0_001_fraction": 0.0,
+            "absolute_cosine_below_0_01_fraction": 0.3157894736842105,
+            "task_norm": {
+              "mean": 0.30322723012221486,
+              "median": 0.2976417541503906,
+              "p10": 0.24984269738197326,
+              "p90": 0.3511326491832733
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.04620614765506042,
+              "median": 0.038318634033203125,
+              "p10": 0.02077896483242512,
+              "p90": 0.07789891362190246
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.1571757963768606,
+              "median": 0.1362989434754153,
+              "p10": 0.06760273867392518,
+              "p90": 0.2549498120727791
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.2631578947368421,
+              0.5263157894736842,
+              0.5263157894736842
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.05263157894736842,
+              0.42105263157894735,
+              0.42105263157894735
+            ]
+          }
+        },
+        "all_epochs": {
+          "last_epoch": 200,
+          "all_batches": {
+            "batches": 4179,
+            "retained_fraction": 0.5094520220148361,
+            "cosine": {
+              "mean": 0.0006759330128399443,
+              "median": 0.00021121490863151848,
+              "p10": -0.010176374949514866,
+              "p90": 0.011483520455658439
+            },
+            "absolute_cosine_below_0_001_fraction": 0.09787030390045466,
+            "absolute_cosine_below_0_01_fraction": 0.7690835128021057,
+            "task_norm": {
+              "mean": 0.05317133795768629,
+              "median": 0.043060947209596634,
+              "p10": 0.03889691084623337,
+              "p90": 0.07489401996135713
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.002839023568206713,
+              "median": 0.0008804801618680358,
+              "p10": 0.0006949538597837091,
+              "p90": 0.0032923687249422095
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.035998953387611644,
+              "median": 0.020612919143384884,
+              "p10": 0.016707106149340303,
+              "p90": 0.0510804195743255
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.46733668341708545,
+              0.5084948552285236,
+              0.5061019382627423
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.2122517348648002,
+              0.42857142857142855,
+              0.37736300550370905
+            ]
+          },
+          "full_batches": {
+            "batches": 3980,
+            "retained_fraction": 0.507035175879397,
+            "cosine": {
+              "mean": 0.00035685684551347565,
+              "median": 0.00014117568207439035,
+              "p10": -0.009649768378585577,
+              "p90": 0.010456684976816176
+            },
+            "absolute_cosine_below_0_001_fraction": 0.10226130653266331,
+            "absolute_cosine_below_0_01_fraction": 0.7984924623115578,
+            "task_norm": {
+              "mean": 0.04688232535468274,
+              "median": 0.04282713867723942,
+              "p10": 0.03880108185112476,
+              "p90": 0.06518649309873581
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.0013236120868978516,
+              "median": 0.000864635658217594,
+              "p10": 0.0006922703061718494,
+              "p90": 0.0021153861423954365
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.027610341416869466,
+              "median": 0.020385495905032133,
+              "p10": 0.016622933827396706,
+              "p90": 0.029318195614550235
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.46834170854271356,
+              0.5065326633165829,
+              0.50678391959799
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.20804020100502513,
+              0.4301507537688442,
+              0.3811557788944724
+            ]
+          },
+          "partial_batches": {
+            "batches": 199,
+            "retained_fraction": 0.5577889447236181,
+            "cosine": {
+              "mean": 0.0070574563593693174,
+              "median": 0.008378530852496624,
+              "p10": -0.06177869662642479,
+              "p90": 0.07377659976482394
+            },
+            "absolute_cosine_below_0_001_fraction": 0.010050251256281407,
+            "absolute_cosine_below_0_01_fraction": 0.18090452261306533,
+            "task_norm": {
+              "mean": 0.17895159001775723,
+              "median": 0.1690414994955063,
+              "p10": 0.1145100623369217,
+              "p90": 0.2652927577495576
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.03314725319438394,
+              "median": 0.021090013906359673,
+              "p10": 0.006466554291546345,
+              "p90": 0.08377936482429504
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.2037711928024552,
+              "median": 0.10759663610535647,
+              "p10": 0.03607434404205398,
+              "p90": 0.5339123892257344
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.4472361809045226,
+              0.5477386934673367,
+              0.49246231155778897
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.2964824120603015,
+              0.3969849246231156,
+              0.3015075376884422
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "I50501-G1",
+      "seed": 50501,
+      "kind": "internal_robustness",
+      "train_count": 1007,
+      "batch_size": 64,
+      "partial_batch_size": 47,
+      "windows": {
+        "through_selected_epoch": {
+          "last_epoch": 25,
+          "all_batches": {
+            "batches": 384,
+            "retained_fraction": 0.5416666666666666,
+            "cosine": {
+              "mean": 0.00033090717090544786,
+              "median": 0.0013429326354525983,
+              "p10": -0.017353055253624915,
+              "p90": 0.017252133786678316
+            },
+            "absolute_cosine_below_0_001_fraction": 0.0625,
+            "absolute_cosine_below_0_01_fraction": 0.5651041666666666,
+            "task_norm": {
+              "mean": 0.08760276308748871,
+              "median": 0.08898412808775902,
+              "p10": 0.07851413860917092,
+              "p90": 0.09495835155248641
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.002910316346666756,
+              "median": 0.0021633998258039355,
+              "p10": 0.0013675566762685776,
+              "p90": 0.004851016728207469
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.033700308494856966,
+              "median": 0.023377128040843846,
+              "p10": 0.016865788960402694,
+              "p90": 0.05379858114609814
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.4244791666666667,
+              0.5703125,
+              0.4765625
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.4140625,
+              0.20572916666666666,
+              0.1953125
+            ]
+          },
+          "full_batches": {
+            "batches": 360,
+            "retained_fraction": 0.5388888888888889,
+            "cosine": {
+              "mean": 0.0002492560972718315,
+              "median": 0.0013788545038551092,
+              "p10": -0.017203166708350183,
+              "p90": 0.017143021337687973
+            },
+            "absolute_cosine_below_0_001_fraction": 0.05555555555555555,
+            "absolute_cosine_below_0_01_fraction": 0.5666666666666667,
+            "task_norm": {
+              "mean": 0.08677061839650074,
+              "median": 0.08835246413946152,
+              "p10": 0.07831526920199394,
+              "p90": 0.0937795251607895
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.002929096548986207,
+              "median": 0.0021563039626926184,
+              "p10": 0.0013605117215774952,
+              "p90": 0.004858982702717185
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.03418839014858936,
+              "median": 0.023549502678592557,
+              "p10": 0.016798841745912077,
+              "p90": 0.05451062378478091
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.4222222222222222,
+              0.575,
+              0.48055555555555557
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.4166666666666667,
+              0.20277777777777778,
+              0.19722222222222222
+            ]
+          },
+          "partial_batches": {
+            "batches": 24,
+            "retained_fraction": 0.5833333333333334,
+            "cosine": {
+              "mean": 0.0015556732754096931,
+              "median": 0.0006702463724650443,
+              "p10": -0.022260746080428356,
+              "p90": 0.01862556952983141
+            },
+            "absolute_cosine_below_0_001_fraction": 0.16666666666666666,
+            "absolute_cosine_below_0_01_fraction": 0.5416666666666666,
+            "task_norm": {
+              "mean": 0.10008493345230818,
+              "median": 0.10020783916115761,
+              "p10": 0.09005504623055458,
+              "p90": 0.10992304682731628
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.002628613311874991,
+              "median": 0.0022766340989619493,
+              "p10": 0.001603720581624657,
+              "p90": 0.003710407437756657
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.02637908368887099,
+              "median": 0.022277155575837527,
+              "p10": 0.017362255780907263,
+              "p90": 0.03384424735825762
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.4583333333333333,
+              0.5,
+              0.4166666666666667
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.375,
+              0.25,
+              0.16666666666666666
+            ]
+          }
+        },
+        "all_epochs": {
+          "last_epoch": 200,
+          "all_batches": {
+            "batches": 3184,
+            "retained_fraction": 0.49905778894472363,
+            "cosine": {
+              "mean": -2.1314926824293273e-06,
+              "median": -3.314390323794214e-05,
+              "p10": -0.014611305668950081,
+              "p90": 0.014474358502775436
+            },
+            "absolute_cosine_below_0_001_fraction": 0.07474874371859297,
+            "absolute_cosine_below_0_01_fraction": 0.6410175879396985,
+            "task_norm": {
+              "mean": 0.05688747241812286,
+              "median": 0.05161820910871029,
+              "p10": 0.04630409590899944,
+              "p90": 0.0802758775651455
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.0016822863866005563,
+              "median": 0.0012055737897753716,
+              "p10": 0.0009763615496922284,
+              "p90": 0.0022636584006249906
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.028961436767463766,
+              "median": 0.022600458330476463,
+              "p10": 0.018569006103796814,
+              "p90": 0.02977483774431239
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.47141959798994976,
+              0.5288944723618091,
+              0.5050251256281407
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.33103015075376885,
+              0.28925879396984927,
+              0.19126884422110552
+            ]
+          },
+          "full_batches": {
+            "batches": 2985,
+            "retained_fraction": 0.5035175879396985,
+            "cosine": {
+              "mean": 3.861913701211733e-05,
+              "median": 0.00013896824384573847,
+              "p10": -0.01445298809558153,
+              "p90": 0.014176432043313978
+            },
+            "absolute_cosine_below_0_001_fraction": 0.07336683417085427,
+            "absolute_cosine_below_0_01_fraction": 0.6442211055276382,
+            "task_norm": {
+              "mean": 0.05630975561575274,
+              "median": 0.05119796842336655,
+              "p10": 0.04622217044234276,
+              "p90": 0.079664246737957
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.0016539960722883591,
+              "median": 0.0011971693020313978,
+              "p10": 0.0009715218795463443,
+              "p90": 0.002225311333313584
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.028711473045180493,
+              "median": 0.022544746676137206,
+              "p10": 0.018570999949638827,
+              "p90": 0.029560907377385204
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.46901172529313234,
+              0.5266331658291458,
+              0.5025125628140703
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.3323283082077052,
+              0.2894472361809045,
+              0.18894472361809045
+            ]
+          },
+          "partial_batches": {
+            "batches": 199,
+            "retained_fraction": 0.4321608040201005,
+            "cosine": {
+              "mean": -0.0006133909381006291,
+              "median": -0.0013163128169253469,
+              "p10": -0.01752715967595577,
+              "p90": 0.017393904551863678
+            },
+            "absolute_cosine_below_0_001_fraction": 0.09547738693467336,
+            "absolute_cosine_below_0_01_fraction": 0.592964824120603,
+            "task_norm": {
+              "mean": 0.0655532244536745,
+              "median": 0.059994518756866455,
+              "p10": 0.052802559733390805,
+              "p90": 0.09265594929456711
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.0021066411012835126,
+              "median": 0.0014580275164917111,
+              "p10": 0.0011449658544734121,
+              "p90": 0.0024545725900679827
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.03271089260171285,
+              "median": 0.022992788973558796,
+              "p10": 0.018595757414648584,
+              "p90": 0.033057056750089055
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.507537688442211,
+              0.5628140703517588,
+              0.542713567839196
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.31155778894472363,
+              0.2864321608040201,
+              0.22613065326633167
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "I50502-G1",
+      "seed": 50502,
+      "kind": "internal_robustness",
+      "train_count": 1007,
+      "batch_size": 64,
+      "partial_batch_size": 47,
+      "windows": {
+        "through_selected_epoch": {
+          "last_epoch": 67,
+          "all_batches": {
+            "batches": 1056,
+            "retained_fraction": 0.5009469696969697,
+            "cosine": {
+              "mean": 0.0004674871297908973,
+              "median": 2.925408807641361e-05,
+              "p10": -0.013089143671095371,
+              "p90": 0.01470402767881751
+            },
+            "absolute_cosine_below_0_001_fraction": 0.06628787878787878,
+            "absolute_cosine_below_0_01_fraction": 0.6259469696969697,
+            "task_norm": {
+              "mean": 0.06669189431704581,
+              "median": 0.061729127541184425,
+              "p10": 0.04945538565516472,
+              "p90": 0.09277789294719696
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.002352963087491155,
+              "median": 0.0014103131252340972,
+              "p10": 0.0011671777465380728,
+              "p90": 0.004416775889694691
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.03528853710113083,
+              "median": 0.02314407774080763,
+              "p10": 0.019774711002328173,
+              "p90": 0.05879182567145747
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.4772727272727273,
+              0.4772727272727273,
+              0.5445075757575758
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.19412878787878787,
+              0.2604166666666667,
+              0.45454545454545453
+            ]
+          },
+          "full_batches": {
+            "batches": 990,
+            "retained_fraction": 0.49393939393939396,
+            "cosine": {
+              "mean": 0.00038843163794827164,
+              "median": -0.00014280278264777735,
+              "p10": -0.013206940796226262,
+              "p90": 0.01473677158355713
+            },
+            "absolute_cosine_below_0_001_fraction": 0.06868686868686869,
+            "absolute_cosine_below_0_01_fraction": 0.6242424242424243,
+            "task_norm": {
+              "mean": 0.06597309570119839,
+              "median": 0.06113837845623493,
+              "p10": 0.04934187307953834,
+              "p90": 0.09221687242388725
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.002348018553333752,
+              "median": 0.0013998478534631431,
+              "p10": 0.001165635383222252,
+              "p90": 0.004414593242108822
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.035557027496403736,
+              "median": 0.0231627704779563,
+              "p10": 0.01978015583895279,
+              "p90": 0.0587060513711649
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.47575757575757577,
+              0.4818181818181818,
+              0.5434343434343434
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.1898989898989899,
+              0.26262626262626265,
+              0.45555555555555555
+            ]
+          },
+          "partial_batches": {
+            "batches": 66,
+            "retained_fraction": 0.6060606060606061,
+            "cosine": {
+              "mean": 0.0016533195074302828,
+              "median": 0.0029671845259144902,
+              "p10": -0.010857155080884695,
+              "p90": 0.013910805806517601
+            },
+            "absolute_cosine_below_0_001_fraction": 0.030303030303030304,
+            "absolute_cosine_below_0_01_fraction": 0.6515151515151515,
+            "task_norm": {
+              "mean": 0.07747387355475714,
+              "median": 0.07203904539346695,
+              "p10": 0.05938561074435711,
+              "p90": 0.10413773730397224
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.002427131099852197,
+              "median": 0.0016658366075716913,
+              "p10": 0.0013645256985910237,
+              "p90": 0.004479939583688974
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.031261181172037376,
+              "median": 0.022931712482043606,
+              "p10": 0.01965547603501129,
+              "p90": 0.057662466788968546
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.5,
+              0.4090909090909091,
+              0.5606060606060606
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.25757575757575757,
+              0.22727272727272727,
+              0.4393939393939394
+            ]
+          }
+        },
+        "all_epochs": {
+          "last_epoch": 200,
+          "all_batches": {
+            "batches": 3184,
+            "retained_fraction": 0.4937185929648241,
+            "cosine": {
+              "mean": -0.00019980417647981146,
+              "median": -0.00010727189874160103,
+              "p10": -0.013297880347818137,
+              "p90": 0.013333705160766849
+            },
+            "absolute_cosine_below_0_001_fraction": 0.07663316582914573,
+            "absolute_cosine_below_0_01_fraction": 0.6636306532663316,
+            "task_norm": {
+              "mean": 0.05280497348071755,
+              "median": 0.04766165465116501,
+              "p10": 0.04244716539978981,
+              "p90": 0.07329940870404245
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.001486355379194866,
+              "median": 0.000938152545131743,
+              "p10": 0.0007365707017015666,
+              "p90": 0.002294903527945288
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.02710065156511685,
+              "median": 0.01998859920631737,
+              "p10": 0.016131468326895278,
+              "p90": 0.02721002366858007
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.5,
+              0.4978015075376884,
+              0.5336055276381909
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.22989949748743718,
+              0.2553391959798995,
+              0.5116206030150754
+            ]
+          },
+          "full_batches": {
+            "batches": 2985,
+            "retained_fraction": 0.48710217755443885,
+            "cosine": {
+              "mean": -0.0003124088456168426,
+              "median": -0.0003387352917343378,
+              "p10": -0.013293323665857315,
+              "p90": 0.013280139863491058
+            },
+            "absolute_cosine_below_0_001_fraction": 0.07772194304857621,
+            "absolute_cosine_below_0_01_fraction": 0.6666666666666666,
+            "task_norm": {
+              "mean": 0.05224458360716925,
+              "median": 0.04727102071046829,
+              "p10": 0.04233366698026657,
+              "p90": 0.07240703254938125
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.0014660695316566395,
+              "median": 0.0009243614040315151,
+              "p10": 0.0007339431322179735,
+              "p90": 0.0022049666848033647
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.026977847225486552,
+              "median": 0.019950604629510642,
+              "p10": 0.01615706148443515,
+              "p90": 0.026880684575509215
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.5005025125628141,
+              0.5028475711892797,
+              0.5360134003350083
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.2288107202680067,
+              0.25728643216080405,
+              0.5169179229480737
+            ]
+          },
+          "partial_batches": {
+            "batches": 199,
+            "retained_fraction": 0.592964824120603,
+            "cosine": {
+              "mean": 0.0014892658605756548,
+              "median": 0.0027303663082420826,
+              "p10": -0.013416053913533687,
+              "p90": 0.01478455681353808
+            },
+            "absolute_cosine_below_0_001_fraction": 0.06030150753768844,
+            "absolute_cosine_below_0_01_fraction": 0.6180904522613065,
+            "task_norm": {
+              "mean": 0.061210821583941956,
+              "median": 0.05565039813518524,
+              "p10": 0.04887409135699272,
+              "p90": 0.08599487841129304
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.0017906430922682635,
+              "median": 0.0010887067764997482,
+              "p10": 0.0008582208538427949,
+              "p90": 0.003108043828979141
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.02894271665957129,
+              "median": 0.0205196001851356,
+              "p10": 0.015862445346303385,
+              "p90": 0.04226807981586375
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.49246231155778897,
+              0.4221105527638191,
+              0.49748743718592964
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.24623115577889448,
+              0.22613065326633167,
+              0.4321608040201005
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "I50503-G1",
+      "seed": 50503,
+      "kind": "internal_robustness",
+      "train_count": 1007,
+      "batch_size": 64,
+      "partial_batch_size": 47,
+      "windows": {
+        "through_selected_epoch": {
+          "last_epoch": 28,
+          "all_batches": {
+            "batches": 432,
+            "retained_fraction": 0.44212962962962965,
+            "cosine": {
+              "mean": -0.001311310807759435,
+              "median": -0.0013307773624546826,
+              "p10": -0.012779481429606675,
+              "p90": 0.009322002343833447
+            },
+            "absolute_cosine_below_0_001_fraction": 0.09259259259259259,
+            "absolute_cosine_below_0_01_fraction": 0.7569444444444444,
+            "task_norm": {
+              "mean": 0.08919959482564419,
+              "median": 0.08828681334853172,
+              "p10": 0.07175777032971382,
+              "p90": 0.10771469399333002
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.0024050875392815753,
+              "median": 0.0017464134725742042,
+              "p10": 0.0011873110197484493,
+              "p90": 0.004788887035101658
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.027758606047535613,
+              "median": 0.017972159256629427,
+              "p10": 0.014601835056770282,
+              "p90": 0.05494333445778464
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.5138888888888888,
+              0.5324074074074074,
+              0.5879629629629629
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.21064814814814814,
+              0.2708333333333333,
+              0.3912037037037037
+            ]
+          },
+          "full_batches": {
+            "batches": 405,
+            "retained_fraction": 0.4345679012345679,
+            "cosine": {
+              "mean": -0.0012940657577507442,
+              "median": -0.001396806095726788,
+              "p10": -0.012697265297174453,
+              "p90": 0.009338333271443844
+            },
+            "absolute_cosine_below_0_001_fraction": 0.08641975308641975,
+            "absolute_cosine_below_0_01_fraction": 0.7580246913580246,
+            "task_norm": {
+              "mean": 0.08831798848178651,
+              "median": 0.08722997456789017,
+              "p10": 0.07151997685432435,
+              "p90": 0.10665976703166961
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.0023693244547847614,
+              "median": 0.0017316413577646017,
+              "p10": 0.0011866194428876043,
+              "p90": 0.0045797483995556835
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.027647855721890977,
+              "median": 0.017928597571273762,
+              "p10": 0.014674936978781573,
+              "p90": 0.05363416578882846
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.5209876543209877,
+              0.5259259259259259,
+              0.582716049382716
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.2074074074074074,
+              0.2716049382716049,
+              0.38271604938271603
+            ]
+          },
+          "partial_batches": {
+            "batches": 27,
+            "retained_fraction": 0.5555555555555556,
+            "cosine": {
+              "mean": -0.0015699865578897988,
+              "median": 0.0006007506744936109,
+              "p10": -0.011828170716762542,
+              "p90": 0.0070806997828185584
+            },
+            "absolute_cosine_below_0_001_fraction": 0.18518518518518517,
+            "absolute_cosine_below_0_01_fraction": 0.7407407407407407,
+            "task_norm": {
+              "mean": 0.1024236899835092,
+              "median": 0.10114498436450958,
+              "p10": 0.080725659430027,
+              "p90": 0.12317699193954468
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.002941533806733787,
+              "median": 0.002453950932249427,
+              "p10": 0.00138404939789325,
+              "p90": 0.005472203530371192
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.02941986093220524,
+              "median": 0.020010870413822265,
+              "p10": 0.014372923384633396,
+              "p90": 0.06440347840505205
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.4074074074074074,
+              0.6296296296296297,
+              0.6666666666666666
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.25925925925925924,
+              0.25925925925925924,
+              0.5185185185185185
+            ]
+          }
+        },
+        "all_epochs": {
+          "last_epoch": 200,
+          "all_batches": {
+            "batches": 3184,
+            "retained_fraction": 0.5003140703517588,
+            "cosine": {
+              "mean": -6.309280430968439e-05,
+              "median": 4.84026861613529e-06,
+              "p10": -0.006969223916530609,
+              "p90": 0.006810755096375943
+            },
+            "absolute_cosine_below_0_001_fraction": 0.14353015075376885,
+            "absolute_cosine_below_0_01_fraction": 0.9255653266331658,
+            "task_norm": {
+              "mean": 0.054894589609583495,
+              "median": 0.04876363091170788,
+              "p10": 0.04382803104817867,
+              "p90": 0.07740194648504257
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.0013605756412197931,
+              "median": 0.0009728345030453056,
+              "p10": 0.000811445590807125,
+              "p90": 0.0019797611515969048
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.02444953389184872,
+              "median": 0.019517817517280277,
+              "p10": 0.01664098522246599,
+              "p90": 0.02442524175487595
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.44974874371859297,
+              0.5084798994974874,
+              0.5342336683417085
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.28046482412060303,
+              0.3768844221105528,
+              0.4057788944723618
+            ]
+          },
+          "full_batches": {
+            "batches": 2985,
+            "retained_fraction": 0.4981574539363484,
+            "cosine": {
+              "mean": -7.240932487316417e-05,
+              "median": -3.9820610254537314e-05,
+              "p10": -0.006908097583800553,
+              "p90": 0.006760838907212019
+            },
+            "absolute_cosine_below_0_001_fraction": 0.14606365159128978,
+            "absolute_cosine_below_0_01_fraction": 0.9289782244556114,
+            "task_norm": {
+              "mean": 0.05433280040421078,
+              "median": 0.048290181905031204,
+              "p10": 0.04374231621623039,
+              "p90": 0.07635586261749268
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.001339741284534697,
+              "median": 0.0009607048705220222,
+              "p10": 0.000808418809901923,
+              "p90": 0.0019625755492597816
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.02434865112657942,
+              "median": 0.019516109752730854,
+              "p10": 0.016660255431056648,
+              "p90": 0.024362642850272
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.4492462311557789,
+              0.5085427135678392,
+              0.5333333333333333
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.28107202680067,
+              0.3778894472361809,
+              0.4033500837520938
+            ]
+          },
+          "partial_batches": {
+            "batches": 199,
+            "retained_fraction": 0.5326633165829145,
+            "cosine": {
+              "mean": 7.665500414251214e-05,
+              "median": 0.0006007506744936109,
+              "p10": -0.008034283109009265,
+              "p90": 0.007527642976492647
+            },
+            "absolute_cosine_below_0_001_fraction": 0.10552763819095477,
+            "absolute_cosine_below_0_01_fraction": 0.8743718592964824,
+            "task_norm": {
+              "mean": 0.06332142769017411,
+              "median": 0.05699579417705536,
+              "p10": 0.05090115666389465,
+              "p90": 0.09359873384237291
+            },
+            "eta_scaled_auxiliary_norm": {
+              "mean": 0.0016730909914962348,
+              "median": 0.0011085487203672528,
+              "p10": 0.0009163293056190014,
+              "p90": 0.0025837616529315733
+            },
+            "auxiliary_to_task_norm_ratio": {
+              "mean": 0.02596277537088825,
+              "median": 0.01960098200267468,
+              "p10": 0.01640082508706728,
+              "p90": 0.025461521210216515
+            },
+            "negative_modality_cosine_fraction_TAV": [
+              0.457286432160804,
+              0.507537688442211,
+              0.5477386934673367
+            ],
+            "global_sign_disagrees_with_modality_sign_fraction_TAV": [
+              0.271356783919598,
+              0.36180904522613067,
+              0.44221105527638194
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

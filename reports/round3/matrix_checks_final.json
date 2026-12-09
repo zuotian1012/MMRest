@@ -1,0 +1,7 @@
+{
+  "soft7_raw_train_loss_all60_exact": true,
+  "soft7_lr_all60_exact": true,
+  "all_four_initialization_exact": true,
+  "ema_updates_final": 1239,
+  "expected_updates": 1239
+}

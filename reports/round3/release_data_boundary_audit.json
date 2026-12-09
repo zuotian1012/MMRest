@@ -1,0 +1,20 @@
+{
+  "checked_at": "2026-12-08T22:19:56.031306+00:00",
+  "scope": "Static call-flow review of staged release and frozen run configurations, plus existing reload file-name guards; not an OS-wide file-open trace",
+  "files_sha256": {
+    "src/main.py": "4f1c74413d0227ac3175245b1b807eb9ce1d87533f12b211bddc14895c405345",
+    "src/config.py": "2577a764c4c0b88a1b14184d361353464c321f3825b304eac56c331ef86a3e6f",
+    "src/data_loader.py": "4033554ebd62644010d5cc9021f3943a46f39af798a57260e162b54e3bea1f32",
+    "src/create_dataset.py": "df44707911c9fe63d081aad4662e725431f7d2fbcbfdbab5398c7c681c2a7a6d",
+    "scripts/verify_prototype_validation.py": "a925278f68f18868d4389373ecbf4d56c678d6b3a27dd0f026be527fe6c531b8"
+  },
+  "findings": [
+    "Config construction only stores paths/mode; creating test_config does not read data",
+    "main.py sets test_loader=None when skip_test=True",
+    "MOSI skip_test branch opens only mode-specific train.pkl or dev.pkl and returns before raw all-split fallback",
+    "Data loader rejects test mode and unsupported non-MOSI isolation",
+    "Independent reload asserts skip_test/validation protocol and guards dataset filenames; ordinary reload permits dev.pkl only",
+    "All nine formal configurations use skip_test=True and all nine runtime test_batches=0; reloads report dev.pkl only"
+  ],
+  "changes_to_skip_test_semantics": false
+}

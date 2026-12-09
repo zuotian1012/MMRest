@@ -1,0 +1,15 @@
+{
+  "checked_at": "2026-12-08T22:07:26.313939+00:00",
+  "status": "passed",
+  "saved_prediction_sets": 9,
+  "metrics_exact": [
+    "mae",
+    "acc5",
+    "acc7",
+    "corr",
+    "best_epoch",
+    "samples"
+  ],
+  "scope": "CPU scoring of saved selected predictions; not independent checkpoint load or full replay",
+  "runner_sha256": "f70854bb3632bf45e599a682183075ada2f187b437ecbb9b9f18e445a9362baa"
+}

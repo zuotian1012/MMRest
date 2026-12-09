@@ -1,0 +1,291 @@
+{
+  "plan": {
+    "purpose": "two-seed screening, not formal confirmation",
+    "kind": "screening",
+    "candidate": "G1",
+    "pairs": [
+      {
+        "seed": 31301,
+        "A": "M01-fusion-31301",
+        "B": "M04-soft7EMA-31301",
+        "candidate": "G01-signGate-31301"
+      },
+      {
+        "seed": 31302,
+        "A": "E01-fusion-31302",
+        "B": "E02-EMA-31302",
+        "candidate": "E03-G1-31302"
+      }
+    ]
+  },
+  "per_seed": [
+    {
+      "seed": 31301,
+      "methods": {
+        "A": {
+          "id": "M01-fusion-31301",
+          "metrics": {
+            "mae": 0.6602485856635081,
+            "corr": 0.8239566719851737,
+            "seconds": 419.2443253993988,
+            "peak_mib": 3265.76513671875,
+            "acc5": 0.5764192139737991,
+            "acc7": 0.49344978165938863
+          },
+          "best_epoch": 26
+        },
+        "B": {
+          "id": "M04-soft7EMA-31301",
+          "metrics": {
+            "mae": 0.6636695013296136,
+            "corr": 0.818314862541989,
+            "seconds": 469.4905478954315,
+            "peak_mib": 3737.03173828125,
+            "acc5": 0.5283842794759825,
+            "acc7": 0.4410480349344978
+          },
+          "best_epoch": 22
+        },
+        "candidate": {
+          "id": "G01-signGate-31301",
+          "metrics": {
+            "mae": 0.6628495361086583,
+            "corr": 0.8156866014873975,
+            "seconds": 477.0504095554352,
+            "peak_mib": 3737.03173828125,
+            "acc5": 0.5545851528384279,
+            "acc7": 0.4759825327510917
+          },
+          "best_epoch": 22
+        }
+      },
+      "paired_differences": {
+        "A": {
+          "mae": 0.0026009504451501853,
+          "acc5": -0.02183406113537123,
+          "acc7": -0.01746724890829693,
+          "corr": -0.008270070497776283,
+          "seconds": 57.80608415603638,
+          "peak_mib": 471.2666015625
+        },
+        "B": {
+          "mae": -0.0008199652209552877,
+          "acc5": 0.026200873362445365,
+          "acc7": 0.03493449781659391,
+          "corr": -0.002628261054591574,
+          "seconds": 7.559861660003662,
+          "peak_mib": 0.0
+        }
+      }
+    },
+    {
+      "seed": 31302,
+      "methods": {
+        "A": {
+          "id": "E01-fusion-31302",
+          "metrics": {
+            "mae": 0.6905051672823044,
+            "corr": 0.8126893393830044,
+            "seconds": 417.8364851474762,
+            "peak_mib": 3266.7109375,
+            "acc5": 0.519650655021834,
+            "acc7": 0.42358078602620086
+          },
+          "best_epoch": 25
+        },
+        "B": {
+          "id": "E02-EMA-31302",
+          "metrics": {
+            "mae": 0.6891118077211505,
+            "corr": 0.8081941727629672,
+            "seconds": 466.1485786437988,
+            "peak_mib": 3738.89111328125,
+            "acc5": 0.5589519650655022,
+            "acc7": 0.47161572052401746
+          },
+          "best_epoch": 24
+        },
+        "candidate": {
+          "id": "E03-G1-31302",
+          "metrics": {
+            "mae": 0.676802201302291,
+            "corr": 0.8189736882877006,
+            "seconds": 465.68611311912537,
+            "peak_mib": 3738.89111328125,
+            "acc5": 0.537117903930131,
+            "acc7": 0.44541484716157204
+          },
+          "best_epoch": 38
+        }
+      },
+      "paired_differences": {
+        "A": {
+          "mae": -0.013702965980013415,
+          "acc5": 0.017467248908296984,
+          "acc7": 0.021834061135371174,
+          "corr": 0.006284348904696202,
+          "seconds": 47.84962797164917,
+          "peak_mib": 472.18017578125
+        },
+        "B": {
+          "mae": -0.012309606418859587,
+          "acc5": -0.02183406113537112,
+          "acc7": -0.02620087336244542,
+          "corr": 0.01077951552473333,
+          "seconds": -0.4624655246734619,
+          "peak_mib": 0.0
+        }
+      }
+    }
+  ],
+  "method_aggregates": {
+    "A": {
+      "mae": {
+        "mean": 0.6753768764729062,
+        "sample_sd": 0.021394634038175108
+      },
+      "acc5": {
+        "mean": 0.5480349344978166,
+        "sample_sd": 0.040141432993122804
+      },
+      "acc7": {
+        "mean": 0.4585152838427947,
+        "sample_sd": 0.049404840606920346
+      },
+      "corr": {
+        "mean": 0.8183230056840891,
+        "sample_sd": 0.007967207288878243
+      },
+      "seconds": {
+        "mean": 418.5404052734375,
+        "sample_sd": 0.9954933889618531
+      },
+      "peak_mib": {
+        "mean": 3266.238037109375,
+        "sample_sd": 0.6687821460734095
+      }
+    },
+    "B": {
+      "mae": {
+        "mean": 0.676390654525382,
+        "sample_sd": 0.01799042737848165
+      },
+      "acc5": {
+        "mean": 0.5436681222707423,
+        "sample_sd": 0.021614617765527627
+      },
+      "acc7": {
+        "mean": 0.45633187772925765,
+        "sample_sd": 0.021614617765527665
+      },
+      "corr": {
+        "mean": 0.8132545176524781,
+        "sample_sd": 0.007156408373031701
+      },
+      "seconds": {
+        "mean": 467.8195632696152,
+        "sample_sd": 2.363129120346407
+      },
+      "peak_mib": {
+        "mean": 3737.96142578125,
+        "sample_sd": 1.3147766712687368
+      }
+    },
+    "candidate": {
+      "mae": {
+        "mean": 0.6698258687054746,
+        "sample_sd": 0.009866024174043192
+      },
+      "acc5": {
+        "mean": 0.5458515283842795,
+        "sample_sd": 0.012351210151730038
+      },
+      "acc7": {
+        "mean": 0.4606986899563319,
+        "sample_sd": 0.021614617765527665
+      },
+      "corr": {
+        "mean": 0.817330144887549,
+        "sample_sd": 0.00232432136684311
+      },
+      "seconds": {
+        "mean": 471.3682613372803,
+        "sample_sd": 8.035771073528785
+      },
+      "peak_mib": {
+        "mean": 3737.96142578125,
+        "sample_sd": 1.3147766712687368
+      }
+    }
+  },
+  "paired": {
+    "A": {
+      "metrics": {
+        "mae": {
+          "mean": -0.005551007767431615,
+          "sample_sd": 0.011528609864131916
+        },
+        "acc5": {
+          "mean": -0.002183406113537123,
+          "sample_sd": 0.02779022284139276
+        },
+        "acc7": {
+          "mean": 0.002183406113537123,
+          "sample_sd": 0.027790222841392685
+        },
+        "corr": {
+          "mean": -0.0009928607965400404,
+          "sample_sd": 0.010291528655721353
+        },
+        "seconds": {
+          "mean": 52.82785606384277,
+          "sample_sd": 7.040277684566933
+        },
+        "peak_mib": {
+          "mean": 471.723388671875,
+          "sample_sd": 0.6459945251953274
+        }
+      },
+      "mae_wins": 1,
+      "n": 2
+    },
+    "B": {
+      "metrics": {
+        "mae": {
+          "mean": -0.006564785819907437,
+          "sample_sd": 0.008124403204438456
+        },
+        "acc5": {
+          "mean": 0.002183406113537123,
+          "sample_sd": 0.03396582791725766
+        },
+        "acc7": {
+          "mean": 0.004366812227074246,
+          "sample_sd": 0.04322923553105533
+        },
+        "corr": {
+          "mean": 0.004075627235070878,
+          "sample_sd": 0.009480729739874811
+        },
+        "seconds": {
+          "mean": 3.5486980676651,
+          "sample_sd": 5.672641953182379
+        },
+        "peak_mib": {
+          "mean": 0.0,
+          "sample_sd": 0.0
+        }
+      },
+      "mae_wins": 2,
+      "n": 2
+    }
+  },
+  "passes_default_A_practical_gate": false,
+  "also_beats_B_mean_mae": true,
+  "retention_applicable": false,
+  "retention_scope": "Only the preregistered official confirmation decides retention; screening, ablations and internal split are descriptive",
+  "all_matched_protocols": true,
+  "all_reloads_passed": true,
+  "all_test_batches_zero": true,
+  "interpretation": "Practical gate is not statistical significance. New training seeds are not new independent data. Report all secondary metrics and resource costs; internal split checks are descriptive, not a new selection stage."
+}

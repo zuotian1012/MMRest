@@ -53,6 +53,10 @@ def get_args():
                         help='inter-cluster triplets: official assignments or paper sentiment labels')
     parser.add_argument('--use_mmc', type=str2bool, default=None)
     parser.add_argument('--use_geometry', type=str2bool, default=True)
+    parser.add_argument('--round3_fusion_ema', type=str2bool, default=False,
+                        help='Explicit opt-in for the validated fusion plus EMA .98 mechanism control')
+    parser.add_argument('--round3_aux_gate', choices=['none', 'diagnose', 'sign'], default='none',
+                        help='Representation-gradient auxiliary gate; frozen MOSI Soft7 plus EMA configuration')
     parser.add_argument('--mmc_reduction', choices=['mean_n', 'sum'], default='mean_n')
     parser.add_argument('--research_ema_decay', type=float, default=0.0,
                         help='Optional EMA for validated ungated Soft7; inference best only, no resume')
@@ -252,15 +256,24 @@ def get_args():
     if not 0 <= args.research_ema_decay < 1:
         parser.error('research_ema_decay must be finite and in [0,1)')
     plain_fusion = args.cluster_mode == 'soft_prototypes' and not args.use_mmc and not args.use_geometry
+    if args.round3_aux_gate != 'none' and (args.dataset != 'mosi' or args.cluster_mode != 'soft_prototypes'
+            or not args.use_mmc or not args.use_geometry or args.geometry_mode != 'soft_pairs'
+            or args.prototype_gate != 'none' or args.prototype_assignment != 'soft'
+            or args.prototype_route_norm != 'none' or not args.skip_test or args.resume
+            or args.checkpoint_state != 'inference' or args.save_last_checkpoint
+            or args.research_ema_decay != .98 or args.eta != .01 or args.gamma != .05 or args.k != 7):
+        parser.error('round3 auxiliary gate supports the frozen MOSI Soft7+EMA .98 configuration: eta=.01, gamma=.05, K=7')
+    if args.round3_fusion_ema and (not plain_fusion or args.research_ema_decay != .98):
+        parser.error('round3_fusion_ema requires plain fusion and EMA decay .98')
     if plain_fusion and (args.dataset != 'mosi' or args.prototype_gate != 'none'
             or args.prototype_assignment != 'soft' or args.prototype_route_norm != 'none'
-            or args.geometry_mode != 'hard' or args.research_ema_decay
+            or args.geometry_mode != 'hard' or (args.research_ema_decay and not args.round3_fusion_ema)
             or not args.skip_test or args.checkpoint_state != 'inference' or args.resume or args.save_last_checkpoint):
-        parser.error('Plain fusion supports MOSI ungated raw soft initialization, no EMA, train/dev, inference only, no resume/last')
+        parser.error('Plain fusion supports MOSI ungated raw soft initialization, EMA only with explicit round3_fusion_ema, train/dev, inference only, no resume/last')
     if args.research_ema_decay and (args.dataset != 'mosi' or args.cluster_mode != 'soft_prototypes' or args.prototype_gate != 'none'
-            or args.prototype_assignment != 'soft' or args.geometry_mode != 'soft_pairs'
+            or args.prototype_assignment != 'soft' or (args.geometry_mode != 'soft_pairs' and not args.round3_fusion_ema)
             or not args.skip_test or args.checkpoint_state != 'inference' or args.resume or args.save_last_checkpoint):
-        parser.error('EMA supports MOSI validation-only ungated Soft7 soft_pairs, inference best, no resume/last')
+        parser.error('EMA supports MOSI ungated Soft7 soft_pairs or explicit fusion control; train/dev inference only')
     if args.cluster_mode == 'soft_prototypes':
         if (not args.use_mmc and args.use_geometry) or args.triplet_rule != 'cluster' or args.mmc_reduction != 'mean_n':
             parser.error('soft_prototypes requires use_mmc=True, triplet_rule=cluster, mmc_reduction=mean_n')

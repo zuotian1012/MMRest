@@ -171,6 +171,8 @@ class MMRest(nn.Module):
         visual, vis_rnn_output = self.visual_enc(
             visual, v_len)
         clus_visual = visual
+        if getattr(self.hp, 'round3_aux_gate', 'none') != 'none':
+            self.round3_shared_representations = (text, acoustic, visual)
 
   
         tav = torch.cat([text, acoustic, visual], dim=1).unsqueeze(2)

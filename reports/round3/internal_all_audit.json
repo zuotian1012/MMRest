@@ -1,0 +1,206 @@
+{
+  "checked_at": "2026-12-09T00:52:51.143545+00:00",
+  "plan": "research\\round3\\internal_frozen.json",
+  "passed": true,
+  "runs": [
+    {
+      "id": "I50501-fusion",
+      "seed": 50501,
+      "role": "A",
+      "checks": {
+        "completed": true,
+        "frozen_config_exact": true,
+        "runtime_config_matches": true,
+        "source_frozen_exact": true,
+        "runtime_source_exact": true,
+        "data_frozen_exact": true,
+        "warmup_train_loss_exact": true,
+        "warmup_valid_mae_exact": true,
+        "warmup_next_lr_exact": true,
+        "prototype_initialization_exact": true,
+        "full_epochs": true,
+        "main_steps_expected": true,
+        "test_batches_zero": true,
+        "reload_passed": true,
+        "best_after_warmup": true
+      }
+    },
+    {
+      "id": "I50501-EMA",
+      "seed": 50501,
+      "role": "B",
+      "checks": {
+        "completed": true,
+        "frozen_config_exact": true,
+        "runtime_config_matches": true,
+        "source_frozen_exact": true,
+        "runtime_source_exact": true,
+        "data_frozen_exact": true,
+        "warmup_train_loss_exact": true,
+        "warmup_valid_mae_exact": true,
+        "warmup_next_lr_exact": true,
+        "prototype_initialization_exact": true,
+        "full_epochs": true,
+        "main_steps_expected": true,
+        "test_batches_zero": true,
+        "reload_passed": true,
+        "best_after_warmup": true
+      }
+    },
+    {
+      "id": "I50501-G1",
+      "seed": 50501,
+      "role": "candidate",
+      "checks": {
+        "completed": true,
+        "frozen_config_exact": true,
+        "runtime_config_matches": true,
+        "source_frozen_exact": true,
+        "runtime_source_exact": true,
+        "data_frozen_exact": true,
+        "warmup_train_loss_exact": true,
+        "warmup_valid_mae_exact": true,
+        "warmup_next_lr_exact": true,
+        "prototype_initialization_exact": true,
+        "full_epochs": true,
+        "main_steps_expected": true,
+        "test_batches_zero": true,
+        "reload_passed": true,
+        "best_after_warmup": true
+      }
+    },
+    {
+      "id": "I50502-fusion",
+      "seed": 50502,
+      "role": "A",
+      "checks": {
+        "completed": true,
+        "frozen_config_exact": true,
+        "runtime_config_matches": true,
+        "source_frozen_exact": true,
+        "runtime_source_exact": true,
+        "data_frozen_exact": true,
+        "warmup_train_loss_exact": true,
+        "warmup_valid_mae_exact": true,
+        "warmup_next_lr_exact": true,
+        "prototype_initialization_exact": true,
+        "full_epochs": true,
+        "main_steps_expected": true,
+        "test_batches_zero": true,
+        "reload_passed": true,
+        "best_after_warmup": true
+      }
+    },
+    {
+      "id": "I50502-EMA",
+      "seed": 50502,
+      "role": "B",
+      "checks": {
+        "completed": true,
+        "frozen_config_exact": true,
+        "runtime_config_matches": true,
+        "source_frozen_exact": true,
+        "runtime_source_exact": true,
+        "data_frozen_exact": true,
+        "warmup_train_loss_exact": true,
+        "warmup_valid_mae_exact": true,
+        "warmup_next_lr_exact": true,
+        "prototype_initialization_exact": true,
+        "full_epochs": true,
+        "main_steps_expected": true,
+        "test_batches_zero": true,
+        "reload_passed": true,
+        "best_after_warmup": true
+      }
+    },
+    {
+      "id": "I50502-G1",
+      "seed": 50502,
+      "role": "candidate",
+      "checks": {
+        "completed": true,
+        "frozen_config_exact": true,
+        "runtime_config_matches": true,
+        "source_frozen_exact": true,
+        "runtime_source_exact": true,
+        "data_frozen_exact": true,
+        "warmup_train_loss_exact": true,
+        "warmup_valid_mae_exact": true,
+        "warmup_next_lr_exact": true,
+        "prototype_initialization_exact": true,
+        "full_epochs": true,
+        "main_steps_expected": true,
+        "test_batches_zero": true,
+        "reload_passed": true,
+        "best_after_warmup": true
+      }
+    },
+    {
+      "id": "I50503-fusion",
+      "seed": 50503,
+      "role": "A",
+      "checks": {
+        "completed": true,
+        "frozen_config_exact": true,
+        "runtime_config_matches": true,
+        "source_frozen_exact": true,
+        "runtime_source_exact": true,
+        "data_frozen_exact": true,
+        "warmup_train_loss_exact": true,
+        "warmup_valid_mae_exact": true,
+        "warmup_next_lr_exact": true,
+        "prototype_initialization_exact": true,
+        "full_epochs": true,
+        "main_steps_expected": true,
+        "test_batches_zero": true,
+        "reload_passed": true,
+        "best_after_warmup": true
+      }
+    },
+    {
+      "id": "I50503-EMA",
+      "seed": 50503,
+      "role": "B",
+      "checks": {
+        "completed": true,
+        "frozen_config_exact": true,
+        "runtime_config_matches": true,
+        "source_frozen_exact": true,
+        "runtime_source_exact": true,
+        "data_frozen_exact": true,
+        "warmup_train_loss_exact": true,
+        "warmup_valid_mae_exact": true,
+        "warmup_next_lr_exact": true,
+        "prototype_initialization_exact": true,
+        "full_epochs": true,
+        "main_steps_expected": true,
+        "test_batches_zero": true,
+        "reload_passed": true,
+        "best_after_warmup": true
+      }
+    },
+    {
+      "id": "I50503-G1",
+      "seed": 50503,
+      "role": "candidate",
+      "checks": {
+        "completed": true,
+        "frozen_config_exact": true,
+        "runtime_config_matches": true,
+        "source_frozen_exact": true,
+        "runtime_source_exact": true,
+        "data_frozen_exact": true,
+        "warmup_train_loss_exact": true,
+        "warmup_valid_mae_exact": true,
+        "warmup_next_lr_exact": true,
+        "prototype_initialization_exact": true,
+        "full_epochs": true,
+        "main_steps_expected": true,
+        "test_batches_zero": true,
+        "reload_passed": true,
+        "best_after_warmup": true
+      }
+    }
+  ],
+  "scope": "Frozen provenance, common initialization and recorded budget; not a full rerun."
+}

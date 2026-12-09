@@ -1,0 +1,15 @@
+{
+  "reference": "M04-soft7EMA-31301",
+  "diagnostic": "D01-agreement-identity",
+  "scope": "Partial training prefix replay, not full training reproduction or all-parameter equality",
+  "epochs": 4,
+  "checks": {
+    "train_loss": true,
+    "valid_mae": true,
+    "learning_rates_next_epoch": true,
+    "initialization_equal": true
+  },
+  "gradient_batches": 63,
+  "negative_fraction": 0.4603174603174603,
+  "coefficient_always_one": true
+}

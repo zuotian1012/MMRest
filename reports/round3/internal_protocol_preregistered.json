@@ -1,0 +1,34 @@
+{
+  "registered_at": "2026-12-08T18:01:00.495927+00:00",
+  "status": "preregistered_not_run",
+  "ordered_seeds": [
+    50501,
+    50502,
+    50503
+  ],
+  "epochs": 200,
+  "patience": 200,
+  "physical_batch_size": 64,
+  "precision": "FP32",
+  "scheduler": "unchanged original ReduceLROnPlateau",
+  "checkpoint_selection": "continuous unclipped internal-dev MAE after warmup epoch1",
+  "candidate": "same unique candidate as formal confirmation, without adaptation",
+  "order_per_seed": [
+    "A",
+    "B",
+    "candidate"
+  ],
+  "data_hashes": {
+    "train.pkl": "42c4a2724cc5506f3e95e26cfcf0183fafb1bc54b2e32f922e6581cebacf50bf",
+    "dev.pkl": "992571c9cfc941933a8a89d505d227504216c8e39ea37de18d9b15633996b74e"
+  },
+  "counts": {
+    "train": 1007,
+    "internal_dev": 277
+  },
+  "from_pretrained_only": true,
+  "no_test": true,
+  "no_use_for_candidate_selection": true,
+  "interpretation": "Video-disjoint internal split robustness, not new untouched independent data; no verified speaker grouping",
+  "budget_rule": "Launch only if all nine runs plus publication reserve fit; otherwise reduce to an explicitly preregistered complete paired subset before viewing internal scores, or report not run."
+}

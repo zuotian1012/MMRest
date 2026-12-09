@@ -1,0 +1,466 @@
+{
+  "seed": 31301,
+  "protocol": "60 epochs/patience60; original plateau scheduler; same seed and initialization",
+  "ema_effect_fusion": {
+    "mae": 0.004172200979624341,
+    "acc5": -0.008733624454148492,
+    "acc7": -0.03056768558951961,
+    "corr": -0.005376536049633396
+  },
+  "ema_effect_soft7": {
+    "mae": -0.002053092660862288,
+    "acc5": -0.026200873362445365,
+    "acc7": -0.030567685589519666,
+    "corr": -0.003813055444915281
+  },
+  "soft7_effect_no_ema": {
+    "mae": 0.005474008326967761,
+    "acc5": -0.02183406113537123,
+    "acc7": -0.021834061135371174,
+    "corr": -0.0018287539982694279
+  },
+  "soft7_effect_with_ema": {
+    "mae": -0.000751285313518868,
+    "acc5": -0.0393013100436681,
+    "acc7": -0.02183406113537123,
+    "corr": -0.00026527339355131296
+  },
+  "interaction": {
+    "mae": -0.006225293640486629,
+    "acc5": -0.017467248908296873,
+    "acc7": -5.551115123125783e-17,
+    "corr": 0.001563480604718115
+  },
+  "limitations": "Single exploratory seed on reused dev. Auxiliary training and geometry remain bundled; validation-driven LR may differ.",
+  "common_initialization_exact": true,
+  "rows": [
+    {
+      "id": "M01-fusion-31301",
+      "kind": "mechanism",
+      "variant": "fusion",
+      "seed": 31301,
+      "status": "completed",
+      "planned_epochs": 60,
+      "started_at": "2026-12-08T16:28:29.457647+00:00",
+      "finished_at": "2026-12-08T16:35:57.032953+00:00",
+      "elapsed_seconds": 433.60999999998603,
+      "result": {
+        "status": "passed",
+        "seed": 31301,
+        "metrics": {
+          "mae": 0.6602485856635081,
+          "best_epoch": 26
+        },
+        "metrics_split": "validation",
+        "smoke_only": false,
+        "elapsed_seconds": 419.2443253993988,
+        "peak_cuda_allocated_mib": 3265.76513671875,
+        "protocol": "validation",
+        "stats": {
+          "train_batches": 1260,
+          "valid_batches": 244,
+          "test_batches": 0,
+          "main_steps": 1260,
+          "metric_steps": 0,
+          "train_geometry": 0,
+          "eval_geometry": 0
+        },
+        "storage": {
+          "unused_modules_pruned": true,
+          "model_parameters": 109854985,
+          "model_parameter_bytes": 439419940,
+          "cuda_allocated_after_initialization_mib": 420.15478515625
+        }
+      },
+      "actual_epochs": 60,
+      "metrics": {
+        "mae": 0.6602485856635081,
+        "prediction_array_mae": 0.6602485775947571,
+        "acc5": 0.5764192139737991,
+        "acc7": 0.49344978165938863,
+        "corr": 0.8239566719851737,
+        "best_epoch": 26
+      },
+      "subgroups": {
+        "-3": {
+          "n": 10,
+          "mae": 0.9411142468452454,
+          "bias": 0.9219262003898621,
+          "acc7": 0.4
+        },
+        "-2": {
+          "n": 30,
+          "mae": 0.6574243903160095,
+          "bias": 0.6093507409095764,
+          "acc7": 0.5666666666666667
+        },
+        "-1": {
+          "n": 32,
+          "mae": 0.5416152477264404,
+          "bias": 0.13130146265029907,
+          "acc7": 0.5625
+        },
+        "0": {
+          "n": 49,
+          "mae": 0.6544723510742188,
+          "bias": -0.06591607630252838,
+          "acc7": 0.4897959183673469
+        },
+        "1": {
+          "n": 39,
+          "mae": 0.7552432417869568,
+          "bias": -0.04437160864472389,
+          "acc7": 0.41025641025641024
+        },
+        "2": {
+          "n": 50,
+          "mae": 0.6058174967765808,
+          "bias": -0.5396718382835388,
+          "acc7": 0.62
+        },
+        "3": {
+          "n": 19,
+          "mae": 0.6798341870307922,
+          "bias": -0.6637200117111206,
+          "acc7": 0.15789473684210525
+        }
+      },
+      "reload": {
+        "status": "passed",
+        "split": "validation",
+        "samples": 229,
+        "epoch": 26,
+        "assignment": "soft",
+        "dataset_reads": [
+          "<OFFICIAL_DATA_ROOT>\\MOSI\\dev.pkl"
+        ],
+        "metric_state_unchanged": true,
+        "max_prediction_difference": 0.0,
+        "mae": 0.6602485775947571,
+        "acc5": 0.5764192139737991,
+        "acc7": 0.49344978165938863
+      }
+    },
+    {
+      "id": "M02-fusionEMA-31301",
+      "kind": "mechanism",
+      "variant": "fusion_ema",
+      "seed": 31301,
+      "status": "completed",
+      "planned_epochs": 60,
+      "started_at": "2026-12-08T16:35:59.738403+00:00",
+      "finished_at": "2026-12-08T16:43:30.160087+00:00",
+      "elapsed_seconds": 442.14100000006147,
+      "result": {
+        "status": "passed",
+        "seed": 31301,
+        "metrics": {
+          "mae": 0.6644207866431324,
+          "best_epoch": 27
+        },
+        "metrics_split": "validation",
+        "smoke_only": false,
+        "elapsed_seconds": 434.7738780975342,
+        "peak_cuda_allocated_mib": 3687.62890625,
+        "protocol": "validation",
+        "stats": {
+          "train_batches": 1260,
+          "valid_batches": 244,
+          "test_batches": 0,
+          "main_steps": 1260,
+          "metric_steps": 0,
+          "train_geometry": 0,
+          "eval_geometry": 0
+        },
+        "storage": {
+          "unused_modules_pruned": true,
+          "model_parameters": 109854985,
+          "model_parameter_bytes": 439419940,
+          "cuda_allocated_after_initialization_mib": 420.15478515625
+        }
+      },
+      "actual_epochs": 60,
+      "metrics": {
+        "mae": 0.6644207866431324,
+        "prediction_array_mae": 0.6644207835197449,
+        "acc5": 0.5676855895196506,
+        "acc7": 0.462882096069869,
+        "corr": 0.8185801359355404,
+        "best_epoch": 27
+      },
+      "subgroups": {
+        "-3": {
+          "n": 10,
+          "mae": 1.0691423416137695,
+          "bias": 1.0691423416137695,
+          "acc7": 0.1
+        },
+        "-2": {
+          "n": 30,
+          "mae": 0.7607998251914978,
+          "bias": 0.7311843633651733,
+          "acc7": 0.4666666666666667
+        },
+        "-1": {
+          "n": 32,
+          "mae": 0.5445737838745117,
+          "bias": 0.2424010932445526,
+          "acc7": 0.65625
+        },
+        "0": {
+          "n": 49,
+          "mae": 0.6373147368431091,
+          "bias": -0.009483467787504196,
+          "acc7": 0.46938775510204084
+        },
+        "1": {
+          "n": 39,
+          "mae": 0.7431765198707581,
+          "bias": -0.009354040957987309,
+          "acc7": 0.38461538461538464
+        },
+        "2": {
+          "n": 50,
+          "mae": 0.587059497833252,
+          "bias": -0.4786810278892517,
+          "acc7": 0.56
+        },
+        "3": {
+          "n": 19,
+          "mae": 0.6129100322723389,
+          "bias": -0.5895517468452454,
+          "acc7": 0.21052631578947367
+        }
+      },
+      "reload": {
+        "status": "passed",
+        "split": "validation",
+        "samples": 229,
+        "epoch": 27,
+        "assignment": "soft",
+        "dataset_reads": [
+          "<OFFICIAL_DATA_ROOT>\\MOSI\\dev.pkl"
+        ],
+        "metric_state_unchanged": true,
+        "max_prediction_difference": 0.0,
+        "mae": 0.6644207835197449,
+        "acc5": 0.5676855895196506,
+        "acc7": 0.462882096069869
+      }
+    },
+    {
+      "id": "M03-soft7-31301",
+      "kind": "mechanism",
+      "variant": "soft7",
+      "seed": 31301,
+      "status": "completed",
+      "planned_epochs": 60,
+      "started_at": "2026-12-08T16:43:30.359605+00:00",
+      "finished_at": "2026-12-08T16:51:26.606279+00:00",
+      "elapsed_seconds": 467.23400000005495,
+      "result": {
+        "status": "passed",
+        "seed": 31301,
+        "metrics": {
+          "mae": 0.6657225939904758,
+          "best_epoch": 22
+        },
+        "metrics_split": "validation",
+        "smoke_only": false,
+        "elapsed_seconds": 460.05079770088196,
+        "peak_cuda_allocated_mib": 3316.74609375,
+        "protocol": "validation",
+        "stats": {
+          "train_batches": 1260,
+          "valid_batches": 244,
+          "test_batches": 0,
+          "main_steps": 1260,
+          "metric_steps": 1239,
+          "train_geometry": 1239,
+          "eval_geometry": 240
+        },
+        "storage": {
+          "unused_modules_pruned": true,
+          "model_parameters": 109854985,
+          "model_parameter_bytes": 439419940,
+          "cuda_allocated_after_initialization_mib": 420.15478515625
+        }
+      },
+      "actual_epochs": 60,
+      "metrics": {
+        "mae": 0.6657225939904758,
+        "prediction_array_mae": 0.6657225489616394,
+        "acc5": 0.5545851528384279,
+        "acc7": 0.47161572052401746,
+        "corr": 0.8221279179869043,
+        "best_epoch": 22
+      },
+      "subgroups": {
+        "-3": {
+          "n": 10,
+          "mae": 1.1540864706039429,
+          "bias": 1.1068073511123657,
+          "acc7": 0.3
+        },
+        "-2": {
+          "n": 30,
+          "mae": 0.794489324092865,
+          "bias": 0.7430878281593323,
+          "acc7": 0.3333333333333333
+        },
+        "-1": {
+          "n": 32,
+          "mae": 0.5636000633239746,
+          "bias": 0.2500937879085541,
+          "acc7": 0.59375
+        },
+        "0": {
+          "n": 49,
+          "mae": 0.6361843347549438,
+          "bias": 0.05005806311964989,
+          "acc7": 0.46938775510204084
+        },
+        "1": {
+          "n": 39,
+          "mae": 0.75030517578125,
+          "bias": 0.008466995321214199,
+          "acc7": 0.41025641025641024
+        },
+        "2": {
+          "n": 50,
+          "mae": 0.5447235107421875,
+          "bias": -0.43496108055114746,
+          "acc7": 0.64
+        },
+        "3": {
+          "n": 19,
+          "mae": 0.5983484983444214,
+          "bias": -0.5796865224838257,
+          "acc7": 0.2631578947368421
+        }
+      },
+      "reload": {
+        "status": "passed",
+        "split": "validation",
+        "samples": 229,
+        "epoch": 22,
+        "assignment": "soft",
+        "dataset_reads": [
+          "<OFFICIAL_DATA_ROOT>\\MOSI\\dev.pkl"
+        ],
+        "metric_state_unchanged": true,
+        "max_prediction_difference": 0.0,
+        "mae": 0.6657225489616394,
+        "acc5": 0.5545851528384279,
+        "acc7": 0.47161572052401746
+      }
+    },
+    {
+      "id": "M04-soft7EMA-31301",
+      "kind": "mechanism",
+      "variant": "ema",
+      "seed": 31301,
+      "status": "completed",
+      "planned_epochs": 60,
+      "started_at": "2026-12-08T16:51:26.823730+00:00",
+      "finished_at": "2026-12-08T16:59:33.437663+00:00",
+      "elapsed_seconds": 478.01599999994505,
+      "result": {
+        "status": "passed",
+        "seed": 31301,
+        "metrics": {
+          "mae": 0.6636695013296136,
+          "best_epoch": 22
+        },
+        "metrics_split": "validation",
+        "smoke_only": false,
+        "elapsed_seconds": 469.4905478954315,
+        "peak_cuda_allocated_mib": 3737.03173828125,
+        "protocol": "validation",
+        "stats": {
+          "train_batches": 1260,
+          "valid_batches": 244,
+          "test_batches": 0,
+          "main_steps": 1260,
+          "metric_steps": 1239,
+          "train_geometry": 1239,
+          "eval_geometry": 240
+        },
+        "storage": {
+          "unused_modules_pruned": true,
+          "model_parameters": 109854985,
+          "model_parameter_bytes": 439419940,
+          "cuda_allocated_after_initialization_mib": 420.15478515625
+        }
+      },
+      "actual_epochs": 60,
+      "metrics": {
+        "mae": 0.6636695013296136,
+        "prediction_array_mae": 0.6636695265769958,
+        "acc5": 0.5283842794759825,
+        "acc7": 0.4410480349344978,
+        "corr": 0.818314862541989,
+        "best_epoch": 22
+      },
+      "subgroups": {
+        "-3": {
+          "n": 10,
+          "mae": 1.1348226070404053,
+          "bias": 1.1147162914276123,
+          "acc7": 0.3
+        },
+        "-2": {
+          "n": 30,
+          "mae": 0.7383823394775391,
+          "bias": 0.6970611810684204,
+          "acc7": 0.3333333333333333
+        },
+        "-1": {
+          "n": 32,
+          "mae": 0.5665169358253479,
+          "bias": 0.2286328673362732,
+          "acc7": 0.53125
+        },
+        "0": {
+          "n": 49,
+          "mae": 0.651878833770752,
+          "bias": 0.0003260818193666637,
+          "acc7": 0.42857142857142855
+        },
+        "1": {
+          "n": 39,
+          "mae": 0.7464045286178589,
+          "bias": 0.012187499552965164,
+          "acc7": 0.41025641025641024
+        },
+        "2": {
+          "n": 50,
+          "mae": 0.5634757876396179,
+          "bias": -0.4589524567127228,
+          "acc7": 0.6
+        },
+        "3": {
+          "n": 19,
+          "mae": 0.5856024622917175,
+          "bias": -0.580954909324646,
+          "acc7": 0.21052631578947367
+        }
+      },
+      "reload": {
+        "status": "passed",
+        "split": "validation",
+        "samples": 229,
+        "epoch": 22,
+        "assignment": "soft",
+        "dataset_reads": [
+          "<OFFICIAL_DATA_ROOT>\\MOSI\\dev.pkl"
+        ],
+        "metric_state_unchanged": true,
+        "max_prediction_difference": 0.0,
+        "mae": 0.6636695265769958,
+        "acc5": 0.5283842794759825,
+        "acc7": 0.4410480349344978
+      }
+    }
+  ]
+}

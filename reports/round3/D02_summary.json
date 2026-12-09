@@ -1,0 +1,174 @@
+[
+  {
+    "id": "M01-fusion-31301",
+    "state_unchanged": true,
+    "splits": {
+      "train": {
+        "combined": {
+          "mae": 0.14361831545829773,
+          "corr": 0.9957271061927546,
+          "acc7": 0.8660436137071651
+        },
+        "raw_head_inference_ablation": {
+          "mae": 0.14361831545829773,
+          "corr": 0.9957271061927546,
+          "acc7": 0.8660436137071651
+        },
+        "mean_abs_correction": 0.0,
+        "zero_input_interventions": {
+          "audio_zero": {
+            "metrics": {
+              "mae": 0.14545108377933502,
+              "corr": 0.9956414861305427,
+              "acc7": 0.8652647975077882
+            },
+            "mean_abs_prediction_change": 0.01399052981287241
+          },
+          "visual_zero": {
+            "metrics": {
+              "mae": 0.14401975274085999,
+              "corr": 0.9953087492320828,
+              "acc7": 0.868380062305296
+            },
+            "mean_abs_prediction_change": 0.03969496861100197
+          },
+          "both_zero": {
+            "metrics": {
+              "mae": 0.14643068611621857,
+              "corr": 0.9952207523988641,
+              "acc7": 0.8629283489096573
+            },
+            "mean_abs_prediction_change": 0.042507071048021317
+          }
+        }
+      },
+      "valid": {
+        "combined": {
+          "mae": 0.6602485775947571,
+          "corr": 0.8239566719851737,
+          "acc7": 0.49344978165938863
+        },
+        "raw_head_inference_ablation": {
+          "mae": 0.6602485775947571,
+          "corr": 0.8239566719851737,
+          "acc7": 0.49344978165938863
+        },
+        "mean_abs_correction": 0.0,
+        "zero_input_interventions": {
+          "audio_zero": {
+            "metrics": {
+              "mae": 0.6598803400993347,
+              "corr": 0.8242103369249527,
+              "acc7": 0.4847161572052402
+            },
+            "mean_abs_prediction_change": 0.014470542781054974
+          },
+          "visual_zero": {
+            "metrics": {
+              "mae": 0.6671682596206665,
+              "corr": 0.8231053958395255,
+              "acc7": 0.47161572052401746
+            },
+            "mean_abs_prediction_change": 0.04125158488750458
+          },
+          "both_zero": {
+            "metrics": {
+              "mae": 0.6667194366455078,
+              "corr": 0.8233881541124823,
+              "acc7": 0.48034934497816595
+            },
+            "mean_abs_prediction_change": 0.04458772391080856
+          }
+        }
+      }
+    }
+  },
+  {
+    "id": "M04-soft7EMA-31301",
+    "state_unchanged": true,
+    "splits": {
+      "train": {
+        "combined": {
+          "mae": 0.12727200984954834,
+          "corr": 0.9973448433556061,
+          "acc7": 0.881619937694704
+        },
+        "raw_head_inference_ablation": {
+          "mae": 0.12658967077732086,
+          "corr": 0.9972893032128782,
+          "acc7": 0.8792834890965732
+        },
+        "mean_abs_correction": 0.040997494012117386,
+        "geometry_component": {
+          "meaning": "projected_distance",
+          "mean": -0.717117190361023,
+          "std": 0.6746568083763123,
+          "correlation_with_labels": 0.2922382915114033
+        }
+      },
+      "valid": {
+        "combined": {
+          "mae": 0.6636695265769958,
+          "corr": 0.818314862541989,
+          "acc7": 0.4410480349344978
+        },
+        "raw_head_inference_ablation": {
+          "mae": 0.666435956954956,
+          "corr": 0.8178305957140212,
+          "acc7": 0.45414847161572053
+        },
+        "mean_abs_correction": 0.03863169625401497,
+        "geometry_component": {
+          "meaning": "projected_distance",
+          "mean": -0.6480820178985596,
+          "std": 0.6667306423187256,
+          "correlation_with_labels": 0.30362161038580815
+        }
+      }
+    }
+  },
+  {
+    "id": "S01-semanticGeometry-31301",
+    "state_unchanged": true,
+    "splits": {
+      "train": {
+        "combined": {
+          "mae": 0.12964226305484772,
+          "corr": 0.9973718299421889,
+          "acc7": 0.8761682242990654
+        },
+        "raw_head_inference_ablation": {
+          "mae": 0.17706377804279327,
+          "corr": 0.9972818927070957,
+          "acc7": 0.8309968847352025
+        },
+        "mean_abs_correction": 0.053866248577833176,
+        "geometry_component": {
+          "meaning": "sentiment_interpolant",
+          "mean": 0.274887353181839,
+          "std": 0.473213255405426,
+          "correlation_with_labels": 0.8422180062054562
+        }
+      },
+      "valid": {
+        "combined": {
+          "mae": 0.6631267070770264,
+          "corr": 0.8169048764784327,
+          "acc7": 0.48034934497816595
+        },
+        "raw_head_inference_ablation": {
+          "mae": 0.6625019907951355,
+          "corr": 0.8169329564465875,
+          "acc7": 0.48034934497816595
+        },
+        "mean_abs_correction": 0.04822903126478195,
+        "geometry_component": {
+          "meaning": "sentiment_interpolant",
+          "mean": 0.2688181400299072,
+          "std": 0.4710346460342407,
+          "correlation_with_labels": 0.7150405887861201
+        }
+      }
+    }
+  }
+]

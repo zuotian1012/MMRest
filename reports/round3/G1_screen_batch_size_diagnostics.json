@@ -1,0 +1,54 @@
+{
+  "scope": "Descriptive training-batch diagnostics on completed screening runs; epochs/batches are correlated, not independent replicates",
+  "no_training_change": true,
+  "runs": [
+    {
+      "id": "G01-signGate-31301",
+      "train_n": 1284,
+      "physical_batch_size": 64,
+      "tail_size": 4,
+      "groups": {
+        "full": {
+          "batches": 1180,
+          "gate_off_fraction": 0.4669491525423729,
+          "cosine_mean": 0.0011533929168223748,
+          "cosine_sample_sd": 0.017102314393287073,
+          "task_norm_mean": 0.07077123200110459,
+          "auxiliary_norm_mean": 0.0020813679249594144
+        },
+        "tail": {
+          "batches": 59,
+          "gate_off_fraction": 0.3220338983050847,
+          "cosine_mean": 0.02093894804864372,
+          "cosine_sample_sd": 0.04742541572653999,
+          "task_norm_mean": 0.2758454898908987,
+          "auxiliary_norm_mean": 0.039314064315630726
+        }
+      }
+    },
+    {
+      "id": "E03-G1-31302",
+      "train_n": 1284,
+      "physical_batch_size": 64,
+      "tail_size": 4,
+      "groups": {
+        "full": {
+          "batches": 1180,
+          "gate_off_fraction": 0.4423728813559322,
+          "cosine_mean": 0.0017862272631838881,
+          "cosine_sample_sd": 0.011369322124761808,
+          "task_norm_mean": 0.07748874108922683,
+          "auxiliary_norm_mean": 0.0018335015167209904
+        },
+        "tail": {
+          "batches": 59,
+          "gate_off_fraction": 0.423728813559322,
+          "cosine_mean": 0.002396194254427012,
+          "cosine_sample_sd": 0.05182426519770047,
+          "task_norm_mean": 0.29433200925083486,
+          "auxiliary_norm_mean": 0.03424074263232997
+        }
+      }
+    }
+  ]
+}

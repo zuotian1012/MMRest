@@ -1,0 +1,24 @@
+[
+  {
+    "id": "G01-signGate-31301",
+    "batches": 1239,
+    "gate_off_fraction": 0.4600484261501211,
+    "negative_modality_cosine_fraction_TAV": [
+      0.42211460855528654,
+      0.5504439063761097,
+      0.48184019370460046
+    ],
+    "mean_cosine": 0.0020955622088138677
+  },
+  {
+    "id": "E03-G1-31302",
+    "batches": 1239,
+    "gate_off_fraction": 0.44148506860371267,
+    "negative_modality_cosine_fraction_TAV": [
+      0.41727199354318,
+      0.5068603712671509,
+      0.47861178369652946
+    ],
+    "mean_cosine": 0.0018152733103859416
+  }
+]

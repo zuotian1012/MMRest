@@ -1,0 +1,12 @@
+{
+  "checked_at": "2026-12-09T03:15:43.745482+00:00",
+  "raw_bytes_equal": true,
+  "normalized_bytes_equal": true,
+  "saved_raw_sha256": "2bda543fb7108f83618b0f310971bbaef9a00b10fd104b5d383ce7ad47f6b954",
+  "current_raw_sha256": "2bda543fb7108f83618b0f310971bbaef9a00b10fd104b5d383ce7ad47f6b954",
+  "saved_normalized_sha256": "2bda543fb7108f83618b0f310971bbaef9a00b10fd104b5d383ce7ad47f6b954",
+  "current_normalized_sha256": "2bda543fb7108f83618b0f310971bbaef9a00b10fd104b5d383ce7ad47f6b954",
+  "startup_untracked_entries": 97,
+  "missing_startup_entries": [],
+  "scope": "Original tracked diff compared with startup patch; raw and newline-normalized checks distinguished. Untracked entries checked for presence only, not initial byte identity."
+}

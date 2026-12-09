@@ -1,0 +1,25 @@
+{
+  "decided_at": "2026-12-08T21:58:02.155348+00:00",
+  "candidate": "G1",
+  "status": "passes_preregistered_practical_retention; pending clean release validation",
+  "rule_unchanged": true,
+  "mae_delta_A": {
+    "mean": -0.0050347859508952375,
+    "sample_sd": 0.005367721554428081
+  },
+  "mae_wins_A": 2,
+  "mae_delta_B": {
+    "mean": -0.004650468649301964,
+    "sample_sd": 0.008070907375283553
+  },
+  "mae_wins_B": 1,
+  "beats_B_mean": true,
+  "important_limits": [
+    "B mean benefit driven by seed40403; first two approximately tied",
+    "Corr lower than A; Acc5/Acc7 lower than B",
+    "Reused 229-sample dev; not statistical significance or independent data",
+    "Internal robustness and fixed-weight mechanism control pending"
+  ],
+  "all_nine_audits_passed": true,
+  "evidence_sha256": "53c7c7db5314adc42c37aa64598059e84d1b39a960833b751c5d39b9b7b6126c"
+}

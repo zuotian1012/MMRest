@@ -1,0 +1,9 @@
+{
+  "registered_at": "2026-12-08T22:19:56.031306+00:00",
+  "extends": "release_validation_preregistered.json",
+  "additional_independent_reload": "M02-fusionEMA-31301",
+  "reason": "Exercise minimal published fusion+EMA support in addition to retained G1 and A/B paths",
+  "scope": "Independent selected-checkpoint reload, not an additional training run or method-selection stage",
+  "estimated_seconds": 20,
+  "gpu_serial_only": true
+}

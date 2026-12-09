@@ -1,0 +1,20 @@
+{
+  "reference": "Q40401-G1",
+  "replay": "R01-release-G1-40401",
+  "epochs": 200,
+  "scope": "Full from-pretrained replay: recorded trace, initialization, selected model/metric tensors and validation predictions. Does not compare every intermediate optimizer state; inference best is not a resume checkpoint.",
+  "checks": {
+    "full_recorded_trace_exact": true,
+    "prototype_initialization_exact": true,
+    "selected_epoch_equal": true,
+    "selected_predictions_exact": true,
+    "truths_exact": true,
+    "selected_model_and_metric_tensors_exact": true,
+    "all_test_batches_zero": true,
+    "independent_reloads_passed": true
+  },
+  "different_trace_epochs": [],
+  "selected_prediction_max_difference": 0.0,
+  "mae_delta": 0.0,
+  "status": "passed"
+}

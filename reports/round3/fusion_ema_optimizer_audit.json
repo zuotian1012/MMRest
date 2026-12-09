@@ -1,0 +1,123 @@
+{
+  "checked_at": "2026-12-09T02:34:25.396992+00:00",
+  "status": "passed",
+  "scope": "Recorded gradient audit of participating model groups at the final epoch first batch, optimizer membership and EMA update counts. Does not assert every parameter has nonzero gradient on every batch. Raw-path divergence may follow validation-driven scheduling.",
+  "runs": [
+    {
+      "id": "M02-fusionEMA-31301",
+      "reference": "M01-fusion-31301",
+      "audited_epoch": 60,
+      "ema_active": true,
+      "groups": {
+        "text_enc": {
+          "parameters_with_grad": 197,
+          "positive_grad_norm_count": 197,
+          "all_in_optimizer": true
+        },
+        "visual_enc": {
+          "parameters_with_grad": 6,
+          "positive_grad_norm_count": 6,
+          "all_in_optimizer": true
+        },
+        "acoustic_enc": {
+          "parameters_with_grad": 6,
+          "positive_grad_norm_count": 6,
+          "all_in_optimizer": true
+        },
+        "fusion_prj": {
+          "parameters_with_grad": 6,
+          "positive_grad_norm_count": 6,
+          "all_in_optimizer": true
+        },
+        "conv_res": {
+          "parameters_with_grad": 2,
+          "positive_grad_norm_count": 2,
+          "all_in_optimizer": true
+        },
+        "getresNet": {
+          "parameters_with_grad": 2,
+          "positive_grad_norm_count": 2,
+          "all_in_optimizer": true
+        },
+        "getresNet2": {
+          "parameters_with_grad": 2,
+          "positive_grad_norm_count": 2,
+          "all_in_optimizer": true
+        },
+        "getresNet3": {
+          "parameters_with_grad": 2,
+          "positive_grad_norm_count": 2,
+          "all_in_optimizer": true
+        },
+        "getresNet4": {
+          "parameters_with_grad": 2,
+          "positive_grad_norm_count": 2,
+          "all_in_optimizer": true
+        }
+      },
+      "parameters_with_grad": 225,
+      "ema_updates": 1239,
+      "expected_ema_updates": 1239,
+      "first_different_raw_train_loss_epoch": 48,
+      "first_different_next_learning_rate_epoch": 47
+    },
+    {
+      "id": "K40401-fusionEMA",
+      "reference": "Q40401-fusion",
+      "audited_epoch": 200,
+      "ema_active": true,
+      "groups": {
+        "text_enc": {
+          "parameters_with_grad": 197,
+          "positive_grad_norm_count": 197,
+          "all_in_optimizer": true
+        },
+        "visual_enc": {
+          "parameters_with_grad": 6,
+          "positive_grad_norm_count": 6,
+          "all_in_optimizer": true
+        },
+        "acoustic_enc": {
+          "parameters_with_grad": 6,
+          "positive_grad_norm_count": 6,
+          "all_in_optimizer": true
+        },
+        "fusion_prj": {
+          "parameters_with_grad": 6,
+          "positive_grad_norm_count": 6,
+          "all_in_optimizer": true
+        },
+        "conv_res": {
+          "parameters_with_grad": 2,
+          "positive_grad_norm_count": 2,
+          "all_in_optimizer": true
+        },
+        "getresNet": {
+          "parameters_with_grad": 2,
+          "positive_grad_norm_count": 2,
+          "all_in_optimizer": true
+        },
+        "getresNet2": {
+          "parameters_with_grad": 2,
+          "positive_grad_norm_count": 2,
+          "all_in_optimizer": true
+        },
+        "getresNet3": {
+          "parameters_with_grad": 2,
+          "positive_grad_norm_count": 2,
+          "all_in_optimizer": true
+        },
+        "getresNet4": {
+          "parameters_with_grad": 2,
+          "positive_grad_norm_count": 2,
+          "all_in_optimizer": true
+        }
+      },
+      "parameters_with_grad": 225,
+      "ema_updates": 4179,
+      "expected_ema_updates": 4179,
+      "first_different_raw_train_loss_epoch": 42,
+      "first_different_next_learning_rate_epoch": 41
+    }
+  ]
+}

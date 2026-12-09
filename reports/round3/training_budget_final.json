@@ -1,0 +1,841 @@
+{
+  "scope": "Post hoc fixed-prefix truncation of completed 200-epoch traces; no retraining, new checkpoint loading or changed reported primary scores",
+  "horizons": [
+    60,
+    100,
+    150,
+    200
+  ],
+  "limitations": [
+    "This does not validate a new early-stopping rule on unseen runs",
+    "Do not pool truncated MAE with original secondary metrics",
+    "No timing speedup is claimed; a future protocol needs preregistration and matched references"
+  ],
+  "cohorts": [
+    {
+      "plan": "research\\round3\\confirmation_frozen.json",
+      "kind": "confirmation",
+      "runs": [
+        {
+          "id": "Q40401-fusion",
+          "seed": 40401,
+          "kind": "confirmation",
+          "horizons": {
+            "60": {
+              "best_epoch": 31,
+              "mae": 0.6871222473648437,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 31,
+              "mae": 0.6871222473648437,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 31,
+              "mae": 0.6871222473648437,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 31,
+              "mae": 0.6871222473648437,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "Q40401-EMA",
+          "seed": 40401,
+          "kind": "confirmation",
+          "horizons": {
+            "60": {
+              "best_epoch": 24,
+              "mae": 0.6788144530687791,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 24,
+              "mae": 0.6788144530687791,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 24,
+              "mae": 0.6788144530687791,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 24,
+              "mae": 0.6788144530687791,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "Q40401-G1",
+          "seed": 40401,
+          "kind": "confirmation",
+          "horizons": {
+            "60": {
+              "best_epoch": 19,
+              "mae": 0.6788154239217267,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 19,
+              "mae": 0.6788154239217267,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 19,
+              "mae": 0.6788154239217267,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 19,
+              "mae": 0.6788154239217267,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "Q40402-fusion",
+          "seed": 40402,
+          "kind": "confirmation",
+          "horizons": {
+            "60": {
+              "best_epoch": 33,
+              "mae": 0.6821597119606218,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 33,
+              "mae": 0.6821597119606218,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 33,
+              "mae": 0.6821597119606218,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 33,
+              "mae": 0.6821597119606218,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "Q40402-EMA",
+          "seed": 40402,
+          "kind": "confirmation",
+          "horizons": {
+            "60": {
+              "best_epoch": 30,
+              "mae": 0.6833021882840119,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 30,
+              "mae": 0.6833021882840119,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 30,
+              "mae": 0.6833021882840119,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 30,
+              "mae": 0.6833021882840119,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "Q40402-G1",
+          "seed": 40402,
+          "kind": "confirmation",
+          "horizons": {
+            "60": {
+              "best_epoch": 24,
+              "mae": 0.6833197562975655,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 24,
+              "mae": 0.6833197562975655,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 24,
+              "mae": 0.6833197562975655,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 24,
+              "mae": 0.6833197562975655,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "Q40403-fusion",
+          "seed": 40403,
+          "kind": "confirmation",
+          "horizons": {
+            "60": {
+              "best_epoch": 40,
+              "mae": 0.6681537950923869,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 40,
+              "mae": 0.6681537950923869,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 40,
+              "mae": 0.6681537950923869,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 40,
+              "mae": 0.6681537950923869,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "Q40403-EMA",
+          "seed": 40403,
+          "kind": "confirmation",
+          "horizons": {
+            "60": {
+              "best_epoch": 18,
+              "mae": 0.6741661611602816,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 18,
+              "mae": 0.6741661611602816,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 18,
+              "mae": 0.6741661611602816,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 18,
+              "mae": 0.6741661611602816,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "Q40403-G1",
+          "seed": 40403,
+          "kind": "confirmation",
+          "horizons": {
+            "60": {
+              "best_epoch": 20,
+              "mae": 0.6601962163458746,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 20,
+              "mae": 0.6601962163458746,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 20,
+              "mae": 0.6601962163458746,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 20,
+              "mae": 0.6601962163458746,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        }
+      ],
+      "horizon_summary": {
+        "60": {
+          "runs_with_same_selected_epoch_as_200": 9,
+          "n": 9,
+          "max_mae_excess": 0.0,
+          "mean_mae_excess": 0.0
+        },
+        "100": {
+          "runs_with_same_selected_epoch_as_200": 9,
+          "n": 9,
+          "max_mae_excess": 0.0,
+          "mean_mae_excess": 0.0
+        },
+        "150": {
+          "runs_with_same_selected_epoch_as_200": 9,
+          "n": 9,
+          "max_mae_excess": 0.0,
+          "mean_mae_excess": 0.0
+        },
+        "200": {
+          "runs_with_same_selected_epoch_as_200": 9,
+          "n": 9,
+          "max_mae_excess": 0.0,
+          "mean_mae_excess": 0.0
+        }
+      }
+    },
+    {
+      "plan": "research\\round3\\internal_frozen.json",
+      "kind": "internal_robustness",
+      "runs": [
+        {
+          "id": "I50501-fusion",
+          "seed": 50501,
+          "kind": "internal_robustness",
+          "horizons": {
+            "60": {
+              "best_epoch": 29,
+              "mae": 0.6834103017507477,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 29,
+              "mae": 0.6834103017507477,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 29,
+              "mae": 0.6834103017507477,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 29,
+              "mae": 0.6834103017507477,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "I50501-EMA",
+          "seed": 50501,
+          "kind": "internal_robustness",
+          "horizons": {
+            "60": {
+              "best_epoch": 32,
+              "mae": 0.6901938712984216,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 32,
+              "mae": 0.6901938712984216,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 32,
+              "mae": 0.6901938712984216,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 32,
+              "mae": 0.6901938712984216,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "I50501-G1",
+          "seed": 50501,
+          "kind": "internal_robustness",
+          "horizons": {
+            "60": {
+              "best_epoch": 25,
+              "mae": 0.6741686923839555,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 25,
+              "mae": 0.6741686923839555,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 25,
+              "mae": 0.6741686923839555,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 25,
+              "mae": 0.6741686923839555,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "I50502-fusion",
+          "seed": 50502,
+          "kind": "internal_robustness",
+          "horizons": {
+            "60": {
+              "best_epoch": 26,
+              "mae": 0.7015503431915806,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 26,
+              "mae": 0.7015503431915806,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 26,
+              "mae": 0.7015503431915806,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 26,
+              "mae": 0.7015503431915806,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "I50502-EMA",
+          "seed": 50502,
+          "kind": "internal_robustness",
+          "horizons": {
+            "60": {
+              "best_epoch": 56,
+              "mae": 0.6906309030976967,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 56,
+              "mae": 0.6906309030976967,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 56,
+              "mae": 0.6906309030976967,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 56,
+              "mae": 0.6906309030976967,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "I50502-G1",
+          "seed": 50502,
+          "kind": "internal_robustness",
+          "horizons": {
+            "60": {
+              "best_epoch": 43,
+              "mae": 0.700012567886807,
+              "mae_excess_over_200_epoch_selection": 0.00010266566534766763
+            },
+            "100": {
+              "best_epoch": 67,
+              "mae": 0.6999099022214593,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 67,
+              "mae": 0.6999099022214593,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 67,
+              "mae": 0.6999099022214593,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "I50503-fusion",
+          "seed": 50503,
+          "kind": "internal_robustness",
+          "horizons": {
+            "60": {
+              "best_epoch": 24,
+              "mae": 0.6913695897005956,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 24,
+              "mae": 0.6913695897005956,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 24,
+              "mae": 0.6913695897005956,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 24,
+              "mae": 0.6913695897005956,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "I50503-EMA",
+          "seed": 50503,
+          "kind": "internal_robustness",
+          "horizons": {
+            "60": {
+              "best_epoch": 22,
+              "mae": 0.690439705599086,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 22,
+              "mae": 0.690439705599086,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 22,
+              "mae": 0.690439705599086,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 22,
+              "mae": 0.690439705599086,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "I50503-G1",
+          "seed": 50503,
+          "kind": "internal_robustness",
+          "horizons": {
+            "60": {
+              "best_epoch": 28,
+              "mae": 0.696396699450937,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 28,
+              "mae": 0.696396699450937,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 28,
+              "mae": 0.696396699450937,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 28,
+              "mae": 0.696396699450937,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        }
+      ],
+      "horizon_summary": {
+        "60": {
+          "runs_with_same_selected_epoch_as_200": 8,
+          "n": 9,
+          "max_mae_excess": 0.00010266566534766763,
+          "mean_mae_excess": 1.1407296149740848e-05
+        },
+        "100": {
+          "runs_with_same_selected_epoch_as_200": 9,
+          "n": 9,
+          "max_mae_excess": 0.0,
+          "mean_mae_excess": 0.0
+        },
+        "150": {
+          "runs_with_same_selected_epoch_as_200": 9,
+          "n": 9,
+          "max_mae_excess": 0.0,
+          "mean_mae_excess": 0.0
+        },
+        "200": {
+          "runs_with_same_selected_epoch_as_200": 9,
+          "n": 9,
+          "max_mae_excess": 0.0,
+          "mean_mae_excess": 0.0
+        }
+      }
+    },
+    {
+      "plan": "research\\round3\\fixed_aux_ablation_frozen.json",
+      "kind": "ablation",
+      "runs": [
+        {
+          "id": "Q40401-fusion",
+          "seed": 40401,
+          "kind": "confirmation",
+          "horizons": {
+            "60": {
+              "best_epoch": 31,
+              "mae": 0.6871222473648437,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 31,
+              "mae": 0.6871222473648437,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 31,
+              "mae": 0.6871222473648437,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 31,
+              "mae": 0.6871222473648437,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "Q40401-EMA",
+          "seed": 40401,
+          "kind": "confirmation",
+          "horizons": {
+            "60": {
+              "best_epoch": 24,
+              "mae": 0.6788144530687791,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 24,
+              "mae": 0.6788144530687791,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 24,
+              "mae": 0.6788144530687791,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 24,
+              "mae": 0.6788144530687791,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "L40401-fixedAux",
+          "seed": 40401,
+          "kind": "ablation",
+          "horizons": {
+            "60": {
+              "best_epoch": 49,
+              "mae": 0.6898664173600976,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 49,
+              "mae": 0.6898664173600976,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 49,
+              "mae": 0.6898664173600976,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 49,
+              "mae": 0.6898664173600976,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "Q40402-fusion",
+          "seed": 40402,
+          "kind": "confirmation",
+          "horizons": {
+            "60": {
+              "best_epoch": 33,
+              "mae": 0.6821597119606218,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 33,
+              "mae": 0.6821597119606218,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 33,
+              "mae": 0.6821597119606218,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 33,
+              "mae": 0.6821597119606218,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "Q40402-EMA",
+          "seed": 40402,
+          "kind": "confirmation",
+          "horizons": {
+            "60": {
+              "best_epoch": 30,
+              "mae": 0.6833021882840119,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 30,
+              "mae": 0.6833021882840119,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 30,
+              "mae": 0.6833021882840119,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 30,
+              "mae": 0.6833021882840119,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "L40402-fixedAux",
+          "seed": 40402,
+          "kind": "ablation",
+          "horizons": {
+            "60": {
+              "best_epoch": 21,
+              "mae": 0.6967406543581767,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 21,
+              "mae": 0.6967406543581767,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 21,
+              "mae": 0.6967406543581767,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 21,
+              "mae": 0.6967406543581767,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "Q40403-fusion",
+          "seed": 40403,
+          "kind": "confirmation",
+          "horizons": {
+            "60": {
+              "best_epoch": 40,
+              "mae": 0.6681537950923869,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 40,
+              "mae": 0.6681537950923869,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 40,
+              "mae": 0.6681537950923869,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 40,
+              "mae": 0.6681537950923869,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "Q40403-EMA",
+          "seed": 40403,
+          "kind": "confirmation",
+          "horizons": {
+            "60": {
+              "best_epoch": 18,
+              "mae": 0.6741661611602816,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 18,
+              "mae": 0.6741661611602816,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 18,
+              "mae": 0.6741661611602816,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 18,
+              "mae": 0.6741661611602816,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        },
+        {
+          "id": "L40403-fixedAux",
+          "seed": 40403,
+          "kind": "ablation",
+          "horizons": {
+            "60": {
+              "best_epoch": 18,
+              "mae": 0.6629028497304458,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "100": {
+              "best_epoch": 18,
+              "mae": 0.6629028497304458,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "150": {
+              "best_epoch": 18,
+              "mae": 0.6629028497304458,
+              "mae_excess_over_200_epoch_selection": 0.0
+            },
+            "200": {
+              "best_epoch": 18,
+              "mae": 0.6629028497304458,
+              "mae_excess_over_200_epoch_selection": 0.0
+            }
+          }
+        }
+      ],
+      "horizon_summary": {
+        "60": {
+          "runs_with_same_selected_epoch_as_200": 9,
+          "n": 9,
+          "max_mae_excess": 0.0,
+          "mean_mae_excess": 0.0
+        },
+        "100": {
+          "runs_with_same_selected_epoch_as_200": 9,
+          "n": 9,
+          "max_mae_excess": 0.0,
+          "mean_mae_excess": 0.0
+        },
+        "150": {
+          "runs_with_same_selected_epoch_as_200": 9,
+          "n": 9,
+          "max_mae_excess": 0.0,
+          "mean_mae_excess": 0.0
+        },
+        "200": {
+          "runs_with_same_selected_epoch_as_200": 9,
+          "n": 9,
+          "max_mae_excess": 0.0,
+          "mean_mae_excess": 0.0
+        }
+      }
+    }
+  ]
+}

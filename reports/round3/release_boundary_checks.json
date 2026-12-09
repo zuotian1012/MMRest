@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "published_configs_parse": 6,
+  "fusion_ema_invalid_cases_rejected": 13,
+  "g1_invalid_cases_rejected": 26,
+  "unretained_features_rejected": 4,
+  "scope": "CPU CLI boundaries only; no checkpoint load or trajectory replay"
+}

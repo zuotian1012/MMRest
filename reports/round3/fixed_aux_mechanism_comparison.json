@@ -1,0 +1,169 @@
+{
+  "purpose": "Mechanism ablation only; no additional candidate retention decision",
+  "ordered_seeds": [
+    40401,
+    40402,
+    40403
+  ],
+  "per_seed": [
+    {
+      "seed": 40401,
+      "G1": {
+        "id": "Q40401-G1",
+        "metrics": {
+          "mae": 0.6788154239217267,
+          "corr": 0.812974341879463,
+          "seconds": 1506.2629375457764,
+          "peak_mib": 3737.09228515625,
+          "acc5": 0.5502183406113537,
+          "acc7": 0.47161572052401746
+        },
+        "best_epoch": 19
+      },
+      "fixed": {
+        "id": "L40401-fixedAux",
+        "metrics": {
+          "mae": 0.6898664173600976,
+          "corr": 0.8121679616683242,
+          "seconds": 1479.4724078178406,
+          "peak_mib": 3737.09228515625,
+          "acc5": 0.519650655021834,
+          "acc7": 0.43231441048034935
+        },
+        "best_epoch": 49
+      },
+      "G1_minus_fixed": {
+        "mae": -0.011050993438370904,
+        "acc5": 0.03056768558951961,
+        "acc7": 0.0393013100436681,
+        "corr": 0.0008063802111388796,
+        "seconds": 26.79052972793579,
+        "peak_mib": 0.0
+      },
+      "configuration_differences": [
+        "eta",
+        "round3_aux_gate",
+        "run_dir"
+      ],
+      "G1_retained_batch_fraction_through_selected_epoch": 0.6084656084656085,
+      "G1_retained_batch_fraction_all_epochs": 0.49676956209619527,
+      "fixed_auxiliary_weight_fraction": 0.54
+    },
+    {
+      "seed": 40402,
+      "G1": {
+        "id": "Q40402-G1",
+        "metrics": {
+          "mae": 0.6833197562975655,
+          "corr": 0.806721360460806,
+          "seconds": 1501.4199883937836,
+          "peak_mib": 3737.27099609375,
+          "acc5": 0.5676855895196506,
+          "acc7": 0.4890829694323144
+        },
+        "best_epoch": 24
+      },
+      "fixed": {
+        "id": "L40402-fixedAux",
+        "metrics": {
+          "mae": 0.6967406543581767,
+          "corr": 0.8062373761188943,
+          "seconds": 1482.344985961914,
+          "peak_mib": 3737.27099609375,
+          "acc5": 0.5502183406113537,
+          "acc7": 0.4672489082969432
+        },
+        "best_epoch": 21
+      },
+      "G1_minus_fixed": {
+        "mae": -0.013420898060611197,
+        "acc5": 0.017467248908296984,
+        "acc7": 0.021834061135371174,
+        "corr": 0.0004839843419116585,
+        "seconds": 19.075002431869507,
+        "peak_mib": 0.0
+      },
+      "configuration_differences": [
+        "eta",
+        "round3_aux_gate",
+        "run_dir"
+      ],
+      "G1_retained_batch_fraction_through_selected_epoch": 0.6231884057971014,
+      "G1_retained_batch_fraction_all_epochs": 0.5604211533859775,
+      "fixed_auxiliary_weight_fraction": 0.54
+    },
+    {
+      "seed": 40403,
+      "G1": {
+        "id": "Q40403-G1",
+        "metrics": {
+          "mae": 0.6601962163458746,
+          "corr": 0.8199396855690227,
+          "seconds": 1504.5129871368408,
+          "peak_mib": 3738.0732421875,
+          "acc5": 0.5414847161572053,
+          "acc7": 0.4497816593886463
+        },
+        "best_epoch": 20
+      },
+      "fixed": {
+        "id": "L40403-fixedAux",
+        "metrics": {
+          "mae": 0.6629028497304458,
+          "corr": 0.819615869563391,
+          "seconds": 1480.585056066513,
+          "peak_mib": 3738.0732421875,
+          "acc5": 0.5545851528384279,
+          "acc7": 0.4585152838427948
+        },
+        "best_epoch": 18
+      },
+      "G1_minus_fixed": {
+        "mae": -0.002706633384571222,
+        "acc5": -0.013100436681222627,
+        "acc7": -0.008733624454148492,
+        "corr": 0.0003238160056316941,
+        "seconds": 23.92793107032776,
+        "peak_mib": 0.0
+      },
+      "configuration_differences": [
+        "eta",
+        "round3_aux_gate",
+        "run_dir"
+      ],
+      "G1_retained_batch_fraction_through_selected_epoch": 0.5914786967418546,
+      "G1_retained_batch_fraction_all_epochs": 0.5094520220148361,
+      "fixed_auxiliary_weight_fraction": 0.54
+    }
+  ],
+  "G1_minus_fixed": {
+    "mae": {
+      "mean": -0.009059508294517774,
+      "sample_sd": 0.005627910508856754
+    },
+    "acc5": {
+      "mean": 0.011644832605531322,
+      "sample_sd": 0.022408739910248346
+    },
+    "acc7": {
+      "mean": 0.01746724890829693,
+      "sample_sd": 0.024313381497074335
+    },
+    "corr": {
+      "mean": 0.0005380601862274107,
+      "sample_sd": 0.0002457848669325298
+    },
+    "seconds": {
+      "mean": 23.264487743377686,
+      "sample_sd": 3.900315134722054
+    },
+    "peak_mib": {
+      "mean": 0.0,
+      "sample_sd": 0.0
+    }
+  },
+  "G1_mae_wins": 3,
+  "n": 3,
+  "retention_applicable": false,
+  "interpretation": "Negative MAE difference favors G1. Fixed eta approximates a screening-derived average coefficient, not per-batch gradient magnitude, clipping, optimizer history or sampling noise. A gain alone is not proof of an alignment-specific causal effect."
+}

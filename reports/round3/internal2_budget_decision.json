@@ -1,0 +1,18 @@
+{
+  "decided_at": "2026-12-09T02:07:08.678832+00:00",
+  "started": false,
+  "registration": "internal2_preregistered.json",
+  "remaining_seconds": 8363.321168,
+  "observed_internal_max_attempt_seconds": 1208.8120000000345,
+  "estimate_per_run_seconds": 1435,
+  "whole_group_estimate_seconds": 4305,
+  "unchanged_launcher_estimate_seconds": 1920,
+  "preparation_seconds": 60,
+  "required_seconds_including_each_later_launch": 8450,
+  "publication_reserve_seconds": 3600,
+  "free_bytes": 27736109056,
+  "time_fits": false,
+  "space_fits": true,
+  "rule": "Scaled observed runtime plus 150s/run and one publication hour must fit; every later launch must also satisfy the unchanged attempt runner reserve, with 60s preparation margin",
+  "reason": "Time does not cover all three jobs, every later launch gate and publication reserve"
+}

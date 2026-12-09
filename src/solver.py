@@ -340,6 +340,7 @@ class Solver(object):
 
             def train(model, optimizer, criterion, epochs, stage=1):
                 epoch_loss = 0
+                self.round3_aux_diagnostics = []
                 model.train()
                 self.c_sim_loss.train()
                 num_batches = min(len(self.train_loader), self.hp.max_train_batches or len(self.train_loader))
@@ -413,10 +414,27 @@ class Solver(object):
                                 names,
                                 [sum(v * v for v in norms[:3]) ** .5] + norms[3:]))
 
-                        loss = y_loss + self.hp.eta * loss_mmrest
+                        aux_mode = getattr(self.hp, 'round3_aux_gate', 'none')
+                        if aux_mode != 'none' and bool(self.c_sim_loss.initialized):
+                            from round3_auxiliary import agreement
+                            aux_coefficient, diagnostics = agreement(y_loss, self.hp.eta * loss_mmrest,
+                                model.round3_shared_representations, aux_mode)
+                            self.round3_aux_diagnostics.append(diagnostics)
+                            loss = y_loss + aux_coefficient * self.hp.eta * loss_mmrest
+                        else:
+                            loss = y_loss + self.hp.eta * loss_mmrest
                         if not torch.isfinite(loss):
                             raise RuntimeError('Nonfinite training loss')
                         (loss if self.update_batch == 1 else loss * batch_size).backward()
+                        if getattr(self.hp, 'round3_fusion_ema', False) and i_batch == 0:
+                            optimized = {id(p) for group in optimizer.param_groups for p in group['params']}
+                            audit = {name: {'in_optimizer': id(p) in optimized,
+                                           'grad_norm': None if p.grad is None else float(p.grad.norm())}
+                                     for name, p in model.named_parameters() if p.grad is not None}
+                            assert audit and all(v['in_optimizer'] for v in audit.values())
+                            assert any(v['grad_norm'] > 0 for v in audit.values())
+                            write_json(Path(self.hp.run_dir) / 'fusion_ema_gradient_audit.json',
+                                       {'epoch': epoch, 'parameters': audit, 'ema_active': self.research_ema is not None})
 
                     else:
                         raise ValueError('stage index can either be 0 or 1')
@@ -593,6 +611,8 @@ class Solver(object):
                 duration = end - start
                 scheduler_main.step(val_loss)
                 trace_row = {'epoch': epoch, 'train_loss': train_loss, 'valid_mae': val_loss}
+                if getattr(self.hp, 'round3_aux_gate', 'none') != 'none':
+                    trace_row['auxiliary_agreement'] = self.round3_aux_diagnostics
                 if self.research_ema is not None:
                     trace_row['ema'] = {'decay': self.research_ema.decay, 'updates': self.research_ema.steps,
                         'validation_weights': 'ema', 'train_population_weights': 'raw'}

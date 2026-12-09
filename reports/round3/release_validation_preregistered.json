@@ -1,0 +1,46 @@
+{
+  "registered_at": "2026-12-08T19:12:10.453233+00:00",
+  "purpose": "Validate minimal published source after cleanup; not candidate selection",
+  "if_G1_retained": {
+    "independent_reload_references": [
+      "Q40401-fusion",
+      "Q40401-EMA",
+      "Q40401-G1",
+      "Q40402-G1",
+      "Q40403-G1"
+    ],
+    "full_from_pretrained_replay_reference": "Q40401-G1",
+    "seed": 40401,
+    "epochs": 200,
+    "patience": 200,
+    "replay_id": "R01-release-G1-40401"
+  },
+  "if_no_G1_retained": {
+    "independent_reload_references": [
+      "Q40401-fusion",
+      "Q40401-EMA",
+      "M02-fusionEMA-31301"
+    ],
+    "full_from_pretrained_replay_reference": "M02-fusionEMA-31301",
+    "seed": 31301,
+    "epochs": 60,
+    "patience": 60,
+    "replay_id": "R01-release-fusionEMA-31301"
+  },
+  "replay_seed_rule": "First predeclared reference seed; never choose best-scoring seed",
+  "checks": [
+    "raw source fingerprints and exact frozen CLI configuration",
+    "same train/dev hashes and pretrained BERT/tokenizer",
+    "independent checkpoint predictions and metric state unchanged",
+    "full epoch trace comparison, best epoch, selected predictions and all quality metrics",
+    "no sealed test reads",
+    "no resume from inference best"
+  ],
+  "scope_reporting": [
+    "static checks",
+    "independent reload",
+    "partial trajectory replay",
+    "full from-pretrained replay must remain distinct"
+  ],
+  "deadline_rule": "Estimate from observed reference runtime plus overhead; keep report/push time after replay. Preserve failed/interrupted attempts."
+}

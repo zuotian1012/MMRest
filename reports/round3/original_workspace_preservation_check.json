@@ -1,0 +1,11 @@
+{
+  "checked_at": "2026-12-09T01:12:55.718648+00:00",
+  "original_tracked_diff_matches_start": true,
+  "saved_patch_sha256": "2bda543fb7108f83618b0f310971bbaef9a00b10fd104b5d383ce7ad47f6b954",
+  "current_diff_sha256": "2bda543fb7108f83618b0f310971bbaef9a00b10fd104b5d383ce7ad47f6b954",
+  "scope": "Compare original worktree tracked diff with startup saved patch; line endings normalized. No reset, clean, deletion or overwrite performed.",
+  "startup_untracked_entries": 97,
+  "startup_untracked_entries_still_present": 97,
+  "missing_startup_entries": [],
+  "untracked_scope": "Presence of startup-listed untracked paths, not a claim of byte-for-byte identity without an initial hash"
+}

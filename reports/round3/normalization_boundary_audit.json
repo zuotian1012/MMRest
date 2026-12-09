@@ -1,0 +1,111 @@
+{
+  "checked_at": "2026-12-09T01:29:44.579695+00:00",
+  "status": "passed",
+  "scope": "Static current-loader/initialization audit plus recorded train-only sample counts; no historical raw data reconstruction or test file opened",
+  "source_sha256": {
+    "src/create_dataset.py": "df44707911c9fe63d081aad4662e725431f7d2fbcbfdbab5398c7c681c2a7a6d",
+    "src/data_loader.py": "4033554ebd62644010d5cc9021f3943a46f39af798a57260e162b54e3bea1f32",
+    "src/solver.py": "cc755cf072bff37cfd02e265c862451c1142dc9b6cefcb119a8f4f4c0b47b39a",
+    "src/soft_prototypes.py": "4f5a6f805b23900ab2efcfdd0ad722210f60af1bbccf81d00abcb59e0ef97705"
+  },
+  "findings": [
+    "MOSI skip_test branch loads only the requested train.pkl or dev.pkl and returns before the historical all-split raw fallback",
+    "Current collation pads sequences and uses the fixed pretrained tokenizer; it does not fit a cross-example scaler",
+    "Legacy per-instance z-normalization lines are commented out; this task does not execute the raw cache-building path",
+    "Prototype centers, label means and frozen routing scale initialize from self.train_loader only",
+    "All compared runs keep prototype_route_norm=none; initialization counts match their own split, including the 1007-example internal train"
+  ],
+  "initialization_count_checks": [
+    {
+      "id": "Q40401-fusion",
+      "training_examples": 1284,
+      "recorded_modality_features": 3852
+    },
+    {
+      "id": "Q40401-EMA",
+      "training_examples": 1284,
+      "recorded_modality_features": 3852
+    },
+    {
+      "id": "Q40401-G1",
+      "training_examples": 1284,
+      "recorded_modality_features": 3852
+    },
+    {
+      "id": "Q40402-fusion",
+      "training_examples": 1284,
+      "recorded_modality_features": 3852
+    },
+    {
+      "id": "Q40402-EMA",
+      "training_examples": 1284,
+      "recorded_modality_features": 3852
+    },
+    {
+      "id": "Q40402-G1",
+      "training_examples": 1284,
+      "recorded_modality_features": 3852
+    },
+    {
+      "id": "Q40403-fusion",
+      "training_examples": 1284,
+      "recorded_modality_features": 3852
+    },
+    {
+      "id": "Q40403-EMA",
+      "training_examples": 1284,
+      "recorded_modality_features": 3852
+    },
+    {
+      "id": "Q40403-G1",
+      "training_examples": 1284,
+      "recorded_modality_features": 3852
+    },
+    {
+      "id": "I50501-fusion",
+      "training_examples": 1007,
+      "recorded_modality_features": 3021
+    },
+    {
+      "id": "I50501-EMA",
+      "training_examples": 1007,
+      "recorded_modality_features": 3021
+    },
+    {
+      "id": "I50501-G1",
+      "training_examples": 1007,
+      "recorded_modality_features": 3021
+    },
+    {
+      "id": "I50502-fusion",
+      "training_examples": 1007,
+      "recorded_modality_features": 3021
+    },
+    {
+      "id": "I50502-EMA",
+      "training_examples": 1007,
+      "recorded_modality_features": 3021
+    },
+    {
+      "id": "I50502-G1",
+      "training_examples": 1007,
+      "recorded_modality_features": 3021
+    },
+    {
+      "id": "I50503-fusion",
+      "training_examples": 1007,
+      "recorded_modality_features": 3021
+    },
+    {
+      "id": "I50503-EMA",
+      "training_examples": 1007,
+      "recorded_modality_features": 3021
+    },
+    {
+      "id": "I50503-G1",
+      "training_examples": 1007,
+      "recorded_modality_features": 3021
+    }
+  ],
+  "interpretation": "This supports the current research data boundary; it is not an OS-wide file access trace or a new audit of upstream feature extraction."
+}

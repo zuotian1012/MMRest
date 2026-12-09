@@ -1,0 +1,12 @@
+{
+  "decided_at": "2026-12-09T02:07:10.033817+00:00",
+  "started": true,
+  "remaining_seconds": 8361.966183,
+  "required_seconds": 7500,
+  "publication_reserve_seconds": 3600,
+  "time_fits": true,
+  "space_fits": true,
+  "priority_fits": true,
+  "free_bytes": 27736100864,
+  "reason": "Whole two-job matrix completion fits after internal2 declined"
+}
