@@ -8,19 +8,39 @@ from threadpoolctl import threadpool_limits
 
 from PyMMLCNLoss import PyMMLCNLoss
 from optimizers import PSDAdam
+from improvements import compute_auxiliary_improvement_losses, prototype_expected_sentiment
 
 
 class SoftPrototypeLoss(PyMMLCNLoss):
     def __init__(self, temperature=1.0, semantic_weight=1.0,
                  compact_weight=0.1, assignment_mode='soft', route_norm='none',
                  gate_mode='none', gate_penalty=0.02, gate_threshold=0.5,
-                 gate_initial_probability=0.9, **kwargs):
+                 gate_initial_probability=0.9, cluster_input_mode='unimodal',
+                 align_cmd_weight=0.0, align_infonce_weight=0.0, align_infonce_temp=0.1,
+                 rnc_weight=0.0, rnc_temperature=2.0, rnc_use_metric=False,
+                 ordinal_proto_weight=0.0, **kwargs):
         super().__init__(**kwargs)
         if (not all(math.isfinite(v) for v in (temperature, semantic_weight, compact_weight))
                 or temperature <= 0 or min(semantic_weight, compact_weight) < 0):
             raise ValueError('Invalid soft prototype weights/temperature')
         if self.triplet_rule != 'cluster' or self.reduction != 'mean_n':
             raise ValueError('Soft prototypes use cluster expectations and weight-normalized losses')
+        if cluster_input_mode not in ('unimodal', 'fused'):
+            raise ValueError('Unknown cluster_input_mode')
+        if (not all(math.isfinite(v) for v in (align_cmd_weight, align_infonce_weight,
+                                               align_infonce_temp, rnc_weight,
+                                               rnc_temperature, ordinal_proto_weight))
+                or min(align_cmd_weight, align_infonce_weight, rnc_weight, ordinal_proto_weight) < 0
+                or min(align_infonce_temp, rnc_temperature) <= 0):
+            raise ValueError('Invalid modular improvement weights/temperatures')
+        self.cluster_input_mode = cluster_input_mode
+        self.align_cmd_weight = float(align_cmd_weight)
+        self.align_infonce_weight = float(align_infonce_weight)
+        self.align_infonce_temp = float(align_infonce_temp)
+        self.rnc_weight = float(rnc_weight)
+        self.rnc_temperature = float(rnc_temperature)
+        self.rnc_use_metric = bool(rnc_use_metric)
+        self.ordinal_proto_weight = float(ordinal_proto_weight)
         self.temperature = float(temperature)
         self.semantic_weight = float(semantic_weight)
         self.compact_weight = float(compact_weight)
@@ -198,6 +218,12 @@ class SoftPrototypeLoss(PyMMLCNLoss):
                 'compact': (q * routing_distance).sum(-1).mean(),
                 'regularizer': self.M_0.square().sum() / dim}, q
 
+    def predict_from_prototypes(self, feats):
+        """Return expected continuous sentiment [N, 1], normalized entropy [N, 1], and q [N, K]."""
+        q, _ = self.assignments(feats)
+        y_proto, norm_entropy = prototype_expected_sentiment(q, self.sentiments)
+        return y_proto, norm_entropy, q
+
     def weighted_terms(self, feats, labels):
         terms, q = self.loss_terms(feats, labels)
         weights = {'intra': 1., 'inter': self.v1, 'semantic': self.semantic_weight,
@@ -206,6 +232,22 @@ class SoftPrototypeLoss(PyMMLCNLoss):
         if self.gate_mode != 'none':
             # Continuous capacity surrogate, NOT an exact L0/cluster count.
             weighted['capacity'] = self.gate_penalty * self.gate_strength * self.gate_logits.sigmoid().sum()
+        aux = compute_auxiliary_improvement_losses(
+            feats,
+            labels,
+            centers=self.centers,
+            sentiments=self.sentiments,
+            metric_matrix=self.M_0,
+            cluster_input_mode=self.cluster_input_mode,
+            align_cmd_weight=self.align_cmd_weight,
+            align_infonce_weight=self.align_infonce_weight,
+            align_infonce_temp=self.align_infonce_temp,
+            rnc_weight=self.rnc_weight,
+            rnc_temperature=self.rnc_temperature,
+            rnc_use_metric=self.rnc_use_metric,
+            ordinal_proto_weight=self.ordinal_proto_weight,
+        )
+        weighted.update(aux)
         return weighted, q
 
     def forward(self, feats, labels):
@@ -221,7 +263,7 @@ class SoftPrototypeLoss(PyMMLCNLoss):
                 'routing_scale': float(self.routing_scale),
                 'sentiment_bin_mass': (q.T @ F.one_hot(torch.as_tensor(self._label_bin(labels.detach().cpu().numpy()), device=feats.device), 7).to(q.dtype)).cpu().tolist(),
             }
-            if len(feats) % 3 == 0:
+            if self.cluster_input_mode == 'unimodal' and len(feats) % 3 == 0:
                 self.last_diagnostics['modality_mass_LVA'] = torch.stack([part.sum(0) for part in q.chunk(3)], dim=1).cpu().tolist()
             if self.gate_mode != 'none':
                 self.last_diagnostics['gates'] = self.gate_diagnostics()

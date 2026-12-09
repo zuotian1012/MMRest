@@ -87,7 +87,15 @@ class Solver(object):
                 gate_mode=getattr(hp, 'prototype_gate', 'none'),
                 gate_penalty=getattr(hp, 'prototype_gate_penalty', .02),
                 gate_threshold=getattr(hp, 'prototype_gate_threshold', .5),
-                gate_initial_probability=getattr(hp, 'prototype_gate_initial_probability', .9))
+                gate_initial_probability=getattr(hp, 'prototype_gate_initial_probability', .9),
+                cluster_input_mode=getattr(hp, 'cluster_input_mode', 'unimodal'),
+                align_cmd_weight=getattr(hp, 'align_cmd_weight', 0.0),
+                align_infonce_weight=getattr(hp, 'align_infonce_weight', 0.0),
+                align_infonce_temp=getattr(hp, 'align_infonce_temp', 0.1),
+                rnc_weight=getattr(hp, 'rnc_weight', 0.0),
+                rnc_temperature=getattr(hp, 'rnc_temperature', 2.0),
+                rnc_use_metric=getattr(hp, 'rnc_use_metric', False),
+                ordinal_proto_weight=getattr(hp, 'ordinal_proto_weight', 0.0))
         self.run_stats = dict(train_batches=0, valid_batches=0, test_batches=0,
                               main_steps=0, metric_steps=0, train_geometry=0, eval_geometry=0)
         self.update_batch = hp.update_batch
@@ -131,11 +139,14 @@ class Solver(object):
             mmilb_param = []
             main_param = []
             bert_param = []
+            gate_param = []
             
             for name, p in model.named_parameters():
                 if p.requires_grad:
                     if 'bert' in name:
                         bert_param.append(p)
+                    elif 'proto_fusion_gate' in name:
+                        gate_param.append(p)
                     elif 'mi' in name:
                         mmilb_param.append(p)
                     else:
@@ -145,6 +156,8 @@ class Solver(object):
                     if p.dim() > 1:  # only tensor with no less than 2 dimensions are possible to calculate fan_in/fan_out
                         # nn.init.xavier_normal_()
                         nn.init.xavier_normal_(p)
+
+            main_param = main_param + gate_param
 
         optimizer_main_group = [
             {'params': bert_param, 'weight_decay': hp.weight_decay_bert, 'lr': hp.lr_bert},
@@ -214,12 +227,17 @@ class Solver(object):
             self.model.eval()
             self.hp.use_geometry = False
             batches = self.hp.max_train_batches or len(self.train_loader)
+            cluster_input_mode = getattr(self.hp, 'cluster_input_mode', 'unimodal')
             for batch in itertools.islice(self.train_loader, batches):
                 text, visual, vlens, audio, alens, y, lengths, tokens, types, mask, ids = batch
                 _, ct, cv, ca = self.model(text.to(self.device), visual.to(self.device), audio.to(self.device),
                                          vlens, alens, tokens.to(self.device), types.to(self.device), mask.to(self.device))
-                features.append(torch.cat([ct, cv, ca]).detach())
-                labels.append(y.to(self.device).repeat(3, 1).reshape(-1))
+                if cluster_input_mode == 'fused':
+                    features.append(self.model.get_cluster_features(ct, cv, ca).detach())
+                    labels.append(y.to(self.device).reshape(-1))
+                else:
+                    features.append(torch.cat([ct, cv, ca]).detach())
+                    labels.append(y.to(self.device).repeat(3, 1).reshape(-1))
             self.c_sim_loss.initialize(torch.cat(features), torch.cat(labels))
             if self.hp.run_dir:
                 write_json(Path(self.hp.run_dir) / 'prototype-initialization.json', {
@@ -243,14 +261,21 @@ class Solver(object):
         memberships, labels, modalities = [], [], []
         try:
             self.model.eval()
+            cluster_input_mode = getattr(self.hp, 'cluster_input_mode', 'unimodal')
             for batch in self.train_loader:
                 text, visual, vlens, audio, alens, y, lengths, tokens, types, mask, ids = batch
                 _, ct, cv, ca = self.model(text.to(self.device), visual.to(self.device), audio.to(self.device),
                                          vlens, alens, tokens.to(self.device), types.to(self.device), mask.to(self.device))
-                q, _ = self.c_sim_loss.assignments(torch.cat([ct, cv, ca]))
-                memberships.append(q.cpu().numpy())
-                labels.append(np.tile(y.cpu().numpy().reshape(-1), 3))
-                modalities.append(np.repeat(np.arange(3), len(y)))
+                if cluster_input_mode == 'fused':
+                    q, _ = self.c_sim_loss.assignments(self.model.get_cluster_features(ct, cv, ca))
+                    memberships.append(q.cpu().numpy())
+                    labels.append(y.cpu().numpy().reshape(-1))
+                    modalities.append(np.zeros(len(y), dtype=np.int64))
+                else:
+                    q, _ = self.c_sim_loss.assignments(torch.cat([ct, cv, ca]))
+                    memberships.append(q.cpu().numpy())
+                    labels.append(np.tile(y.cpu().numpy().reshape(-1), 3))
+                    modalities.append(np.repeat(np.arange(3), len(y)))
             metric = self.c_sim_loss
             result = summarize_memberships(np.concatenate(memberships), np.concatenate(labels),
                                          np.concatenate(modalities), metric.routing_features(metric.centers).detach().cpu().numpy(),
@@ -357,8 +382,12 @@ class Solver(object):
                         bert_sent, bert_sent_type, bert_sent_mask, y=y, c_sim_loss=self.c_sim_loss)
                     self.run_stats['train_batches'] += 1
                     self.run_stats['train_geometry'] += int(model.geometry_executed)
-                    feats_c = torch.cat([clus_text, clus_visual, clus_acoustic], dim=0)  # [3B, D]
-                    labels_rep_c = y.repeat(3, 1).view(-1)  # [3B]
+                    if getattr(self.hp, 'cluster_input_mode', 'unimodal') == 'fused':
+                        feats_c = model.get_cluster_features(clus_text, clus_visual, clus_acoustic)  # [B, D]
+                        labels_rep_c = y.view(-1)  # [B]
+                    else:
+                        feats_c = torch.cat([clus_text, clus_visual, clus_acoustic], dim=0)  # [3B, D]
+                        labels_rep_c = y.repeat(3, 1).view(-1)  # [3B]
                     if self.soft_prototypes and not bool(self.c_sim_loss.initialized):
                         loss_mmrest = feats_c.new_zeros(())
                     elif self.hp.use_mmc:

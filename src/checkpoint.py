@@ -41,7 +41,10 @@ def save_checkpoint(path, model, metric, args, epoch, optimizer_main,
     }
     if soft:
         payload['metric_config'].update({key: getattr(metric, key) for key in
-                                        ('temperature', 'semantic_weight', 'compact_weight', 'assignment_mode', 'route_norm')})
+                                        ('temperature', 'semantic_weight', 'compact_weight', 'assignment_mode', 'route_norm',
+                                         'cluster_input_mode', 'align_cmd_weight', 'align_infonce_weight', 'align_infonce_temp',
+                                         'rnc_weight', 'rnc_temperature', 'rnc_use_metric', 'ordinal_proto_weight')
+                                        if hasattr(metric, key)})
         if metric.gate_mode != 'none':
             payload['metric_config'].update({key: getattr(metric, key) for key in
                                             ('gate_mode', 'gate_penalty', 'gate_threshold', 'gate_initial_probability')})
@@ -79,7 +82,8 @@ def restore_checkpoint(path, model, metric, device, optimizer_main=None,
         metric.assignment_mode = payload['metric_config'].get('assignment_mode', 'soft')
         metric.route_norm = payload['metric_config'].get('route_norm', 'none')
     if hasattr(model, 'hp'):
-        for key, default in [('use_geometry', True), ('gamma', .05), ('projection', 'fig2')]:
+        for key, default in [('use_geometry', True), ('gamma', .05), ('projection', 'fig2'),
+                             ('fusion_mode', 'legacy_bias'), ('cluster_input_mode', 'unimodal')]:
             setattr(model.hp, key, payload['config'].get(key, default))
         if model.hp.use_geometry and payload['clusters']['count'] == 0:
             raise ValueError('Geometry-enabled checkpoint has no inference centers; full inference is unavailable')

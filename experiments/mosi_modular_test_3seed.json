@@ -1,0 +1,63 @@
+{
+  "scope": "Formal 3-seed MOSI test evaluation (seeds 1111/2222/3333, validation-only model selection, single final test evaluation) comparing Base_S7 against modular improvements AB_Align_RnC and ABC_Balanced",
+  "seeds": [
+    1111,
+    2222,
+    3333
+  ],
+  "base": {
+    "dataset": "mosi",
+    "batch_size": 64,
+    "num_epochs": 30,
+    "patience": 10,
+    "selection_rule": "validation",
+    "seed_protocol": "complete",
+    "cluster_seed": 0,
+    "update_batch": 1,
+    "triplet_rule": "cluster",
+    "mmc_reduction": "mean_n",
+    "eta": 0.01,
+    "gamma": 0.05,
+    "projection": "fig2",
+    "use_mmc": true,
+    "use_geometry": true,
+    "k": 7,
+    "cluster_mode": "soft_prototypes",
+    "prototype_assignment": "soft",
+    "prototype_temperature": 1.0,
+    "prototype_semantic_weight": 1.0,
+    "prototype_compact_weight": 0.1,
+    "prototype_warmup_epochs": 1,
+    "prototype_route_norm": "none",
+    "prototype_gate": "none",
+    "prototype_population_diagnostics": true,
+    "skip_test": false,
+    "cluster_input_mode": "unimodal",
+    "align_cmd_weight": 0.0,
+    "align_infonce_weight": 0.0,
+    "align_infonce_temp": 0.1,
+    "rnc_weight": 0.0,
+    "rnc_temperature": 2.0,
+    "rnc_use_metric": false,
+    "ordinal_proto_weight": 0.0,
+    "fusion_mode": "legacy_bias"
+  },
+  "variants": {
+    "Base_S7": {},
+    "AB_Align_RnC": {
+      "align_cmd_weight": 0.5,
+      "align_infonce_weight": 0.5,
+      "rnc_weight": 0.5,
+      "rnc_temperature": 2.0,
+      "ordinal_proto_weight": 0.2
+    },
+    "ABC_Balanced": {
+      "align_cmd_weight": 0.5,
+      "align_infonce_weight": 0.5,
+      "rnc_weight": 0.5,
+      "rnc_temperature": 2.0,
+      "ordinal_proto_weight": 0.2,
+      "fusion_mode": "entropy_gated"
+    }
+  }
+}

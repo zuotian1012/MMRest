@@ -73,6 +73,26 @@ def get_args():
     parser.add_argument('--prototype_gate_threshold', type=float, default=0.5)
     parser.add_argument('--prototype_gate_initial_probability', type=float, default=0.9)
     parser.add_argument('--prototype_population_diagnostics', type=str2bool, default=False)
+    # Decoupled modular improvements (all default OFF for strict backward compatibility)
+    parser.add_argument('--cluster_input_mode', choices=['unimodal', 'fused'], default='unimodal',
+                        help='cluster separate L/V/A unimodal points or fused joint [B, 64] feature')
+    parser.add_argument('--align_cmd_weight', type=float, default=0.0,
+                        help='Module A1: Central Moment Discrepancy (CMD) modality alignment weight')
+    parser.add_argument('--align_infonce_weight', type=float, default=0.0,
+                        help='Module A2: text-anchored cross-modal InfoNCE alignment weight')
+    parser.add_argument('--align_infonce_temp', type=float, default=0.1,
+                        help='temperature for text-anchored InfoNCE alignment')
+    parser.add_argument('--rnc_weight', type=float, default=0.0,
+                        help='Module B1: Rank-N-Contrast continuous regression metric loss weight')
+    parser.add_argument('--rnc_temperature', type=float, default=2.0,
+                        help='temperature for Rank-N-Contrast loss')
+    parser.add_argument('--rnc_use_metric', type=str2bool, default=False,
+                        help='use global metric M_0 inside Rank-N-Contrast / ordinal prototype loss')
+    parser.add_argument('--ordinal_proto_weight', type=float, default=0.0,
+                        help='Module B2: ordinal prototype structure regularization weight')
+    parser.add_argument('--fusion_mode', choices=['legacy_bias', 'proto_expected', 'entropy_gated'],
+                        default='legacy_bias',
+                        help='Module C: decision-level fusion mode (legacy_bias preserves original MMRest)')
     parser.add_argument('--skip_test', type=str2bool, default=False,
                         help='training/validation diagnosis only; do not load or evaluate test split')
     parser.add_argument('--seed_protocol', choices=['complete', 'legacy_torch'], default='complete')
@@ -260,6 +280,14 @@ def get_args():
                 (args.prototype_gate_lr, args.prototype_gate_penalty)) or
                 not 0 < args.prototype_gate_threshold < args.prototype_gate_initial_probability < 1):
             parser.error('Invalid gate schedule, learning rate, penalty or probabilities')
+    if (min(args.align_cmd_weight, args.align_infonce_weight,
+            args.rnc_weight, args.ordinal_proto_weight) < 0 or
+            min(args.align_infonce_temp, args.rnc_temperature) <= 0):
+        parser.error('Modular improvement weights must be nonnegative and temperatures positive')
+    if args.fusion_mode != 'legacy_bias' and args.cluster_mode != 'soft_prototypes':
+        parser.error('proto_expected and entropy_gated fusion require --cluster_mode soft_prototypes')
+    if args.cluster_input_mode == 'fused' and (args.align_cmd_weight > 0 or args.align_infonce_weight > 0):
+        parser.error('Modality alignment losses apply to unimodal clustering inputs, not fused mode')
     return args
 
 

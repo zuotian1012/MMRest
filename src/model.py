@@ -11,6 +11,7 @@ from modules.transformer import TransformerEncoder
 import torchvision
 from torchvision import models
 from geometry import project_bias
+from improvements import EntropyGatedResidualFusion, fuse_prototype_prediction
 
 
 
@@ -137,6 +138,16 @@ class MMRest(nn.Module):
         )
 
         self.clus_text = nn.Linear(768, 64)
+        if getattr(hp, 'cluster_input_mode', 'unimodal') == 'fused':
+            self.clus_fused = nn.Linear(64 * 3, 64)
+        if getattr(hp, 'fusion_mode', 'legacy_bias') == 'entropy_gated':
+            self.proto_fusion_gate = EntropyGatedResidualFusion()
+
+    def get_cluster_features(self, clus_text, clus_visual, clus_acoustic):
+        """Return [3B, D] unimodal features or [B, D] fused joint features for clustering."""
+        if getattr(self.hp, 'cluster_input_mode', 'unimodal') == 'fused':
+            return self.clus_fused(torch.cat([clus_text, clus_visual, clus_acoustic], dim=-1))
+        return torch.cat([clus_text, clus_visual, clus_acoustic], dim=0)
 
 
     def forward(self, sentences, visual, acoustic, v_len, a_len, bert_sent, bert_sent_type, bert_sent_mask, y=None, c_sim_loss=None):
@@ -175,13 +186,43 @@ class MMRest(nn.Module):
 
 
 
-        c_fusion = torch.cat([clus_text, clus_acoustic, clus_visual], dim=0)  # (3B, D)
-        # pdb.set_trace()
-
-
+        fusion_mode = getattr(self.hp, 'fusion_mode', 'legacy_bias')
+        cluster_input_mode = getattr(self.hp, 'cluster_input_mode', 'unimodal')
         pred_from_geometry = None
         self.geometry_executed = False
         self.last_geometry_bias = None
+
+        if fusion_mode in ('proto_expected', 'entropy_gated'):
+            fusion, y_main = self.fusion_prj(res_mm)
+            if (getattr(self.hp, 'use_geometry', True) and c_sim_loss is not None
+                    and bool(getattr(c_sim_loss, 'initialized', False))):
+                c_feat = self.get_cluster_features(clus_text, clus_visual, clus_acoustic)
+                y_proto_all, norm_entropy_all, _ = c_sim_loss.predict_from_prototypes(c_feat)
+                if cluster_input_mode == 'unimodal':
+                    yp_chunks = torch.stack(torch.chunk(y_proto_all, 3, dim=0), dim=0)  # [3, B, 1]
+                    ne_chunks = torch.stack(torch.chunk(norm_entropy_all, 3, dim=0), dim=0)  # [3, B, 1]
+                    # Confidence-weighted aggregation across modalities (low-entropy modality gets higher weight)
+                    conf = (1.0 - ne_chunks).clamp_min(1e-3)
+                    conf_w = conf / conf.sum(dim=0, keepdim=True)
+                    y_proto = (conf_w * yp_chunks).sum(dim=0)
+                    norm_entropy = (conf_w * ne_chunks).sum(dim=0)
+                else:
+                    y_proto, norm_entropy = y_proto_all, norm_entropy_all
+                preds, _ = fuse_prototype_prediction(
+                    y_main,
+                    y_proto,
+                    norm_entropy,
+                    mode=fusion_mode,
+                    gamma=getattr(self.hp, 'gamma', 0.05),
+                    gate_module=getattr(self, 'proto_fusion_gate', None),
+                )
+                self.geometry_executed = True
+                self.last_geometry_bias = (preds - y_main).detach()
+            else:
+                preds = y_main
+            return preds, clus_text, clus_visual, clus_acoustic
+
+        c_fusion = self.get_cluster_features(clus_text, clus_visual, clus_acoustic)  # (3B, D) or (B, D)
         if getattr(self.hp, 'use_geometry', True) and c_sim_loss is not None:
             try:
                 # pdb.set_trace()
@@ -245,14 +286,20 @@ class MMRest(nn.Module):
                     denom_bins = torch.abs(denom_bins).clamp_min(1e-2)
                     bias = r / denom_bins
                     bias_r = r.unsqueeze(-1)
-                    part_1_r, part_2_r, part_3_r = torch.chunk(bias_r, 3, dim=0)
-                    avg_r = (part_1_r + part_2_r + part_3_r) / 3
-                    
+                    if cluster_input_mode == 'unimodal':
+                        part_1_r, part_2_r, part_3_r = torch.chunk(bias_r, 3, dim=0)
+                        avg_r = (part_1_r + part_2_r + part_3_r) / 3
+                    else:
+                        avg_r = bias_r
+
                     pred_from_geometry = (base_near + bias).unsqueeze(-1)
-                    part1, part2, part3 = torch.chunk(pred_from_geometry, 3, dim=0)
-                    # Historical unused value: do not replace avg_r in the output
-                    # with this class-midpoint expression. Eq. (21)-(23) averages r.
-                    avg_result = (part1 + part2 + part3) / 3
+                    if cluster_input_mode == 'unimodal':
+                        part1, part2, part3 = torch.chunk(pred_from_geometry, 3, dim=0)
+                        # Historical unused value: do not replace avg_r in the output
+                        # with this class-midpoint expression. Eq. (21)-(23) averages r.
+                        avg_result = (part1 + part2 + part3) / 3
+                    else:
+                        avg_result = pred_from_geometry
             except Exception as e:
                 raise RuntimeError('Geometry failed; refusing silent base-only inference') from e
 
